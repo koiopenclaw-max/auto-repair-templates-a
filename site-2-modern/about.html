@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>За нас — АВТО ПРО ДИАГНОСТИК</title>
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;600;700;800&family=Work+Sans:wght@300;400;500;600&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Work Sans', sans-serif; background: #0D1117; color: #F0F6FC; line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Saira Condensed', sans-serif; text-transform: uppercase; letter-spacing: 1px; }
+        a { text-decoration: none; color: #F0F6FC; transition: color 0.3s; }
+        a:hover { color: #58A6FF; }
+        .emergency-banner { background: linear-gradient(90deg, #58A6FF, #1f6feb); text-align: center; padding: 10px 20px; font-weight: 600; position: fixed; top: 0; left: 0; right: 0; z-index: 1000; font-size: 0.95rem; }
+        .emergency-banner a { color: #fff; font-family: 'Source Code Pro', monospace; font-weight: 700; }
+        nav { position: fixed; top: 40px; left: 0; right: 0; z-index: 999; background: rgba(13,17,23,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(88,166,255,0.15); padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+        .logo { font-family: 'Saira Condensed', sans-serif; font-weight: 800; font-size: 1.3rem; color: #58A6FF; letter-spacing: 2px; }
+        .logo span { color: #F0F6FC; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { font-family: 'Saira Condensed', sans-serif; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1.5px; padding: 4px 0; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: #58A6FF; transition: width 0.3s; }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .hamburger span { width: 24px; height: 2px; background: #F0F6FC; transition: 0.3s; }
+        .page-hero { position: relative; padding: 160px 20px 80px; text-align: center; background: url('https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=1600&q=80') center/cover; }
+        .page-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,17,23,0.95) 0%, rgba(13,17,23,0.8) 100%); }
+        .page-hero-content { position: relative; z-index: 2; }
+        .page-hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; margin-bottom: 12px; }
+        .page-hero h1 span { color: #58A6FF; }
+        .page-hero p { color: rgba(240,246,252,0.6); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+        section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-label { font-family: 'Source Code Pro', monospace; font-size: 0.8rem; color: #58A6FF; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; }
+        .section-title { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; margin-bottom: 48px; }
+        .section-title span { color: #58A6FF; }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .btn-primary { background: #58A6FF; color: #0D1117; padding: 14px 36px; font-family: 'Saira Condensed', sans-serif; font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; border: none; cursor: pointer; transition: all 0.3s; display: inline-block; }
+        .btn-primary:hover { background: #79b8ff; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(88,166,255,0.3); color: #0D1117; }
+        .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-bottom: 60px; }
+        .story-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 1px solid rgba(88,166,255,0.15); }
+        .story-text h3 { font-size: 1.5rem; margin-bottom: 16px; }
+        .story-text p { color: rgba(240,246,252,0.65); margin-bottom: 14px; font-size: 0.95rem; }
+        .highlight-box { border-left: 3px solid #58A6FF; padding-left: 20px; margin: 20px 0; }
+        .highlight-box p { color: rgba(240,246,252,0.8); font-style: italic; }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+        .team-card { background: rgba(88,166,255,0.04); border: 1px solid rgba(88,166,255,0.1); overflow: hidden; transition: all 0.4s; }
+        .team-card:hover { border-color: rgba(88,166,255,0.3); transform: translateY(-4px); }
+        .team-photo { width: 100%; height: 260px; object-fit: cover; filter: grayscale(30%); transition: filter 0.4s; }
+        .team-card:hover .team-photo { filter: grayscale(0%); }
+        .team-info { padding: 20px; }
+        .team-info h3 { font-size: 1.1rem; margin-bottom: 4px; }
+        .team-info .role { font-family: 'Source Code Pro', monospace; font-size: 0.8rem; color: #58A6FF; margin-bottom: 10px; }
+        .team-info p { font-size: 0.85rem; color: rgba(240,246,252,0.5); }
+        .tech-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+        .tech-item { display: flex; gap: 20px; padding: 24px; background: rgba(88,166,255,0.03); border: 1px solid rgba(88,166,255,0.08); transition: border-color 0.3s; }
+        .tech-item:hover { border-color: rgba(88,166,255,0.25); }
+        .tech-icon { font-size: 2rem; flex-shrink: 0; }
+        .tech-item h3 { font-size: 1rem; margin-bottom: 6px; }
+        .tech-item p { font-size: 0.85rem; color: rgba(240,246,252,0.5); }
+        .tech-item .spec { font-family: 'Source Code Pro', monospace; font-size: 0.75rem; color: #58A6FF; margin-top: 8px; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .gallery-grid img { width: 100%; height: 220px; object-fit: cover; border: 1px solid rgba(88,166,255,0.1); transition: all 0.4s; filter: brightness(0.85); }
+        .gallery-grid img:hover { filter: brightness(1); border-color: #58A6FF; transform: scale(1.02); }
+        .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+        .why-card { padding: 32px 24px; border: 1px solid rgba(88,166,255,0.15); background: linear-gradient(135deg, rgba(88,166,255,0.06) 0%, transparent 100%); position: relative; transition: all 0.4s; }
+        .why-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: #58A6FF; }
+        .why-card:hover { transform: translateY(-4px); border-color: rgba(88,166,255,0.3); }
+        .why-card h3 { font-size: 1.1rem; margin-bottom: 10px; color: #58A6FF; }
+        .why-card p { font-size: 0.9rem; color: rgba(240,246,252,0.6); }
+        .certs-row { display: flex; gap: 32px; flex-wrap: wrap; justify-content: center; padding: 40px 0; }
+        .cert-badge { width: 140px; height: 140px; border: 2px solid rgba(88,166,255,0.2); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px; transition: all 0.3s; }
+        .cert-badge:hover { border-color: #58A6FF; background: rgba(88,166,255,0.05); }
+        .cert-badge .cert-icon { font-size: 2rem; margin-bottom: 8px; }
+        .cert-badge p { font-size: 0.75rem; color: rgba(240,246,252,0.6); font-family: 'Saira Condensed', sans-serif; text-transform: uppercase; letter-spacing: 1px; }
+        footer { background: #0a0e14; border-top: 1px solid rgba(88,166,255,0.1); padding: 48px 20px 24px; margin-top: 60px; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .footer-inner .logo { font-size: 1rem; }
+        .footer-links { display: flex; gap: 24px; list-style: none; }
+        .footer-links a { font-size: 0.85rem; color: rgba(240,246,252,0.5); }
+        .footer-copy { width: 100%; text-align: center; margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(88,166,255,0.08); font-size: 0.8rem; color: rgba(240,246,252,0.3); }
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; background: rgba(13,17,23,0.97); flex-direction: column; padding: 20px 40px; gap: 16px; }
+            .nav-links.open { display: flex; }
+            .story-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="emergency-banner">
+    Нужна ви помощ? Звъннете: <a href="tel:0899456789">0899 456 789</a>
+</div>
+
+<nav>
+    <a href="index.html" class="logo">АВТО ПРО <span>ДИАГНОСТИК</span></a>
+    <div class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+        <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="index.html">Начало</a></li>
+        <li><a href="about.html" class="active">За нас</a></li>
+        <li><a href="services.html">Услуги</a></li>
+        <li><a href="prices.html">Ценоразпис</a></li>
+        <li><a href="contact.html">Запази час</a></li>
+    </ul>
+</nav>
+
+<header class="page-hero">
+    <div class="page-hero-content">
+        <h1>За <span>нас</span></h1>
+        <p>Модерен автосервиз с фокус върху технологиите и прозрачността</p>
+    </div>
+</header>
+
+<section>
+    <div class="story-grid fade-in">
+        <img src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?w=800&q=80" alt="Модерен автосервиз" class="story-img">
+        <div class="story-text">
+            <p class="section-label">// Нашата история</p>
+            <h3>От гараж до модерен диагностичен център</h3>
+            <p>АВТО ПРО ДИАГНОСТИК започна през 2014 година с една цел: да предоставим на българските шофьори сервизно обслужване от ново поколение. Инвестирахме в най-съвременното диагностично оборудване и непрекъснато обучение на екипа.</p>
+            <p>Днес разполагаме с 800 кв.м. сервизна площ, 4 работни поста и оборудване, което позволява обслужване на над 50 марки автомобили.</p>
+            <div class="highlight-box">
+                <p>"Вярваме, че доверието се изгражда с прозрачност. Затова всеки клиент получава детайлен дигитален отчет."</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="fade-in">
+        <p class="section-label">// Екип</p>
+        <h2 class="section-title">Нашите <span>специалисти</span></h2>
+    </div>
+    <div class="team-grid">
+        <div class="team-card fade-in">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&q=80" alt="Георги Димитров" class="team-photo">
+            <div class="team-info">
+                <h3>Георги Димитров</h3>
+                <p class="role">// Управител & Старши диагностик</p>
+                <p>15 години опит. Сертифициран от Bosch и Delphi. Специалист по електронни системи и хибридни автомобили.</p>
+            </div>
+        </div>
+        <div class="team-card fade-in">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=500&q=80" alt="Мартин Петров" class="team-photo">
+            <div class="team-info">
+                <h3>Мартин Петров</h3>
+                <p class="role">// Механик двигатели</p>
+                <p>12 години опит в ремонт на бензинови и дизелови двигатели. Специалист по турбо системи и инжекционни модули.</p>
+            </div>
+        </div>
+        <div class="team-card fade-in">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80" alt="Стефан Иванов" class="team-photo">
+            <div class="team-info">
+                <h3>Стефан Иванов</h3>
+                <p class="role">// Ходова част & Реглаж</p>
+                <p>10 години опит. Сертифициран оператор на Hunter 3D реглаж система. Експерт по спортни настройки.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="fade-in">
+        <p class="section-label">// Технологии</p>
+        <h2 class="section-title">Нашето <span>оборудване</span></h2>
+    </div>
+    <div class="tech-list">
+        <div class="tech-item fade-in">
+            <div class="tech-icon">&#128187;</div>
+            <div>
+                <h3>Bosch KTS 560</h3>
+                <p>Професионален мултимарков диагностичен скенер за пълно сканиране на всички ECU модули.</p>
+                <p class="spec">50+ марки | Bluetooth | Live Data</p>
+            </div>
+        </div>
+        <div class="tech-item fade-in">
+            <div class="tech-icon">&#128206;</div>
+            <div>
+                <h3>Hunter HawkEye Elite</h3>
+                <p>3D система за реглаж с четири камери и автоматично разпознаване на джантите.</p>
+                <p class="spec">14" дисплей | 0.01&deg; точност | QuickGrip</p>
+            </div>
+        </div>
+        <div class="tech-item fade-in">
+            <div class="tech-icon">&#9879;</div>
+            <div>
+                <h3>Texa Konfort 780R</h3>
+                <p>Автоматична станция за климатици. Поддържа R134a и R1234yf хладилни агенти.</p>
+                <p class="spec">Dual gas | Автоматична промивка | WiFi</p>
+            </div>
+        </div>
+        <div class="tech-item fade-in">
+            <div class="tech-icon">&#128267;</div>
+            <div>
+                <h3>Delphi DS150E</h3>
+                <p>Допълнителен скенер за задълбочена диагностика на тежкотоварни и специализирани автомобили.</p>
+                <p class="spec">Truck & Car | OBD-II | EOBD</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="fade-in">
+        <p class="section-label">// Галерия</p>
+        <h2 class="section-title">Нашият <span>сервиз</span></h2>
+    </div>
+    <div class="gallery-grid fade-in">
+        <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600&q=80" alt="Сервизна зала">
+        <img src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?w=600&q=80" alt="Диагностика">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&q=80" alt="Подемник">
+        <img src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?w=600&q=80" alt="Инструменти">
+        <img src="https://images.unsplash.com/photo-1632823471565-1ecdf5c6d7b6?w=600&q=80" alt="Работен процес">
+        <img src="https://images.unsplash.com/photo-1493238792000-8113da705763?w=600&q=80" alt="Резултат">
+    </div>
+</section>
+
+<section>
+    <div class="fade-in">
+        <p class="section-label">// Сертификати</p>
+        <h2 class="section-title">Професионални <span>квалификации</span></h2>
+    </div>
+    <div class="certs-row fade-in">
+        <div class="cert-badge">
+            <div class="cert-icon">&#127942;</div>
+            <p>Bosch Car Service</p>
+        </div>
+        <div class="cert-badge">
+            <div class="cert-icon">&#128220;</div>
+            <p>ISO 9001:2015</p>
+        </div>
+        <div class="cert-badge">
+            <div class="cert-icon">&#127891;</div>
+            <p>Delphi Certified</p>
+        </div>
+        <div class="cert-badge">
+            <div class="cert-icon">&#9881;</div>
+            <p>Hunter Alignment Pro</p>
+        </div>
+        <div class="cert-badge">
+            <div class="cert-icon">&#128736;</div>
+            <p>Texa Academy</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="fade-in">
+        <p class="section-label">// Предимства</p>
+        <h2 class="section-title">Защо <span>нас</span>?</h2>
+    </div>
+    <div class="why-grid">
+        <div class="why-card fade-in">
+            <h3>Прозрачност</h3>
+            <p>Дигитален отчет с цветово кодиране след всеки преглед. Знаете точно какво е състоянието на автомобила ви.</p>
+        </div>
+        <div class="why-card fade-in">
+            <h3>Технологии</h3>
+            <p>Инвестираме в най-модерно оборудване. Прецизна диагностика означава точен ремонт без излишни разходи.</p>
+        </div>
+        <div class="why-card fade-in">
+            <h3>Гаранция</h3>
+            <p>12 месеца гаранция на труд и вложени части. Използваме оригинални или еквивалентни качествени части.</p>
+        </div>
+        <div class="why-card fade-in">
+            <h3>Бързина</h3>
+            <p>80% от стандартните ремонти приключват в рамките на един работен ден. При спешност — приоритетно обслужване.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-inner">
+        <a href="index.html" class="logo">АВТО ПРО <span>ДИАГНОСТИК</span></a>
+        <ul class="footer-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="services.html">Услуги</a></li>
+            <li><a href="prices.html">Ценоразпис</a></li>
+            <li><a href="contact.html">Запази час</a></li>
+        </ul>
+        <div class="footer-copy">&copy; 2026 АВТО ПРО ДИАГНОСТИК. Всички права запазени.</div>
+    </div>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

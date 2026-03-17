@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги — АВТО ПРО ДИАГНОСТИК</title>
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;600;700;800&family=Work+Sans:wght@300;400;500;600&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Work Sans', sans-serif; background: #0D1117; color: #F0F6FC; line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Saira Condensed', sans-serif; text-transform: uppercase; letter-spacing: 1px; }
+        a { text-decoration: none; color: #F0F6FC; transition: color 0.3s; }
+        a:hover { color: #58A6FF; }
+        .emergency-banner { background: linear-gradient(90deg, #58A6FF, #1f6feb); text-align: center; padding: 10px 20px; font-weight: 600; position: fixed; top: 0; left: 0; right: 0; z-index: 1000; font-size: 0.95rem; }
+        .emergency-banner a { color: #fff; font-family: 'Source Code Pro', monospace; font-weight: 700; }
+        nav { position: fixed; top: 40px; left: 0; right: 0; z-index: 999; background: rgba(13,17,23,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(88,166,255,0.15); padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+        .logo { font-family: 'Saira Condensed', sans-serif; font-weight: 800; font-size: 1.3rem; color: #58A6FF; letter-spacing: 2px; }
+        .logo span { color: #F0F6FC; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { font-family: 'Saira Condensed', sans-serif; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1.5px; padding: 4px 0; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: #58A6FF; transition: width 0.3s; }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .hamburger span { width: 24px; height: 2px; background: #F0F6FC; transition: 0.3s; }
+        .page-hero { position: relative; padding: 160px 20px 80px; text-align: center; background: url('https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=1600&q=80') center/cover; }
+        .page-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,17,23,0.95) 0%, rgba(13,17,23,0.8) 100%); }
+        .page-hero-content { position: relative; z-index: 2; }
+        .page-hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; margin-bottom: 12px; }
+        .page-hero h1 span { color: #58A6FF; }
+        .page-hero p { color: rgba(240,246,252,0.6); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+        section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-label { font-family: 'Source Code Pro', monospace; font-size: 0.8rem; color: #58A6FF; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; }
+        .section-title { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; margin-bottom: 48px; }
+        .section-title span { color: #58A6FF; }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .btn-primary { background: #58A6FF; color: #0D1117; padding: 14px 36px; font-family: 'Saira Condensed', sans-serif; font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; border: none; cursor: pointer; transition: all 0.3s; display: inline-block; }
+        .btn-primary:hover { background: #79b8ff; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(88,166,255,0.3); color: #0D1117; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+        .service-card { background: rgba(88,166,255,0.03); border: 1px solid rgba(88,166,255,0.1); padding: 0; overflow: hidden; transition: all 0.4s; position: relative; }
+        .service-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, #58A6FF, transparent); opacity: 0; transition: opacity 0.4s; }
+        .service-card:hover::before { opacity: 1; }
+        .service-card:hover { border-color: rgba(88,166,255,0.35); transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+        .service-card-inner { padding: 32px 28px; }
+        .service-icon { width: 56px; height: 56px; border: 2px solid rgba(88,166,255,0.3); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 20px; background: rgba(88,166,255,0.05); }
+        .service-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; }
+        .service-card p { font-size: 0.9rem; color: rgba(240,246,252,0.6); margin-bottom: 16px; line-height: 1.7; }
+        .service-includes { list-style: none; margin-bottom: 20px; }
+        .service-includes li { font-size: 0.85rem; color: rgba(240,246,252,0.5); padding: 4px 0; padding-left: 20px; position: relative; }
+        .service-includes li::before { content: '//'; position: absolute; left: 0; color: #58A6FF; font-family: 'Source Code Pro', monospace; font-size: 0.75rem; }
+        .service-price { font-family: 'Source Code Pro', monospace; font-size: 1rem; color: #58A6FF; font-weight: 600; padding-top: 16px; border-top: 1px solid rgba(88,166,255,0.1); }
+        .service-price small { font-size: 0.75rem; color: rgba(240,246,252,0.4); display: block; margin-top: 4px; font-weight: 400; }
+        .promo-banner { background: linear-gradient(135deg, rgba(88,166,255,0.1) 0%, rgba(88,166,255,0.03) 100%); border: 1px solid rgba(88,166,255,0.2); padding: 40px; text-align: center; margin-top: 60px; }
+        .promo-banner h3 { font-size: 1.6rem; margin-bottom: 12px; }
+        .promo-banner h3 span { color: #58A6FF; }
+        .promo-banner p { color: rgba(240,246,252,0.6); max-width: 600px; margin: 0 auto 20px; }
+        .process-mini { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; padding: 40px 0; margin-bottom: 20px; }
+        .process-step { display: flex; align-items: center; gap: 8px; font-family: 'Source Code Pro', monospace; font-size: 0.8rem; color: rgba(240,246,252,0.5); }
+        .process-step .dot { width: 8px; height: 8px; border-radius: 50%; background: #58A6FF; }
+        .process-step .arrow { color: rgba(88,166,255,0.3); }
+        footer { background: #0a0e14; border-top: 1px solid rgba(88,166,255,0.1); padding: 48px 20px 24px; margin-top: 60px; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .footer-inner .logo { font-size: 1rem; }
+        .footer-links { display: flex; gap: 24px; list-style: none; }
+        .footer-links a { font-size: 0.85rem; color: rgba(240,246,252,0.5); }
+        .footer-copy { width: 100%; text-align: center; margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(88,166,255,0.08); font-size: 0.8rem; color: rgba(240,246,252,0.3); }
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; background: rgba(13,17,23,0.97); flex-direction: column; padding: 20px 40px; gap: 16px; }
+            .nav-links.open { display: flex; }
+            .services-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="emergency-banner">
+    Нужна ви помощ? Звъннете: <a href="tel:0899456789">0899 456 789</a>
+</div>
+
+<nav>
+    <a href="index.html" class="logo">АВТО ПРО <span>ДИАГНОСТИК</span></a>
+    <div class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+        <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="index.html">Начало</a></li>
+        <li><a href="about.html">За нас</a></li>
+        <li><a href="services.html" class="active">Услуги</a></li>
+        <li><a href="prices.html">Ценоразпис</a></li>
+        <li><a href="contact.html">Запази час</a></li>
+    </ul>
+</nav>
+
+<header class="page-hero">
+    <div class="page-hero-content">
+        <h1>Нашите <span>услуги</span></h1>
+        <p>Пълен спектър от автосервизни услуги с модерно оборудване</p>
+    </div>
+</header>
+
+<section>
+    <div class="process-mini fade-in">
+        <div class="process-step"><span class="dot"></span> Прием</div>
+        <div class="process-step"><span class="arrow">&rarr;</span></div>
+        <div class="process-step"><span class="dot"></span> Диагностика</div>
+        <div class="process-step"><span class="arrow">&rarr;</span></div>
+        <div class="process-step"><span class="dot"></span> Оферта</div>
+        <div class="process-step"><span class="arrow">&rarr;</span></div>
+        <div class="process-step"><span class="dot"></span> Ремонт</div>
+        <div class="process-step"><span class="arrow">&rarr;</span></div>
+        <div class="process-step"><span class="dot"></span> Контрол</div>
+    </div>
+
+    <div class="fade-in">
+        <p class="section-label">// Каталог</p>
+        <h2 class="section-title">Пълен списък <span>услуги</span></h2>
+    </div>
+
+    <div class="services-grid">
+        <div class="service-card fade-in">
+            <div class="service-card-inner">
+                <div class="service-icon">&#128187;</div>
+                <h3>Компютърна диагностика</h3>
+                <p>Пълно сканиране на всички електронни системи с професионален мултимарков скенер. Четене и изтриване на грешки, live data анализ.</p>
+                <ul class="service-includes">
+                    <li>OBD-II пълно сканиране</li>
+                    <li>Четене на грешки от всички ECU</li>
+                    <li>Live data мониторинг</li>
+                    <li>Дигитален отчет</li>
+                </ul>
+                <div class="service-price">от 40 лв.<small>Безплатна при последващ ремонт</small></div>
+            </div>
+        </div>
+
+        <div class="service-card fade-in">
+            <div class="service-card-inner">
+                <div class="service-icon">&#9881;</div>
+                <h3>Ремонт на двигатели</h3>
+                <p>Диагностика и ремонт на бензинови и дизелови двигатели. Смяна на ангренажни комплекти, ремонт на турбо системи, подмяна на гарнитури.</p>
+                <ul class="service-includes">
+                    <li>Бензинови и дизелови мотори</li>
+                    <li>Ангренажни комплекти</li>
+                    <li>Турбо системи</li>
+                    <li>Масло и филтри</li>
+                </ul>
+                <div class="service-price">от 150 лв.<small>Зависи от обема на работа</small></div>
+            </div>
+        </div>
+
+        <div class="service-card fade-in">
+            <div class="service-card-inner">
+                <div class="service-icon">&#128664;</div>
+                <h3>Ходова част</h3>
+                <p>Пълна диагностика и ремонт на ходовата част. Подмяна на амортисьори, пружини, носачи, карета, стабилизаторни щанги и накрайници.</p>
+                <ul class="service-includes">
+                    <li>Амортисьори и пружини</li>
+                    <li>Носачи и селенблокове</li>
+                    <li>Карета и маншони</li>
+                    <li>3D реглаж</li>
+                </ul>
+                <div class="service-price">от 80 лв.<small>Включва диагностика</small></div>
+            </div>
+        </div>
+
+        <div class="service-card fade-in">
+            <div class="service-card-inner">
+                <div class="service-icon">&#9899;</div>
+                <h3>Спирачна система</h3>
+                <p>Проверка и ремонт на спирачната система. Подмяна на накладки, дискове, спирачни маркучи, цилиндри и обезвъздушаване.</p>
+                <ul class="service-includes">
+                    <li>Спирачни накладки и дискове</li>
+                    <li>Спирачни маркучи</li>
+                    <li>Спирачна течност</li>
+                    <li>ABS диагностика</li>
+                </ul>
+                <div class="service-price">от 60 лв.<small>Накладки + монтаж</small></div>
+            </div>
+        </div>
+
+        <div class="service-card fade-in">
+            <div class="service-card-inner">
+                <div class="service-icon">&#9889;</div>
+                <h3>Автоелектроника</h3>
+                <p>Диагностика и ремонт на електрически и електронни системи. Стартери, алтернатори, осветление, мултимедия, парктроници.</p>
+                <ul class="service-includes">
+                    <li>Стартери и алтернатори</li>
+                    <li>Електрически инсталации</li>
+                    <li>Сензори и модули</li>
+                    <li>Кодиране и адаптации</li>
+                </ul>
+                <div class="service-price">от 50 лв.<small>Диагностика + труд</small></div>
+            </div>
+        </div>
+
+        <div class="service-card fade-in">
+            <div class="service-card-inner">
+                <div class="service-icon">&#10052;</div>
+                <h3>Климатична система</h3>
+                <p>Пълно обслужване на автоклиматици: диагностика на течове, вакуумиране, зареждане, подмяна на компресори и кондензатори.</p>
+                <ul class="service-includes">
+                    <li>Проверка за течове с UV</li>
+                    <li>Вакуумиране и зареждане</li>
+                    <li>R134a и R1234yf</li>
+                    <li>Смяна на компресори</li>
+                </ul>
+                <div class="service-price">от 70 лв.<small>Зареждане с фреон</small></div>
+            </div>
+        </div>
+
+        <div class="service-card fade-in">
+            <div class="service-card-inner">
+                <div class="service-icon">&#11044;</div>
+                <h3>Гуми и джанти</h3>
+                <p>Сезонна смяна на гуми, баланс, лепене, монтаж и демонтаж. Съхранение на гуми в нашия склад. Продажба на нови гуми.</p>
+                <ul class="service-includes">
+                    <li>Монтаж и демонтаж</li>
+                    <li>Компютърен баланс</li>
+                    <li>Лепене на гуми</li>
+                    <li>Сезонно съхранение</li>
+                </ul>
+                <div class="service-price">от 8 лв./бр.<small>Монтаж + баланс</small></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="promo-banner fade-in">
+        <h3>Безплатен <span>оглед</span> при всяко посещение</h3>
+        <p>При всяко посещение правим безплатен визуален оглед на основните системи на автомобила и ви информираме за състоянието му.</p>
+        <a href="contact.html" class="btn-primary">Запази час сега</a>
+    </div>
+</section>
+
+<section>
+    <div class="fade-in">
+        <p class="section-label">// Допълнително</p>
+        <h2 class="section-title">Също <span>предлагаме</span></h2>
+    </div>
+    <div class="services-grid">
+        <div class="service-card fade-in">
+            <div class="service-card-inner">
+                <div class="service-icon">&#128262;</div>
+                <h3>Годишни технически прегледи</h3>
+                <p>Подготовка на автомобила за ГТП. Проверяваме и коригираме всички параметри, за да преминете прегледа от първия път.</p>
+                <div class="service-price">от 30 лв.<small>Подготовка за ГТП</small></div>
+            </div>
+        </div>
+        <div class="service-card fade-in">
+            <div class="service-card-inner">
+                <div class="service-icon">&#128663;</div>
+                <h3>Предпътна инспекция</h3>
+                <p>Пълна проверка преди дълъг път: течности, спирачки, гуми, осветление, окачване. Пътувайте спокойно с дигитален отчет.</p>
+                <div class="service-price">от 50 лв.<small>Пълен оглед + отчет</small></div>
+            </div>
+        </div>
+        <div class="service-card fade-in">
+            <div class="service-card-inner">
+                <div class="service-icon">&#128269;</div>
+                <h3>Проверка при покупка</h3>
+                <p>Независима техническа инспекция при покупка на автомобил втора употреба. Компютърна диагностика, проверка за катастрофи.</p>
+                <div class="service-price">от 80 лв.<small>Пълен доклад</small></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-inner">
+        <a href="index.html" class="logo">АВТО ПРО <span>ДИАГНОСТИК</span></a>
+        <ul class="footer-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="services.html">Услуги</a></li>
+            <li><a href="prices.html">Ценоразпис</a></li>
+            <li><a href="contact.html">Запази час</a></li>
+        </ul>
+        <div class="footer-copy">&copy; 2026 АВТО ПРО ДИАГНОСТИК. Всички права запазени.</div>
+    </div>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

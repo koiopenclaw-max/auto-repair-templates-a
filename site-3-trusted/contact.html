@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запази час — АВТОСЕРВИЗ ДОВЕРИЕ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Roboto:wght@300;400;500&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --teal: #1B3A4B; --white: #FFFFFF; --orange: #FF9F1C; --teal-light: #24506A; --teal-dark: #122831; }
+        body { font-family: 'Roboto', sans-serif; color: var(--white); background: var(--teal-dark); }
+        h1, h2, h3, h4 { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 1px; }
+        a { text-decoration: none; color: inherit; }
+
+        /* Navigation */
+        nav { background: var(--teal); padding: 16px 40px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 999; border-bottom: 2px solid rgba(255,159,28,0.3); }
+        .nav-logo { font-family: 'Barlow Condensed', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--orange); }
+        .nav-logo span { color: var(--white); font-size: 0.8rem; display: block; font-weight: 400; letter-spacing: 2px; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-size: 1.05rem; transition: color 0.3s; position: relative; }
+        .nav-links a:hover, .nav-links a.active { color: var(--orange); }
+        .nav-links a.active::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background: var(--orange); }
+        .menu-toggle { display: none; background: none; border: none; color: var(--white); font-size: 1.5rem; cursor: pointer; }
+
+        /* Page Hero */
+        .page-hero { position: relative; height: 40vh; min-height: 300px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .page-hero-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=1400&q=80') center/cover; }
+        .page-hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(27,58,75,0.93) 0%, rgba(27,58,75,0.8) 100%); }
+        .page-hero-content { position: relative; z-index: 2; text-align: center; }
+        .page-hero-content h1 { font-size: 3rem; margin-bottom: 10px; }
+        .page-hero-content h1 span { color: var(--orange); }
+        .page-hero-content p { font-size: 1.15rem; opacity: 0.8; font-weight: 300; }
+
+        /* Promise Banner */
+        .promise-bar { background: var(--orange); color: var(--teal-dark); text-align: center; padding: 14px 20px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+        /* Main Content */
+        .contact-main { padding: 80px 40px; }
+        .contact-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 50px; max-width: 1100px; margin: 0 auto; }
+
+        /* Form */
+        .booking-form { background: var(--teal); border-radius: 12px; padding: 40px; border: 1px solid rgba(255,159,28,0.2); }
+        .booking-form h2 { font-size: 1.8rem; margin-bottom: 8px; color: var(--orange); }
+        .booking-form .subtitle { font-size: 0.9rem; opacity: 0.7; margin-bottom: 28px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 0.95rem; margin-bottom: 6px; color: var(--orange); }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 16px; background: var(--teal-light); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: var(--white); font-family: 'Roboto', sans-serif; font-size: 0.95rem; transition: border-color 0.3s; outline: none; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,159,28,0.15); }
+        .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.35); }
+        .form-group select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23FF9F1C' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; cursor: pointer; }
+        .form-group select option { background: var(--teal); color: var(--white); }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .btn-submit { width: 100%; background: var(--orange); color: var(--teal-dark); padding: 16px; border: none; border-radius: 6px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.15rem; text-transform: uppercase; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; letter-spacing: 1px; }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,159,28,0.4); }
+
+        /* Contact Info */
+        .contact-info { display: flex; flex-direction: column; gap: 24px; }
+        .info-card { background: var(--teal); border-radius: 8px; padding: 24px; border-left: 3px solid var(--orange); transition: transform 0.3s; }
+        .info-card:hover { transform: translateX(4px); }
+        .info-card h3 { font-size: 1.1rem; color: var(--orange); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .info-card p { font-size: 0.9rem; opacity: 0.8; line-height: 1.6; }
+        .info-card a { color: var(--orange); transition: opacity 0.3s; }
+        .info-card a:hover { opacity: 0.8; }
+        .info-card .price { font-family: 'Source Code Pro', monospace; }
+
+        /* Hours Table */
+        .hours-table { width: 100%; font-size: 0.9rem; }
+        .hours-table tr { border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .hours-table td { padding: 8px 0; }
+        .hours-table td:last-child { text-align: right; font-family: 'Source Code Pro', monospace; color: var(--orange); }
+
+        /* Map */
+        .map-section { background: var(--teal); padding: 60px 40px; }
+        .map-container { max-width: 1100px; margin: 0 auto; border-radius: 12px; overflow: hidden; border: 2px solid rgba(255,159,28,0.3); }
+        .map-placeholder { height: 350px; background: var(--teal-light); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+        .map-placeholder .icon { font-size: 3rem; }
+        .map-placeholder p { font-size: 1rem; opacity: 0.7; }
+        .map-placeholder .address { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; color: var(--orange); }
+
+        /* Response Promise */
+        .response-promise { padding: 60px 40px; text-align: center; }
+        .promise-box { max-width: 600px; margin: 0 auto; background: var(--teal); border-radius: 12px; padding: 40px; border: 2px solid var(--orange); position: relative; overflow: hidden; }
+        .promise-box::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--orange), transparent, var(--orange)); animation: shimmer 2s ease-in-out infinite; }
+        @keyframes shimmer { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .promise-box .icon { font-size: 3rem; margin-bottom: 12px; }
+        .promise-box h2 { font-size: 1.8rem; color: var(--orange); margin-bottom: 12px; }
+        .promise-box p { font-size: 1rem; opacity: 0.85; line-height: 1.6; }
+        .promise-box .time { font-family: 'Source Code Pro', monospace; font-size: 2rem; color: var(--orange); font-weight: 600; margin: 12px 0; }
+
+        /* Footer */
+        footer { background: var(--teal); padding: 40px; border-top: 3px solid var(--orange); text-align: center; }
+        .footer-name { font-family: 'Barlow Condensed', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--orange); margin-bottom: 8px; }
+        .footer-links { display: flex; justify-content: center; gap: 24px; margin: 16px 0; flex-wrap: wrap; }
+        .footer-links a { font-size: 0.9rem; opacity: 0.7; transition: opacity 0.3s, color 0.3s; }
+        .footer-links a:hover { opacity: 1; color: var(--orange); }
+        .footer-copy { font-size: 0.8rem; opacity: 0.5; margin-top: 12px; }
+
+        /* Animations */
+        .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .slide-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .slide-left.visible { opacity: 1; transform: translateX(0); }
+        .slide-right { opacity: 0; transform: translateX(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .slide-right.visible { opacity: 1; transform: translateX(0); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--teal); padding: 20px; gap: 16px; }
+            .nav-links.open { display: flex; }
+            .menu-toggle { display: block; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .page-hero-content h1 { font-size: 2.2rem; }
+            .contact-main { padding: 50px 20px; }
+            .map-section { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <a href="index.html" class="nav-logo">АВТОСЕРВИЗ ДОВЕРИЕ<span>Довери ни колата си</span></a>
+    <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+    <ul class="nav-links">
+        <li><a href="index.html">Начало</a></li>
+        <li><a href="about.html">За нас</a></li>
+        <li><a href="services.html">Услуги</a></li>
+        <li><a href="prices.html">Ценоразпис</a></li>
+        <li><a href="contact.html" class="active">Запази час</a></li>
+    </ul>
+</nav>
+
+<!-- Page Hero -->
+<section class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+        <h1>Запази <span>час</span></h1>
+        <p>Лесно и бързо — ние се грижим за останалото</p>
+    </div>
+</section>
+
+<!-- Promise Bar -->
+<div class="promise-bar">
+    &#128222; Ще ви се обадим до 30 минути след изпращане на заявката!
+</div>
+
+<!-- Main Content -->
+<section class="contact-main">
+    <div class="contact-grid">
+        <!-- Booking Form -->
+        <div class="booking-form slide-left">
+            <h2>Заявка за час</h2>
+            <p class="subtitle">Попълнете формата и ще се свържем с вас максимално бързо.</p>
+
+            <form onsubmit="event.preventDefault(); document.getElementById('success-msg').style.display='block'; this.reset();">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Вашето име *</label>
+                        <input type="text" id="name" name="name" placeholder="Иван Петров" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Телефон *</label>
+                        <input type="tel" id="phone" name="phone" placeholder="0888 123 456" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="car">Марка и модел *</label>
+                        <input type="text" id="car" name="car" placeholder="VW Golf VII 2.0 TDI" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Предпочитана дата</label>
+                        <input type="date" id="date" name="date">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="service">Тип услуга *</label>
+                    <select id="service" name="service" required>
+                        <option value="" disabled selected>Изберете услуга</option>
+                        <option value="diagnostics">Диагностика</option>
+                        <option value="engine">Двигател</option>
+                        <option value="suspension">Ходова част</option>
+                        <option value="brakes">Спирачки</option>
+                        <option value="electrical">Електрика</option>
+                        <option value="tires">Гуми</option>
+                        <option value="oil">Масла</option>
+                        <option value="ac">Климатик</option>
+                        <option value="other">Друго</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Описание на проблема</label>
+                    <textarea id="description" name="description" placeholder="Разкажете ни повече за проблема, който изпитвате с колата..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Изпрати заявка</button>
+            </form>
+
+            <div id="success-msg" style="display: none; margin-top: 20px; background: rgba(255,159,28,0.15); border: 1px solid var(--orange); border-radius: 8px; padding: 16px; text-align: center;">
+                <p style="color: var(--orange); font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 600;">&#10003; Заявката е изпратена успешно!</p>
+                <p style="font-size: 0.85rem; opacity: 0.7; margin-top: 6px;">Ще ви се обадим до 30 минути.</p>
+            </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-info slide-right">
+            <div class="info-card">
+                <h3>&#128222; Телефон</h3>
+                <p><a href="tel:0877333555" style="font-size: 1.3rem; font-weight: 500;">0877 333 555</a></p>
+            </div>
+
+            <div class="info-card">
+                <h3>&#128231; Имейл</h3>
+                <p><a href="mailto:doverie@autoservice.bg">doverie@autoservice.bg</a></p>
+            </div>
+
+            <div class="info-card">
+                <h3>&#128205; Адрес</h3>
+                <p>ул. Майстор Алеков 12<br>Пловдив</p>
+            </div>
+
+            <div class="info-card">
+                <h3>&#128336; Работно време</h3>
+                <table class="hours-table">
+                    <tr><td>Понеделник - Петък</td><td>08:00 - 18:30</td></tr>
+                    <tr><td>Събота</td><td>09:00 - 14:00</td></tr>
+                    <tr><td>Неделя</td><td>Затворено</td></tr>
+                </table>
+            </div>
+
+            <div class="info-card" style="border-left-color: var(--orange); background: rgba(255,159,28,0.08);">
+                <h3>&#128737; Нашето обещание</h3>
+                <p>Без скрити такси. Без ненужни ремонти. Без изненади. Само честна и качествена работа.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map -->
+<section class="map-section">
+    <h2 style="text-align: center; font-size: 2rem; margin-bottom: 30px; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase;">Намерете <span style="color: var(--orange);">ни</span></h2>
+    <div class="map-container fade-in">
+        <div class="map-placeholder">
+            <div class="icon">&#128205;</div>
+            <p class="address">ул. Майстор Алеков 12, Пловдив</p>
+            <p>Лесен достъп от центъра. Безплатен паркинг за клиенти.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Response Promise -->
+<section class="response-promise">
+    <div class="promise-box fade-in">
+        <div class="icon">&#9201;</div>
+        <h2>Ще ви се обадим до</h2>
+        <div class="time">30 минути</div>
+        <p>След като получим вашата заявка, наш консултант ще се свърже с вас до 30 минути в работно време, за да потвърди часа и да отговори на всичките ви въпроси.</p>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-name">АВТОСЕРВИЗ ДОВЕРИЕ</div>
+    <p style="font-size: 0.9rem; opacity: 0.7;">Довери ни колата си</p>
+    <div class="footer-links">
+        <a href="index.html">Начало</a>
+        <a href="about.html">За нас</a>
+        <a href="services.html">Услуги</a>
+        <a href="prices.html">Ценоразпис</a>
+        <a href="contact.html">Запази час</a>
+    </div>
+    <p style="margin-top: 12px; font-size: 0.85rem; opacity: 0.7;">&#128222; 0877 333 555 &nbsp;|&nbsp; &#128231; doverie@autoservice.bg</p>
+    <p class="footer-copy">&copy; 2026 Автосервиз Доверие. Всички права запазени.</p>
+</footer>
+
+<!-- Scroll Animations -->
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-in, .slide-left, .slide-right').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

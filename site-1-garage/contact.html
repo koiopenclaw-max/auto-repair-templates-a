@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запази час — ГАРАЖ ВЛАСОВ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Barlow:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Barlow', sans-serif; background: #1A1A1A; color: #D4D4D4; overflow-x: hidden; }
+        a { color: #D4D4D4; text-decoration: none; transition: color 0.3s; }
+        a:hover { color: #CC0000; }
+
+        .emergency-banner { background: #CC0000; color: #fff; text-align: center; padding: 10px 20px; font-weight: 600; font-size: 0.95rem; animation: pulse-bg 2s infinite; }
+        .emergency-banner a { color: #fff; font-weight: 700; text-decoration: underline; }
+        @keyframes pulse-bg { 0%,100% { background: #CC0000; } 50% { background: #a00000; } }
+
+        nav { background: rgba(26,26,26,0.95); backdrop-filter: blur(10px); padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 999; border-bottom: 2px solid #CC0000; }
+        .nav-logo { font-family: 'Teko', sans-serif; font-size: 1.8rem; font-weight: 700; color: #CC0000; letter-spacing: 2px; }
+        .nav-links { display: flex; gap: 25px; list-style: none; }
+        .nav-links a { font-weight: 500; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; }
+        .nav-links a.active { color: #CC0000; }
+        .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .nav-toggle span { width: 25px; height: 2px; background: #D4D4D4; transition: 0.3s; }
+
+        .page-header { position: relative; height: 35vh; min-height: 250px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .page-header-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?w=1920&q=80') center/cover no-repeat; filter: brightness(0.2); }
+        .page-header h1 { position: relative; z-index: 2; font-family: 'Teko', sans-serif; font-size: clamp(2.5rem, 6vw, 4.5rem); color: #fff; letter-spacing: 5px; }
+        .page-header p { position: relative; z-index: 2; font-size: 1.1rem; color: #999; margin-top: 8px; }
+
+        .red-stripe { height: 6px; background: linear-gradient(90deg, #1A1A1A, #CC0000, #CC0000, #1A1A1A); }
+        .checkered { height: 20px; background: repeating-conic-gradient(#2a2a2a 0% 25%, #1A1A1A 0% 50%) 0 0 / 20px 20px; }
+
+        .contact-layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 0; max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+
+        .booking-form { background: #222; border: 1px solid #333; padding: 40px; }
+        .booking-form h2 { font-family: 'Teko', sans-serif; font-size: 2rem; color: #fff; letter-spacing: 3px; margin-bottom: 8px; }
+        .booking-form .subtitle { font-size: 0.9rem; color: #777; margin-bottom: 25px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; font-weight: 500; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 12px 15px; background: #1A1A1A; border: 1px solid #333; color: #D4D4D4;
+            font-family: 'Barlow', sans-serif; font-size: 0.95rem; outline: none; transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #CC0000; box-shadow: 0 0 0 3px rgba(204,0,0,0.1); }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .form-group select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23CC0000' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 15px center; }
+        .form-group select option { background: #1A1A1A; color: #D4D4D4; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .submit-btn {
+            width: 100%; padding: 14px; background: #CC0000; color: #fff; border: none; cursor: pointer;
+            font-family: 'Teko', sans-serif; font-size: 1.3rem; letter-spacing: 3px; text-transform: uppercase; transition: 0.3s;
+        }
+        .submit-btn:hover { background: #fff; color: #1A1A1A; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(204,0,0,0.3); }
+
+        .contact-info { background: #111; border: 1px solid #333; border-left: none; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; }
+        .contact-info h2 { font-family: 'Teko', sans-serif; font-size: 2rem; color: #fff; letter-spacing: 3px; margin-bottom: 25px; }
+        .info-item { margin-bottom: 25px; }
+        .info-item .label { font-family: 'Teko', sans-serif; font-size: 1.1rem; color: #CC0000; letter-spacing: 2px; margin-bottom: 5px; }
+        .info-item p { color: #999; line-height: 1.7; }
+        .info-item a { color: #D4D4D4; }
+        .info-item a:hover { color: #CC0000; }
+
+        .hours-table { width: 100%; margin-top: 10px; }
+        .hours-table tr { border-bottom: 1px solid #2a2a2a; }
+        .hours-table td { padding: 8px 0; font-size: 0.9rem; }
+        .hours-table td:first-child { color: #999; }
+        .hours-table td:last-child { text-align: right; font-family: 'Source Code Pro', monospace; color: #D4D4D4; font-size: 0.85rem; }
+        .hours-table .today td { color: #CC0000; font-weight: 600; }
+
+        .emergency-section { background: linear-gradient(135deg, #CC0000 0%, #8b0000 100%); padding: 60px 20px; text-align: center; position: relative; overflow: hidden; }
+        .emergency-section::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,0,0,0.05) 10px, rgba(0,0,0,0.05) 20px); }
+        .emergency-section h2 { font-family: 'Teko', sans-serif; font-size: 2.8rem; color: #fff; letter-spacing: 3px; margin-bottom: 10px; position: relative; }
+        .emergency-section p { color: rgba(255,255,255,0.9); margin-bottom: 20px; max-width: 600px; margin-left: auto; margin-right: auto; position: relative; }
+        .emergency-phone { font-family: 'Teko', sans-serif; font-size: 3.5rem; color: #fff; letter-spacing: 3px; display: block; margin-bottom: 10px; position: relative; animation: phone-pulse 1.5s ease-in-out infinite; }
+        .emergency-badge { display: inline-block; background: rgba(255,255,255,0.15); border: 2px solid rgba(255,255,255,0.4); padding: 8px 24px; font-family: 'Teko', sans-serif; font-size: 1.1rem; color: #fff; letter-spacing: 2px; position: relative; margin-top: 10px; }
+        @keyframes phone-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+
+        .map-section { padding: 0; }
+        .map-placeholder { width: 100%; height: 380px; background: #161616; border-top: 4px solid #333; border-bottom: 4px solid #333; display: flex; align-items: center; justify-content: center; flex-direction: column; position: relative; overflow: hidden; }
+        .map-placeholder::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(204,0,0,0.05) 0%, transparent 70%); }
+        .map-placeholder .icon { font-size: 3rem; color: #CC0000; margin-bottom: 10px; position: relative; }
+        .map-placeholder p { color: #555; font-size: 0.9rem; position: relative; }
+        .map-placeholder .address { font-family: 'Teko', sans-serif; font-size: 1.3rem; color: #888; letter-spacing: 1px; margin-top: 5px; position: relative; }
+
+        .checkered-divider { height: 30px; background: repeating-conic-gradient(#2a2a2a 0% 25%, #1A1A1A 0% 50%) 0 0 / 30px 30px; position: relative; }
+        .checkered-divider::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #1A1A1A 0%, transparent 15%, transparent 85%, #1A1A1A 100%); }
+
+        footer { background: #111; border-top: 2px solid #CC0000; padding: 40px 20px; text-align: center; }
+        .footer-content { max-width: 1000px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-around; gap: 30px; text-align: left; }
+        .footer-col h4 { font-family: 'Teko', sans-serif; font-size: 1.3rem; color: #CC0000; margin-bottom: 15px; letter-spacing: 2px; }
+        .footer-col p, .footer-col a { font-size: 0.9rem; color: #888; line-height: 2; display: block; }
+        .footer-bottom { margin-top: 30px; padding-top: 20px; border-top: 1px solid #333; font-size: 0.8rem; color: #555; }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .reveal-left.visible { opacity: 1; transform: translateX(0); }
+        .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+        @media (max-width: 768px) {
+            nav { padding: 12px 20px; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: #1A1A1A; flex-direction: column; padding: 20px; border-bottom: 2px solid #CC0000; }
+            .nav-links.open { display: flex; }
+            .nav-toggle { display: flex; }
+            .contact-layout { grid-template-columns: 1fr; }
+            .contact-info { border-left: 1px solid #333; border-top: none; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer-content { flex-direction: column; text-align: center; }
+            .emergency-phone { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Emergency Banner -->
+<div class="emergency-banner">
+    Спешен ремонт 24/7? Обади се СЕГА: <a href="tel:0888123457">0888 123 457</a> — Денонощна помощ!
+</div>
+
+<!-- Navigation -->
+<nav>
+    <a href="index.html" class="nav-logo">ГАРАЖ ВЛАСОВ</a>
+    <div class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+        <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="index.html">Начало</a></li>
+        <li><a href="about.html">За нас</a></li>
+        <li><a href="services.html">Услуги</a></li>
+        <li><a href="prices.html">Ценоразпис</a></li>
+        <li><a href="contact.html" class="active">Запази час</a></li>
+    </ul>
+</nav>
+
+<!-- Page Header -->
+<section class="page-header">
+    <div class="page-header-bg"></div>
+    <h1>ЗАПАЗИ ЧАС</h1>
+</section>
+
+<div class="red-stripe"></div>
+<div class="checkered"></div>
+
+<!-- Contact Layout -->
+<div class="contact-layout">
+    <!-- Booking Form -->
+    <div class="booking-form reveal-left">
+        <h2>РЕЗЕРВИРАЙ ОНЛАЙН</h2>
+        <p class="subtitle">Попълнете формата и ще се свържем с Вас до 1 час за потвърждение.</p>
+        <form onsubmit="event.preventDefault(); document.getElementById('success-msg').style.display='block'; this.reset();">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Име и фамилия *</label>
+                    <input type="text" id="name" name="name" placeholder="Иван Иванов" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Телефон *</label>
+                    <input type="tel" id="phone" name="phone" placeholder="0888 000 000" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="car">Марка и модел *</label>
+                <input type="text" id="car" name="car" placeholder="BMW 320d F30, 2018 г." required>
+            </div>
+            <div class="form-group">
+                <label for="service">Тип услуга *</label>
+                <select id="service" name="service" required>
+                    <option value="" disabled selected>Избери услуга...</option>
+                    <option value="diagnostika">Диагностика</option>
+                    <option value="dvigatel">Ремонт двигател</option>
+                    <option value="hodova">Ходова част</option>
+                    <option value="spirachki">Спирачки</option>
+                    <option value="elektrika">Електрика</option>
+                    <option value="gumi">Гуми</option>
+                    <option value="drugo">Друго</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="date">Предпочитана дата *</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+            <div class="form-group">
+                <label for="description">Описание на проблема</label>
+                <textarea id="description" name="description" placeholder="Опишете проблема или какво обслужване Ви е необходимо..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn">ИЗПРАТИ ЗАЯВКА</button>
+            <div id="success-msg" style="display:none; margin-top:15px; padding:15px; background:#1a3a1a; border:1px solid #2d5a2d; color:#6fdc6f; text-align:center; font-size:0.95rem;">
+                &#10003; Заявката е изпратена успешно! Ще се свържем с Вас до 1 час.
+            </div>
+        </form>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="contact-info reveal-right">
+        <div>
+            <h2>КОНТАКТИ</h2>
+            <div class="info-item">
+                <div class="label">АДРЕС</div>
+                <p>ул. Индустриална 45<br>София</p>
+            </div>
+            <div class="info-item">
+                <div class="label">ТЕЛЕФОН</div>
+                <p><a href="tel:0888123456">0888 123 456</a></p>
+            </div>
+            <div class="info-item">
+                <div class="label">EMAIL</div>
+                <p><a href="mailto:info@garaj-vlasov.bg">info@garaj-vlasov.bg</a></p>
+            </div>
+            <div class="info-item">
+                <div class="label">РАБОТНО ВРЕМЕ</div>
+                <table class="hours-table">
+                    <tr><td>Понеделник — Петък</td><td>08:00 — 19:00</td></tr>
+                    <tr><td>Събота</td><td>09:00 — 15:00</td></tr>
+                    <tr><td>Неделя</td><td>Затворено</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="checkered-divider"></div>
+
+<!-- Emergency Section -->
+<section class="emergency-section reveal">
+    <h2>СПЕШЕН РЕМОНТ 24/7</h2>
+    <p>Колата Ви е спряла посред нощ? Нужна Ви е пътна помощ? Обадете се на спешната ни линия — работим денонощно, всеки ден.</p>
+    <a href="tel:0888123457" class="emergency-phone">0888 123 457</a>
+    <div class="emergency-badge">24 ЧАСА / 7 ДНИ В СЕДМИЦАТА</div>
+</section>
+
+<div class="red-stripe"></div>
+
+<!-- Map Section -->
+<section class="map-section reveal">
+    <div class="map-placeholder">
+        <div class="icon">&#9906;</div>
+        <p>Google Maps</p>
+        <div class="address">ул. Индустриална 45, София</div>
+    </div>
+</section>
+
+<div class="checkered"></div>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-col">
+            <h4>ГАРАЖ ВЛАСОВ</h4>
+            <p>Силата е в детайлите.</p>
+            <p>Професионален автосервиз в София.</p>
+        </div>
+        <div class="footer-col">
+            <h4>УСЛУГИ</h4>
+            <a href="services.html">Диагностика</a>
+            <a href="services.html">Ремонт двигатели</a>
+            <a href="services.html">Ходова част</a>
+            <a href="services.html">Спирачки</a>
+        </div>
+        <div class="footer-col">
+            <h4>НАВИГАЦИЯ</h4>
+            <a href="index.html">Начало</a>
+            <a href="about.html">За нас</a>
+            <a href="prices.html">Ценоразпис</a>
+            <a href="contact.html">Запази час</a>
+        </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 ГАРАЖ ВЛАСОВ. Всички права запазени.</div>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+    // Highlight today's working hours
+    const dayOfWeek = new Date().getDay();
+    const rows = document.querySelectorAll('.hours-table tr');
+    if (dayOfWeek >= 1 && dayOfWeek <= 5) rows[0].classList.add('today');
+    else if (dayOfWeek === 6) rows[1].classList.add('today');
+    else rows[2].classList.add('today');
+
+    // Set min date to today
+    const dateInput = document.getElementById('date');
+    if (dateInput) {
+        const now = new Date();
+        dateInput.min = now.toISOString().split('T')[0];
+    }
+</script>
+
+</body>
+</html>

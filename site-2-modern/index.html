@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АВТО ПРО ДИАГНОСТИК — Технологии за перфектен ремонт</title>
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;600;700;800&family=Work+Sans:wght@300;400;500;600&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Work Sans', sans-serif; background: #0D1117; color: #F0F6FC; line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Saira Condensed', sans-serif; text-transform: uppercase; letter-spacing: 1px; }
+        a { text-decoration: none; color: #F0F6FC; transition: color 0.3s; }
+        a:hover { color: #58A6FF; }
+        .emergency-banner { background: linear-gradient(90deg, #58A6FF, #1f6feb); text-align: center; padding: 10px 20px; font-weight: 600; position: fixed; top: 0; left: 0; right: 0; z-index: 1000; font-size: 0.95rem; }
+        .emergency-banner a { color: #fff; font-family: 'Source Code Pro', monospace; font-weight: 700; border-bottom: 2px solid rgba(255,255,255,0.5); }
+        nav { position: fixed; top: 40px; left: 0; right: 0; z-index: 999; background: rgba(13, 17, 23, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(88, 166, 255, 0.15); padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+        .logo { font-family: 'Saira Condensed', sans-serif; font-weight: 800; font-size: 1.3rem; color: #58A6FF; letter-spacing: 2px; }
+        .logo span { color: #F0F6FC; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { font-family: 'Saira Condensed', sans-serif; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1.5px; padding: 4px 0; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: #58A6FF; transition: width 0.3s; }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .hamburger span { width: 24px; height: 2px; background: #F0F6FC; transition: 0.3s; }
+        .hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 140px 20px 80px; }
+        .hero-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=1600&q=80') center/cover; }
+        .hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(13,17,23,0.92) 0%, rgba(13,17,23,0.7) 50%, rgba(88,166,255,0.15) 100%); }
+        .hero-content { position: relative; z-index: 2; max-width: 800px; }
+        .hero-content h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 800; margin-bottom: 16px; line-height: 1.1; }
+        .hero-content h1 span { color: #58A6FF; }
+        .hero-tagline { font-size: 1.25rem; font-weight: 300; color: rgba(240,246,252,0.7); margin-bottom: 36px; }
+        .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary { background: #58A6FF; color: #0D1117; padding: 14px 36px; font-family: 'Saira Condensed', sans-serif; font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; border: none; cursor: pointer; transition: all 0.3s; }
+        .btn-primary:hover { background: #79b8ff; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(88,166,255,0.3); color: #0D1117; }
+        .btn-outline { border: 2px solid #58A6FF; color: #58A6FF; padding: 12px 34px; font-family: 'Saira Condensed', sans-serif; font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; background: transparent; cursor: pointer; transition: all 0.3s; }
+        .btn-outline:hover { background: rgba(88,166,255,0.1); color: #58A6FF; }
+        section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-label { font-family: 'Source Code Pro', monospace; font-size: 0.8rem; color: #58A6FF; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; }
+        .section-title { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700; margin-bottom: 48px; }
+        .section-title span { color: #58A6FF; }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .timeline { display: flex; align-items: flex-start; justify-content: space-between; position: relative; padding: 40px 0; flex-wrap: wrap; gap: 20px; }
+        .timeline::before { content: ''; position: absolute; top: 68px; left: 5%; right: 5%; height: 2px; background: linear-gradient(90deg, #58A6FF, rgba(88,166,255,0.2)); }
+        .timeline-step { flex: 1; min-width: 140px; text-align: center; position: relative; z-index: 2; }
+        .step-icon { width: 64px; height: 64px; border-radius: 50%; background: #0D1117; border: 2px solid #58A6FF; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 1.5rem; box-shadow: 0 0 20px rgba(88,166,255,0.2); }
+        .step-num { font-family: 'Source Code Pro', monospace; font-size: 0.75rem; color: #58A6FF; margin-bottom: 4px; }
+        .step-label { font-family: 'Saira Condensed', sans-serif; font-size: 1.1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .step-desc { font-size: 0.8rem; color: rgba(240,246,252,0.5); margin-top: 4px; }
+        .equipment-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+        .equip-card { background: rgba(88,166,255,0.04); border: 1px solid rgba(88,166,255,0.12); padding: 32px 24px; transition: all 0.4s; position: relative; overflow: hidden; }
+        .equip-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #58A6FF, transparent); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+        .equip-card:hover::before { transform: scaleX(1); }
+        .equip-card:hover { border-color: rgba(88,166,255,0.35); transform: translateY(-4px); }
+        .equip-icon { font-size: 2rem; margin-bottom: 16px; }
+        .equip-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+        .equip-card p { font-size: 0.9rem; color: rgba(240,246,252,0.6); }
+        .equip-spec { font-family: 'Source Code Pro', monospace; font-size: 0.75rem; color: #58A6FF; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(88,166,255,0.1); }
+        .report-section { background: rgba(88,166,255,0.03); border: 1px solid rgba(88,166,255,0.1); padding: 48px; margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        .report-mockup { background: #161b22; border: 1px solid rgba(88,166,255,0.2); padding: 24px; font-family: 'Source Code Pro', monospace; font-size: 0.8rem; }
+        .report-header { color: #58A6FF; border-bottom: 1px solid rgba(88,166,255,0.2); padding-bottom: 12px; margin-bottom: 16px; font-weight: 600; }
+        .report-line { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed rgba(240,246,252,0.08); }
+        .report-status-ok { color: #3fb950; }
+        .report-status-warn { color: #d29922; }
+        .report-status-bad { color: #f85149; }
+        .report-info h3 { font-size: 1.6rem; margin-bottom: 16px; }
+        .report-info p { color: rgba(240,246,252,0.6); margin-bottom: 16px; font-size: 0.95rem; }
+        .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; padding: 60px 0; text-align: center; }
+        .stat-item { padding: 32px; border: 1px solid rgba(88,166,255,0.1); }
+        .stat-num { font-family: 'Saira Condensed', sans-serif; font-size: 3rem; font-weight: 800; color: #58A6FF; }
+        .stat-label { font-size: 0.9rem; color: rgba(240,246,252,0.6); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+        footer { background: #0a0e14; border-top: 1px solid rgba(88,166,255,0.1); padding: 48px 20px 24px; margin-top: 60px; }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+        .footer-brand .logo { font-size: 1.1rem; margin-bottom: 12px; display: block; }
+        .footer-brand p { font-size: 0.85rem; color: rgba(240,246,252,0.4); }
+        footer h4 { font-family: 'Saira Condensed', sans-serif; font-size: 0.9rem; color: #58A6FF; letter-spacing: 2px; margin-bottom: 16px; }
+        footer ul { list-style: none; }
+        footer li { margin-bottom: 8px; }
+        footer li a { font-size: 0.85rem; color: rgba(240,246,252,0.5); }
+        footer li a:hover { color: #58A6FF; }
+        .footer-bottom { max-width: 1200px; margin: 32px auto 0; padding-top: 24px; border-top: 1px solid rgba(88,166,255,0.08); text-align: center; font-size: 0.8rem; color: rgba(240,246,252,0.3); }
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; background: rgba(13,17,23,0.97); flex-direction: column; padding: 20px 40px; gap: 16px; border-bottom: 1px solid rgba(88,166,255,0.15); }
+            .nav-links.open { display: flex; }
+            .report-section { grid-template-columns: 1fr; padding: 24px; }
+            .stats-row { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .timeline::before { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="emergency-banner">
+    Нужна ви помощ? Звъннете сега: <a href="tel:0899456789">0899 456 789</a> | Работим денонощно при аварии
+</div>
+
+<nav>
+    <a href="index.html" class="logo">АВТО ПРО <span>ДИАГНОСТИК</span></a>
+    <div class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+        <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="index.html" class="active">Начало</a></li>
+        <li><a href="about.html">За нас</a></li>
+        <li><a href="services.html">Услуги</a></li>
+        <li><a href="prices.html">Ценоразпис</a></li>
+        <li><a href="contact.html">Запази час</a></li>
+    </ul>
+</nav>
+
+<header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content fade-in">
+        <h1>АВТО ПРО <span>ДИАГНОСТИК</span></h1>
+        <p class="hero-tagline">Технологии за перфектен ремонт</p>
+        <div class="hero-btns">
+            <a href="contact.html" class="btn-primary">Запази час онлайн</a>
+            <a href="services.html" class="btn-outline">Нашите услуги</a>
+        </div>
+    </div>
+</header>
+
+<section>
+    <div class="fade-in">
+        <p class="section-label">// Процес</p>
+        <h2 class="section-title">Как <span>работим</span></h2>
+    </div>
+    <div class="timeline fade-in">
+        <div class="timeline-step">
+            <div class="step-icon">&#128203;</div>
+            <p class="step-num">01</p>
+            <p class="step-label">Прием</p>
+            <p class="step-desc">Записване и оглед</p>
+        </div>
+        <div class="timeline-step">
+            <div class="step-icon">&#128269;</div>
+            <p class="step-num">02</p>
+            <p class="step-label">Диагностика</p>
+            <p class="step-desc">Компютърна проверка</p>
+        </div>
+        <div class="timeline-step">
+            <div class="step-icon">&#128196;</div>
+            <p class="step-num">03</p>
+            <p class="step-label">Оферта</p>
+            <p class="step-desc">Прозрачна цена</p>
+        </div>
+        <div class="timeline-step">
+            <div class="step-icon">&#128295;</div>
+            <p class="step-num">04</p>
+            <p class="step-label">Ремонт</p>
+            <p class="step-desc">Професионално изпълнение</p>
+        </div>
+        <div class="timeline-step">
+            <div class="step-icon">&#9989;</div>
+            <p class="step-num">05</p>
+            <p class="step-label">Контрол</p>
+            <p class="step-desc">Финална проверка</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="fade-in">
+        <p class="section-label">// Оборудване</p>
+        <h2 class="section-title">Професионална <span>техника</span></h2>
+    </div>
+    <div class="equipment-grid">
+        <div class="equip-card fade-in">
+            <div class="equip-icon">&#128187;</div>
+            <h3>Диагностичен скенер</h3>
+            <p>Мултимарков OBD-II скенер за пълна компютърна диагностика на всички електронни системи в автомобила.</p>
+            <p class="equip-spec">Bosch KTS 560 | 50+ марки</p>
+        </div>
+        <div class="equip-card fade-in">
+            <div class="equip-icon">&#9881;</div>
+            <h3>3D Реглаж</h3>
+            <p>Прецизно регулиране на геометрията на ходовата част с 3D камери и лазерна точност.</p>
+            <p class="equip-spec">Hunter HawkEye Elite | 0.01&deg; точност</p>
+        </div>
+        <div class="equip-card fade-in">
+            <div class="equip-icon">&#128296;</div>
+            <h3>Хидравличен подемник</h3>
+            <p>Двуколонен подемник за удобен достъп до всички компоненти на ходовата част и спирачната система.</p>
+            <p class="equip-spec">Ravaglioli KPN | 4.0 тона</p>
+        </div>
+        <div class="equip-card fade-in">
+            <div class="equip-icon">&#127777;</div>
+            <h3>Климатична станция</h3>
+            <p>Автоматична станция за диагностика, вакуумиране и зареждане на автоклиматици с R134a и R1234yf.</p>
+            <p class="equip-spec">Texa Konfort 780R | Dual gas</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="fade-in">
+        <p class="section-label">// Дигитален отчет</p>
+        <h2 class="section-title">Прозрачна <span>инспекция</span></h2>
+    </div>
+    <div class="report-section fade-in">
+        <div class="report-mockup">
+            <div class="report-header">ИНСПЕКЦИЯ #2024-0847 | BMW 320d F30</div>
+            <div class="report-line"><span>Двигател / масло</span><span class="report-status-ok">[ OK ]</span></div>
+            <div class="report-line"><span>Спирачни накладки предни</span><span class="report-status-warn">[ 35% ]</span></div>
+            <div class="report-line"><span>Спирачни дискове предни</span><span class="report-status-ok">[ OK ]</span></div>
+            <div class="report-line"><span>Амортисьори</span><span class="report-status-ok">[ OK ]</span></div>
+            <div class="report-line"><span>Карета / маншони</span><span class="report-status-bad">[ !!! ]</span></div>
+            <div class="report-line"><span>Акумулатор</span><span class="report-status-warn">[ 62% ]</span></div>
+            <div class="report-line"><span>Антифриз ниво</span><span class="report-status-ok">[ OK ]</span></div>
+            <div class="report-line"><span>Светлини</span><span class="report-status-ok">[ OK ]</span></div>
+        </div>
+        <div class="report-info">
+            <h3>Получавате пълен дигитален отчет</h3>
+            <p>След всяка инспекция получавате детайлен доклад с цветово кодиране: зелено (добро), жълто (следете) и червено (спешна подмяна). Всичко прозрачно, без скрити проблеми.</p>
+            <p>Отчетът включва снимки, измервания и препоръки от нашите техници. Изпращаме го на имейл или Viber.</p>
+            <a href="contact.html" class="btn-primary" style="display:inline-block; margin-top:12px;">Запишете се за преглед</a>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="stats-row fade-in">
+        <div class="stat-item">
+            <div class="stat-num">10+</div>
+            <div class="stat-label">Години опит</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">8000+</div>
+            <div class="stat-label">Доволни клиенти</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num">50+</div>
+            <div class="stat-label">Обслужвани марки</div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <span class="logo">АВТО ПРО <span>ДИАГНОСТИК</span></span>
+            <p>Технологии за перфектен ремонт. Модерен сервиз с професионално оборудване и компютърна диагностика за всички марки автомобили.</p>
+        </div>
+        <div>
+            <h4>Навигация</h4>
+            <ul>
+                <li><a href="index.html">Начало</a></li>
+                <li><a href="about.html">За нас</a></li>
+                <li><a href="services.html">Услуги</a></li>
+                <li><a href="prices.html">Ценоразпис</a></li>
+                <li><a href="contact.html">Запази час</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Услуги</h4>
+            <ul>
+                <li><a href="services.html">Диагностика</a></li>
+                <li><a href="services.html">Двигатели</a></li>
+                <li><a href="services.html">Ходова част</a></li>
+                <li><a href="services.html">Електроника</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Контакти</h4>
+            <ul>
+                <li><a href="tel:0899456789">0899 456 789</a></li>
+                <li><a href="mailto:info@avtoprodiag.bg">info@avtoprodiag.bg</a></li>
+                <li><a href="contact.html">бул. Технологичен 45</a></li>
+                <li><a href="contact.html">София 1000</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2026 АВТО ПРО ДИАГНОСТИК. Всички права запазени.
+    </div>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

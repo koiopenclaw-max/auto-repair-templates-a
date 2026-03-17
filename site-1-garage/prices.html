@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ценоразпис — ГАРАЖ ВЛАСОВ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Barlow:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Barlow', sans-serif; background: #1A1A1A; color: #D4D4D4; overflow-x: hidden; }
+        a { color: #D4D4D4; text-decoration: none; transition: color 0.3s; }
+        a:hover { color: #CC0000; }
+
+        .emergency-banner { background: #CC0000; color: #fff; text-align: center; padding: 10px 20px; font-weight: 600; font-size: 0.95rem; }
+        .emergency-banner a { color: #fff; font-weight: 700; text-decoration: underline; }
+        nav { background: rgba(26,26,26,0.95); backdrop-filter: blur(10px); padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 999; border-bottom: 2px solid #CC0000; }
+        .nav-logo { font-family: 'Teko', sans-serif; font-size: 1.8rem; font-weight: 700; color: #CC0000; letter-spacing: 2px; }
+        .nav-links { display: flex; gap: 25px; list-style: none; }
+        .nav-links a { font-weight: 500; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; }
+        .nav-links a.active { color: #CC0000; }
+        .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .nav-toggle span { width: 25px; height: 2px; background: #D4D4D4; }
+
+        .page-header { position: relative; height: 35vh; min-height: 250px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .page-header-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1504222490345-c075b6008014?w=1920&q=80') center/cover no-repeat; filter: brightness(0.2); }
+        .page-header h1 { position: relative; z-index: 2; font-family: 'Teko', sans-serif; font-size: clamp(2.5rem, 6vw, 4.5rem); color: #fff; letter-spacing: 5px; }
+
+        .red-stripe { height: 6px; background: linear-gradient(90deg, #1A1A1A, #CC0000, #CC0000, #1A1A1A); }
+        .checkered { height: 20px; background: repeating-conic-gradient(#2a2a2a 0% 25%, #1A1A1A 0% 50%) 0 0 / 20px 20px; }
+
+        /* Pricing Intro */
+        .pricing-intro { text-align: center; padding: 60px 20px 20px; max-width: 700px; margin: 0 auto; }
+        .pricing-intro h2 { font-family: 'Teko', sans-serif; font-size: 2rem; color: #fff; letter-spacing: 3px; margin-bottom: 10px; }
+        .pricing-intro p { color: #888; line-height: 1.7; }
+
+        /* Price Tables */
+        .price-section { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .price-category { margin-bottom: 50px; }
+        .price-category h3 { font-family: 'Teko', sans-serif; font-size: 1.8rem; color: #CC0000; letter-spacing: 3px; padding-bottom: 10px; border-bottom: 2px solid #333; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .price-category h3 .icon { font-size: 1.3rem; }
+
+        .price-table { width: 100%; border-collapse: collapse; }
+        .price-table tr { border-bottom: 1px solid #2a2a2a; transition: background 0.2s; }
+        .price-table tr:hover { background: #222; }
+        .price-table td { padding: 14px 10px; vertical-align: middle; }
+        .price-table td:first-child { color: #D4D4D4; font-size: 0.95rem; }
+        .price-table td:last-child { text-align: right; font-family: 'Source Code Pro', monospace; font-size: 0.95rem; font-weight: 600; color: #CC0000; white-space: nowrap; }
+        .price-table .note { font-size: 0.8rem; color: #666; display: block; margin-top: 3px; }
+
+        /* Promo Section */
+        .promo-section { background: #111; padding: 60px 20px; }
+        .promo-section h2 { text-align: center; font-family: 'Teko', sans-serif; font-size: 2.2rem; color: #fff; letter-spacing: 3px; margin-bottom: 40px; }
+        .promo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; max-width: 1000px; margin: 0 auto; }
+        .promo-card { background: #1A1A1A; border: 2px solid #CC0000; padding: 30px; position: relative; overflow: hidden; }
+        .promo-card::before { content: 'ПРОМО'; position: absolute; top: 15px; right: -30px; background: #CC0000; color: #fff; font-family: 'Teko', sans-serif; font-size: 0.85rem; padding: 3px 35px; transform: rotate(45deg); letter-spacing: 2px; }
+        .promo-card h3 { font-family: 'Teko', sans-serif; font-size: 1.5rem; color: #fff; letter-spacing: 2px; margin-bottom: 10px; }
+        .promo-card p { color: #999; font-size: 0.9rem; line-height: 1.6; margin-bottom: 15px; }
+        .promo-card .price { font-family: 'Source Code Pro', monospace; font-size: 1.8rem; color: #CC0000; font-weight: 700; }
+        .promo-card .old-price { font-family: 'Source Code Pro', monospace; font-size: 1rem; color: #666; text-decoration: line-through; margin-left: 10px; }
+
+        /* Free Diag Banner */
+        .free-diag { background: linear-gradient(135deg, #CC0000, #8b0000); padding: 50px 20px; text-align: center; }
+        .free-diag h2 { font-family: 'Teko', sans-serif; font-size: 2.5rem; color: #fff; letter-spacing: 3px; margin-bottom: 10px; }
+        .free-diag p { color: rgba(255,255,255,0.9); max-width: 600px; margin: 0 auto 25px; line-height: 1.6; }
+        .free-diag a { display: inline-block; background: #fff; color: #1A1A1A; padding: 12px 35px; font-family: 'Teko', sans-serif; font-size: 1.2rem; letter-spacing: 2px; transition: 0.3s; }
+        .free-diag a:hover { background: #1A1A1A; color: #fff; }
+
+        /* Disclaimer */
+        .disclaimer { max-width: 900px; margin: 0 auto; padding: 40px 20px; text-align: center; }
+        .disclaimer p { font-size: 0.85rem; color: #666; line-height: 1.7; }
+
+        footer { background: #111; border-top: 2px solid #CC0000; padding: 40px 20px; text-align: center; }
+        .footer-content { max-width: 1000px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-around; gap: 30px; text-align: left; }
+        .footer-col h4 { font-family: 'Teko', sans-serif; font-size: 1.3rem; color: #CC0000; margin-bottom: 15px; letter-spacing: 2px; }
+        .footer-col p, .footer-col a { font-size: 0.9rem; color: #888; line-height: 2; display: block; }
+        .footer-bottom { margin-top: 30px; padding-top: 20px; border-top: 1px solid #333; font-size: 0.8rem; color: #555; }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s, transform 0.8s; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            nav { padding: 12px 20px; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: #1A1A1A; flex-direction: column; padding: 20px; border-bottom: 2px solid #CC0000; }
+            .nav-links.open { display: flex; }
+            .nav-toggle { display: flex; }
+            .price-table td { padding: 10px 5px; font-size: 0.85rem; }
+            .footer-content { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="emergency-banner">
+    Спешен ремонт? Обади се: <a href="tel:0888123456">0888 123 456</a>
+</div>
+
+<nav>
+    <a href="index.html" class="nav-logo">ГАРАЖ ВЛАСОВ</a>
+    <div class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+        <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="index.html">Начало</a></li>
+        <li><a href="about.html">За нас</a></li>
+        <li><a href="services.html">Услуги</a></li>
+        <li><a href="prices.html" class="active">Ценоразпис</a></li>
+        <li><a href="contact.html">Запази час</a></li>
+    </ul>
+</nav>
+
+<section class="page-header">
+    <div class="page-header-bg"></div>
+    <h1>ЦЕНОРАЗПИС</h1>
+</section>
+
+<div class="red-stripe"></div>
+
+<!-- Intro -->
+<div class="pricing-intro reveal">
+    <h2>ЧЕСТНИ ЦЕНИ, БЕЗ СКРИТИ РАЗХОДИ</h2>
+    <p>Всички цени включват труд. Части се заплащат допълнително по договорка. Предоставяме детайлна оферта преди всеки ремонт.</p>
+</div>
+
+<!-- Price Tables -->
+<section class="price-section">
+
+    <!-- Диагностика -->
+    <div class="price-category reveal">
+        <h3><span class="icon">&#9881;</span> ДИАГНОСТИКА</h3>
+        <table class="price-table">
+            <tr><td>Компютърна диагностика<span class="note">Четене на грешки, всички системи</span></td><td>40.00 лв</td></tr>
+            <tr><td>Разширена диагностика<span class="note">Live data, тест на датчици, осцилоскоп</span></td><td>80.00 лв</td></tr>
+            <tr><td>Диагностика преди покупка<span class="note">Пълен преглед на автомобила</span></td><td>120.00 лв</td></tr>
+            <tr><td>Преглед преди ГТП</td><td>50.00 лв</td></tr>
+        </table>
+    </div>
+
+    <!-- Двигател -->
+    <div class="price-category reveal">
+        <h3><span class="icon">&#9879;</span> ДВИГАТЕЛ</h3>
+        <table class="price-table">
+            <tr><td>Смяна на масло и филтър</td><td>30.00 лв</td></tr>
+            <tr><td>Смяна на ангренажен ремък<span class="note">Цена за труд, без части</span></td><td>150.00 - 350.00 лв</td></tr>
+            <tr><td>Смяна на водна помпа</td><td>80.00 - 200.00 лв</td></tr>
+            <tr><td>Ремонт на турбо</td><td>200.00 - 600.00 лв</td></tr>
+            <tr><td>Смяна на свещи</td><td>20.00 - 60.00 лв</td></tr>
+            <tr><td>Основен ремонт на двигател</td><td>по договаряне</td></tr>
+        </table>
+    </div>
+
+    <!-- Ходова част -->
+    <div class="price-category reveal">
+        <h3><span class="icon">&#128295;</span> ХОДОВА ЧАСТ</h3>
+        <table class="price-table">
+            <tr><td>Смяна на амортисьори (за бройка)</td><td>40.00 - 80.00 лв</td></tr>
+            <tr><td>Смяна на карета / шарнири</td><td>30.00 - 60.00 лв</td></tr>
+            <tr><td>Смяна на накрайници</td><td>25.00 - 50.00 лв</td></tr>
+            <tr><td>Смяна на стабилизираща щанга</td><td>30.00 - 50.00 лв</td></tr>
+            <tr><td>3D реглаж на геометрия</td><td>60.00 лв</td></tr>
+        </table>
+    </div>
+
+    <!-- Спирачна система -->
+    <div class="price-category reveal">
+        <h3><span class="icon">&#9211;</span> СПИРАЧНА СИСТЕМА</h3>
+        <table class="price-table">
+            <tr><td>Смяна на предни накладки</td><td>30.00 лв</td></tr>
+            <tr><td>Смяна на задни накладки</td><td>30.00 лв</td></tr>
+            <tr><td>Смяна на спирачни дискове (чифт)</td><td>40.00 - 80.00 лв</td></tr>
+            <tr><td>Смяна на спирачна течност</td><td>40.00 лв</td></tr>
+            <tr><td>Ревизия на спирачен апарат</td><td>50.00 - 100.00 лв</td></tr>
+        </table>
+    </div>
+
+    <!-- Електрика -->
+    <div class="price-category reveal">
+        <h3><span class="icon">&#9889;</span> ЕЛЕКТРИКА</h3>
+        <table class="price-table">
+            <tr><td>Смяна на акумулатор</td><td>20.00 лв</td></tr>
+            <tr><td>Смяна на алтернатор</td><td>60.00 - 120.00 лв</td></tr>
+            <tr><td>Смяна на стартер</td><td>60.00 - 120.00 лв</td></tr>
+            <tr><td>Ремонт на електрическа инсталация</td><td>от 40.00 лв/час</td></tr>
+            <tr><td>Настройка на фарове</td><td>20.00 лв</td></tr>
+        </table>
+    </div>
+
+    <!-- Гуми -->
+    <div class="price-category reveal">
+        <h3><span class="icon">&#11044;</span> ГУМИ</h3>
+        <table class="price-table">
+            <tr><td>Смяна на гуми (4 бр. на джанти)</td><td>20.00 лв</td></tr>
+            <tr><td>Монтаж + баланс (4 бр.)</td><td>40.00 лв</td></tr>
+            <tr><td>Лепене на гума</td><td>15.00 лв</td></tr>
+            <tr><td>Сезонно съхранение (6 месеца)</td><td>40.00 лв</td></tr>
+        </table>
+    </div>
+</section>
+
+<div class="checkered"></div>
+
+<!-- Promotions -->
+<section class="promo-section reveal">
+    <h2>ТЕКУЩИ ПРОМОЦИИ</h2>
+    <div class="promo-grid">
+        <div class="promo-card">
+            <h3>ЗИМЕН ПАКЕТ</h3>
+            <p>Компютърна диагностика + проверка на акумулатор + проверка на антифриз + преглед на спирачки.</p>
+            <span class="price">59.00 лв</span>
+            <span class="old-price">110.00 лв</span>
+        </div>
+        <div class="promo-card">
+            <h3>МАСЛО + ФИЛТРИ</h3>
+            <p>Смяна на масло + маслен филтър + въздушен филтър + филтър купе. Труд включен.</p>
+            <span class="price">45.00 лв</span>
+            <span class="old-price">70.00 лв</span>
+        </div>
+        <div class="promo-card">
+            <h3>СПИРАЧЕН ПАКЕТ</h3>
+            <p>Смяна на предни накладки + дискове. Включва проверка на спирачна течност и маркучи.</p>
+            <span class="price">60.00 лв</span>
+            <span class="old-price">90.00 лв</span>
+        </div>
+    </div>
+</section>
+
+<!-- Free Diagnostics -->
+<div class="free-diag">
+    <h2>БЕЗПЛАТНА ДИАГНОСТИКА ПРИ РЕМОНТ</h2>
+    <p>Запазете час за ремонт и диагностиката е напълно безплатна. Без скрити такси, без изненади.</p>
+    <a href="contact.html">ЗАПАЗИ ЧАС</a>
+</div>
+
+<!-- Disclaimer -->
+<div class="disclaimer">
+    <p>* Посочените цени са ориентировъчни и включват само труд, освен ако не е посочено друго. Крайната цена зависи от марката, модела и конкретния проблем. Винаги предоставяме подробна оферта преди започване на работа. Всички цени са с включен ДДС.</p>
+</div>
+
+<div class="red-stripe"></div>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-col">
+            <h4>КОНТАКТИ</h4>
+            <p>ул. Индустриална 15, София</p>
+            <p>Тел: 0888 123 456</p>
+            <p>Email: info@garaj-vlasov.bg</p>
+        </div>
+        <div class="footer-col">
+            <h4>РАБОТНО ВРЕМЕ</h4>
+            <p>Пон - Пет: 08:00 - 19:00</p>
+            <p>Събота: 09:00 - 15:00</p>
+            <p>Неделя: Затворено</p>
+        </div>
+        <div class="footer-col">
+            <h4>НАВИГАЦИЯ</h4>
+            <a href="index.html">Начало</a>
+            <a href="about.html">За нас</a>
+            <a href="services.html">Услуги</a>
+            <a href="contact.html">Запази час</a>
+        </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 ГАРАЖ ВЛАСОВ. Всички права запазени.</div>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

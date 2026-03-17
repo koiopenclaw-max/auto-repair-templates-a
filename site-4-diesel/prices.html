@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ценоразпис — ДИЗЕЛ ПАУЪР СЕРВИЗ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;600;700&family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --steel: #2D2D2D; --bronze: #C17817; --green: #1A3C2A; --dark: #1a1a1a; --light: #E8E0D6; }
+        body { font-family: 'IBM Plex Sans', sans-serif; background: var(--dark); color: var(--light); overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Archivo Black', sans-serif; text-transform: uppercase; letter-spacing: 1px; }
+
+        .emergency-banner {
+            background: linear-gradient(90deg, #8B0000, #CC0000, #8B0000);
+            color: #fff; text-align: center; padding: 12px 20px;
+            font-weight: 700; font-size: 1.05rem; position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            border-bottom: 3px solid var(--bronze);
+        }
+        .emergency-banner a { color: #FFD700; text-decoration: none; font-family: 'Source Code Pro', monospace; font-size: 1.2rem; }
+
+        nav {
+            background: var(--steel); padding: 0 40px; display: flex; align-items: center;
+            justify-content: space-between; position: fixed; top: 47px; width: 100%; z-index: 999;
+            border-bottom: 3px solid var(--bronze); height: 70px;
+        }
+        .nav-logo { font-family: 'Archivo Black', sans-serif; color: var(--bronze); font-size: 1.3rem; letter-spacing: 2px; }
+        .nav-logo span { color: var(--light); font-size: 0.7rem; display: block; letter-spacing: 1px; }
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a {
+            color: var(--light); text-decoration: none; font-weight: 600; font-size: 0.95rem;
+            text-transform: uppercase; letter-spacing: 1px; padding: 8px 0;
+            border-bottom: 2px solid transparent; transition: all 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--bronze); border-bottom-color: var(--bronze); }
+        .menu-toggle { display: none; background: none; border: none; color: var(--bronze); font-size: 1.8rem; cursor: pointer; }
+
+        .page-header {
+            margin-top: 117px; padding: 80px 40px; text-align: center;
+            background: linear-gradient(135deg, var(--steel), var(--dark));
+            border-bottom: 4px solid var(--bronze); position: relative;
+        }
+        .page-header h1 { color: var(--bronze); font-size: 3rem; margin-bottom: 15px; }
+        .page-header p { color: var(--light); opacity: 0.7; font-size: 1.1rem; }
+
+        /* Free Inspection Banner */
+        .free-banner {
+            background: var(--green); padding: 20px 40px; text-align: center;
+            border-bottom: 2px solid var(--bronze);
+        }
+        .free-banner p { font-family: 'Archivo Black', sans-serif; font-size: 1.1rem; color: var(--light); }
+        .free-banner span { color: var(--bronze); }
+
+        /* Oil Drip */
+        .oil-drip { position: relative; }
+        .oil-drip::before {
+            content: ''; position: absolute; top: -10px; left: 0; width: 100%; height: 30px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 30'%3E%3Cpath d='M0,0 L200,0 L200,5 Q180,5 178,15 Q176,25 170,25 Q164,25 162,15 Q160,5 140,5 Q120,5 118,20 Q116,30 110,30 Q104,30 102,15 Q100,5 80,5 Q60,5 58,12 Q56,20 50,20 Q44,20 42,12 Q40,5 20,5 Q0,5 0,0Z' fill='%23C17817' opacity='0.3'/%3E%3C/svg%3E") repeat-x;
+            background-size: 200px 30px;
+        }
+
+        /* Vehicle Tab Selector */
+        .tab-selector {
+            background: var(--steel); padding: 30px 40px; text-align: center;
+        }
+        .tab-buttons { display: inline-flex; gap: 0; }
+        .tab-btn {
+            background: var(--dark); border: 2px solid rgba(193,120,23,0.3); color: var(--light);
+            padding: 15px 35px; font-family: 'Archivo Black', sans-serif; font-size: 0.9rem;
+            cursor: pointer; transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .tab-btn:first-child { border-right: none; }
+        .tab-btn:last-child { border-left: none; }
+        .tab-btn:hover, .tab-btn.active { background: var(--bronze); color: var(--dark); border-color: var(--bronze); }
+
+        /* Price Tables */
+        .price-section { padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
+        .price-section h2 {
+            color: var(--bronze); font-size: 1.8rem; margin-bottom: 10px;
+            padding-bottom: 15px; border-bottom: 3px solid var(--bronze); display: inline-block;
+        }
+        .price-section .vehicle-label {
+            font-size: 0.85rem; opacity: 0.5; text-transform: uppercase; letter-spacing: 2px;
+            margin-bottom: 30px; display: block; margin-top: 5px;
+        }
+
+        .price-table {
+            width: 100%; border-collapse: collapse; margin-bottom: 50px;
+        }
+        .price-table thead th {
+            background: var(--steel); color: var(--bronze); font-family: 'Archivo Black', sans-serif;
+            text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px;
+            padding: 15px 20px; text-align: left; border-bottom: 3px solid var(--bronze);
+        }
+        .price-table tbody tr {
+            border-bottom: 1px solid rgba(193,120,23,0.1); transition: background 0.3s;
+        }
+        .price-table tbody tr:hover { background: rgba(193,120,23,0.05); }
+        .price-table td {
+            padding: 16px 20px; font-size: 0.95rem;
+        }
+        .price-table td:first-child { color: var(--light); font-weight: 600; }
+        .price-table td:last-child {
+            font-family: 'Source Code Pro', monospace; color: var(--bronze); font-weight: 700;
+            font-size: 1rem; text-align: right; white-space: nowrap;
+        }
+        .price-table td:nth-child(2) { opacity: 0.6; font-size: 0.9rem; }
+        .price-note {
+            font-size: 0.85rem; opacity: 0.5; margin-top: -35px; margin-bottom: 50px;
+            font-style: italic;
+        }
+
+        /* Fleet Discounts */
+        .fleet-discounts {
+            background: var(--steel); padding: 80px 40px;
+        }
+        .fleet-discounts h2 { text-align: center; color: var(--bronze); font-size: 2rem; margin-bottom: 50px; }
+        .discount-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; max-width: 1000px; margin: 0 auto; }
+        .discount-card {
+            background: var(--dark); border: 2px solid rgba(193,120,23,0.2); padding: 40px 30px;
+            text-align: center; transition: all 0.4s; position: relative; overflow: hidden;
+        }
+        .discount-card:hover { border-color: var(--bronze); transform: translateY(-3px); }
+        .discount-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: var(--bronze);
+        }
+        .discount-pct {
+            font-family: 'Archivo Black', sans-serif; font-size: 3rem; color: var(--bronze);
+            display: block; margin-bottom: 10px;
+        }
+        .discount-card h4 { color: var(--light); font-size: 1rem; margin-bottom: 12px; }
+        .discount-card p { font-size: 0.9rem; opacity: 0.7; line-height: 1.6; }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, var(--green), var(--steel)); padding: 60px 40px;
+            text-align: center;
+        }
+        .cta-section h2 { color: var(--bronze); font-size: 2rem; margin-bottom: 15px; }
+        .cta-section p { color: var(--light); opacity: 0.8; margin-bottom: 30px; }
+        .cta-btn {
+            display: inline-block; background: var(--bronze); color: var(--dark); padding: 14px 40px;
+            font-family: 'Archivo Black', sans-serif; text-transform: uppercase; text-decoration: none;
+            font-size: 1rem; letter-spacing: 1px; border: 2px solid var(--bronze); transition: all 0.3s;
+        }
+        .cta-btn:hover { background: transparent; color: var(--bronze); }
+
+        /* Footer */
+        footer {
+            background: #111; padding: 60px 40px 30px; border-top: 4px solid var(--bronze);
+        }
+        .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; max-width: 1200px; margin: 0 auto 40px; }
+        .footer-col h4 { color: var(--bronze); font-family: 'Archivo Black', sans-serif; margin-bottom: 20px; font-size: 0.95rem; text-transform: uppercase; }
+        .footer-col p, .footer-col a { color: var(--light); opacity: 0.7; font-size: 0.9rem; line-height: 2; text-decoration: none; display: block; }
+        .footer-col a:hover { color: var(--bronze); opacity: 1; }
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(193,120,23,0.2); color: var(--light); opacity: 0.4; font-size: 0.85rem; }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .emergency-banner { font-size: 0.9rem; padding: 10px 15px; }
+            nav { padding: 0 20px; top: 41px; }
+            .page-header { margin-top: 111px; }
+            .page-header h1 { font-size: 2rem; }
+            .menu-toggle { display: block; }
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; width: 100%; background: var(--steel); padding: 20px; gap: 15px; border-bottom: 3px solid var(--bronze); }
+            .nav-links.open { display: flex; }
+            .tab-buttons { flex-direction: column; }
+            .tab-btn { border: 2px solid rgba(193,120,23,0.3) !important; }
+            .price-table { font-size: 0.85rem; }
+            .price-table td, .price-table th { padding: 12px 10px; }
+            .discount-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="emergency-banner">
+        Авариен ремонт на TIR 24/7: <a href="tel:0888777999">0888 777 999</a>
+    </div>
+
+    <nav>
+        <div class="nav-logo">ДИЗЕЛ ПАУЪР СЕРВИЗ<span>Сила за тежкотоварни машини</span></div>
+        <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+        <ul class="nav-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="services.html">Услуги</a></li>
+            <li><a href="prices.html" class="active">Ценоразпис</a></li>
+            <li><a href="contact.html">Запази час</a></li>
+        </ul>
+    </nav>
+
+    <section class="page-header">
+        <h1>Ценоразпис</h1>
+        <p>Честни цени за качествен ремонт — без скрити разходи, без изненади</p>
+    </section>
+
+    <!-- Free Inspection Banner -->
+    <div class="free-banner">
+        <p>&#x2705; <span>Безплатен оглед</span> за нови клиенти — обадете се на 0888 777 999</p>
+    </div>
+
+    <!-- Vehicle Tabs -->
+    <div class="tab-selector">
+        <div class="tab-buttons">
+            <button class="tab-btn active">&#x1F699; Леки / SUV / Пикапи</button>
+            <button class="tab-btn">&#x1F690; Бусове</button>
+            <button class="tab-btn">&#x1F69B; Камиони / TIR</button>
+        </div>
+    </div>
+
+    <!-- Price Tables - Леки -->
+    <section class="price-section oil-drip fade-in">
+        <h2>Леки автомобили / SUV / Пикапи</h2>
+        <span class="vehicle-label">Дизелови двигатели до 3.0L</span>
+
+        <table class="price-table">
+            <thead>
+                <tr>
+                    <th>Услуга</th>
+                    <th>Описание</th>
+                    <th>Цена</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Компютърна диагностика</td><td>Четене на грешки, параметри на живо</td><td>40 лв.</td></tr>
+                <tr><td>Смяна масло + филтър</td><td>Включва масло до 6L</td><td>от 60 лв.</td></tr>
+                <tr><td>Ремонт на турбо</td><td>Рециклиране или подмяна</td><td>от 350 лв.</td></tr>
+                <tr><td>Common Rail инжектори</td><td>Тест и ремонт на 4 бр.</td><td>от 280 лв.</td></tr>
+                <tr><td>Горивна помпа (ВН)</td><td>Ремонт или подмяна</td><td>от 400 лв.</td></tr>
+                <tr><td>DPF регенерация</td><td>Химическо или принудително</td><td>от 150 лв.</td></tr>
+                <tr><td>EGR клапан</td><td>Почистване или подмяна</td><td>от 80 лв.</td></tr>
+                <tr><td>Ходова част — преглед</td><td>Цялостна проверка</td><td>30 лв.</td></tr>
+                <tr><td>Смяна на спирачни накладки</td><td>Предни или задни (1 ос)</td><td>от 60 лв.</td></tr>
+                <tr><td>ГТП подготовка</td><td>Преглед + корекции</td><td>от 50 лв.</td></tr>
+            </tbody>
+        </table>
+        <p class="price-note">* Цените са за труд без включени части, освен ако не е посочено друго.</p>
+
+        <h2>Бусове</h2>
+        <span class="vehicle-label">Товарни и пътнически бусове до 7.5 тона</span>
+
+        <table class="price-table">
+            <thead>
+                <tr>
+                    <th>Услуга</th>
+                    <th>Описание</th>
+                    <th>Цена</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Компютърна диагностика</td><td>Мултимарково оборудване</td><td>60 лв.</td></tr>
+                <tr><td>Смяна масло + филтри</td><td>Масло до 12L, маслен + горивен филтър</td><td>от 120 лв.</td></tr>
+                <tr><td>Ремонт на турбо</td><td>Рециклиране на картридж</td><td>от 450 лв.</td></tr>
+                <tr><td>Common Rail система</td><td>Инжектори + помпа диагностика</td><td>от 350 лв.</td></tr>
+                <tr><td>Ходова част</td><td>Тампони, щанги, лагери</td><td>от 150 лв.</td></tr>
+                <tr><td>Спирачна система</td><td>Накладки + дискове (1 ос)</td><td>от 180 лв.</td></tr>
+                <tr><td>Съединител</td><td>Смяна на комплект съединител</td><td>от 400 лв.</td></tr>
+                <tr><td>Електрика</td><td>Стартер, генератор, окабеляване</td><td>от 80 лв.</td></tr>
+                <tr><td>Климатик</td><td>Зареждане + проверка</td><td>от 90 лв.</td></tr>
+            </tbody>
+        </table>
+        <p class="price-note">* Цените за бусове варират според марката и модела.</p>
+
+        <h2>Камиони / TIR</h2>
+        <span class="vehicle-label">Тежкотоварни над 7.5 тона, ремаркета, полуремаркета</span>
+
+        <table class="price-table">
+            <thead>
+                <tr>
+                    <th>Услуга</th>
+                    <th>Описание</th>
+                    <th>Цена</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Компютърна диагностика</td><td>Jaltest / фабрична за MAN, Scania, DAF, Volvo, Mercedes, Iveco</td><td>80 лв.</td></tr>
+                <tr><td>Смяна масло + филтри</td><td>Масло до 35L, комплект филтри</td><td>от 250 лв.</td></tr>
+                <tr><td>Ремонт на турбо</td><td>Рециклиране или подмяна — камион</td><td>от 800 лв.</td></tr>
+                <tr><td>Common Rail система</td><td>Unit Injector / Common Rail ремонт</td><td>от 600 лв.</td></tr>
+                <tr><td>Капитален ремонт двигател</td><td>Цялостен ремонт с гаранция</td><td>от 3500 лв.</td></tr>
+                <tr><td>Пневматични спирачки</td><td>Пълен ремонт на спирачна система</td><td>от 350 лв.</td></tr>
+                <tr><td>Ходова част TIR</td><td>Ресори, въздушни възглавници, главини</td><td>от 250 лв.</td></tr>
+                <tr><td>Електрика 24V</td><td>Стартери, генератори, CAN Bus</td><td>от 150 лв.</td></tr>
+                <tr><td>Ремарке — спирачки</td><td>Пълен ремонт пневматика</td><td>от 300 лв.</td></tr>
+                <tr><td>Аварийно обслужване</td><td>Мобилен екип — на място 24/7</td><td>от 200 лв.</td></tr>
+            </tbody>
+        </table>
+        <p class="price-note">* Цените за камиони са ориентировъчни. Точна оферта след оглед.</p>
+    </section>
+
+    <!-- Fleet Discounts -->
+    <section class="fleet-discounts fade-in">
+        <h2>Отстъпки за автопаркове</h2>
+        <div class="discount-grid">
+            <div class="discount-card">
+                <span class="discount-pct">-10%</span>
+                <h4>Малък автопарк</h4>
+                <p>За компании с 3 до 10 превозни средства. Договор за редовно обслужване с приоритетно записване.</p>
+            </div>
+            <div class="discount-card">
+                <span class="discount-pct">-15%</span>
+                <h4>Среден автопарк</h4>
+                <p>За компании с 10 до 30 превозни средства. Включва безплатна диагностика и приоритетен ремонт.</p>
+            </div>
+            <div class="discount-card">
+                <span class="discount-pct">-20%</span>
+                <h4>Голям автопарк</h4>
+                <p>За компании с над 30 превозни средства. Персонален мениджър, 24/7 приоритет, резервни части на склад.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section fade-in">
+        <h2>Нужна ви е точна оферта?</h2>
+        <p>Свържете се с нас за безплатен оглед и детайлна ценова оферта за вашето превозно средство.</p>
+        <a href="contact.html" class="cta-btn">Запазете безплатен оглед</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>ДИЗЕЛ ПАУЪР СЕРВИЗ</h4>
+                <p>Честни цени, качествен ремонт и гаранция за всяка извършена услуга.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <a href="index.html">Начало</a>
+                <a href="about.html">За нас</a>
+                <a href="services.html">Услуги</a>
+                <a href="prices.html">Ценоразпис</a>
+                <a href="contact.html">Запази час</a>
+            </div>
+            <div class="footer-col">
+                <h4>Работно време</h4>
+                <p>Понеделник - Петък: 07:00 - 19:00</p>
+                <p>Събота: 08:00 - 15:00</p>
+                <p>Неделя: Само аварийно</p>
+            </div>
+            <div class="footer-col">
+                <h4>Контакти</h4>
+                <p>бул. Индустриален 45</p>
+                <p>Промишлена зона Север, София</p>
+                <p style="font-family:'Source Code Pro',monospace; color:var(--bronze); opacity:1; margin-top:10px;">0888 777 999</p>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 ДИЗЕЛ ПАУЪР СЕРВИЗ. Всички права запазени.</div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); } });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

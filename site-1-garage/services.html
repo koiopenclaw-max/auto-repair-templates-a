@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги — ГАРАЖ ВЛАСОВ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Barlow:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Barlow', sans-serif; background: #1A1A1A; color: #D4D4D4; overflow-x: hidden; }
+        a { color: #D4D4D4; text-decoration: none; transition: color 0.3s; }
+        a:hover { color: #CC0000; }
+
+        .emergency-banner { background: #CC0000; color: #fff; text-align: center; padding: 10px 20px; font-weight: 600; font-size: 0.95rem; }
+        .emergency-banner a { color: #fff; font-weight: 700; text-decoration: underline; }
+        nav { background: rgba(26,26,26,0.95); backdrop-filter: blur(10px); padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 999; border-bottom: 2px solid #CC0000; }
+        .nav-logo { font-family: 'Teko', sans-serif; font-size: 1.8rem; font-weight: 700; color: #CC0000; letter-spacing: 2px; }
+        .nav-links { display: flex; gap: 25px; list-style: none; }
+        .nav-links a { font-weight: 500; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; }
+        .nav-links a.active { color: #CC0000; }
+        .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .nav-toggle span { width: 25px; height: 2px; background: #D4D4D4; }
+
+        .page-header { position: relative; height: 40vh; min-height: 300px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .page-header-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?w=1920&q=80') center/cover no-repeat; filter: brightness(0.2); }
+        .page-header h1 { position: relative; z-index: 2; font-family: 'Teko', sans-serif; font-size: clamp(2.5rem, 6vw, 4.5rem); color: #fff; letter-spacing: 5px; }
+
+        .red-stripe { height: 6px; background: linear-gradient(90deg, #1A1A1A, #CC0000, #CC0000, #1A1A1A); }
+        .checkered { height: 20px; background: repeating-conic-gradient(#2a2a2a 0% 25%, #1A1A1A 0% 50%) 0 0 / 20px 20px; }
+
+        /* Services */
+        .services-section { max-width: 1200px; margin: 0 auto; padding: 80px 20px; }
+        .services-section h2 { text-align: center; font-family: 'Teko', sans-serif; font-size: 2.5rem; color: #fff; margin-bottom: 15px; letter-spacing: 3px; }
+        .services-section .subtitle { text-align: center; color: #888; margin-bottom: 60px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        .service-block { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-bottom: 40px; border: 1px solid #333; background: #222; overflow: hidden; transition: 0.3s; }
+        .service-block:hover { border-color: #CC0000; }
+        .service-block.reverse { direction: rtl; }
+        .service-block.reverse > * { direction: ltr; }
+        .service-block img { width: 100%; height: 100%; min-height: 280px; object-fit: cover; filter: brightness(0.7); transition: 0.3s; }
+        .service-block:hover img { filter: brightness(0.9); }
+        .service-info { padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+        .service-info .tag { font-family: 'Source Code Pro', monospace; font-size: 0.75rem; color: #CC0000; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+        .service-info h3 { font-family: 'Teko', sans-serif; font-size: 2rem; color: #fff; letter-spacing: 2px; margin-bottom: 15px; }
+        .service-info p { color: #999; line-height: 1.7; margin-bottom: 15px; font-size: 0.95rem; }
+        .service-info .time { font-family: 'Source Code Pro', monospace; font-size: 0.85rem; color: #CC0000; }
+        .service-info .time span { color: #666; }
+        .service-cta { display: inline-block; margin-top: 20px; background: #CC0000; color: #fff; padding: 10px 25px; font-family: 'Teko', sans-serif; font-size: 1.1rem; letter-spacing: 2px; text-transform: uppercase; border: none; cursor: pointer; transition: 0.3s; width: fit-content; }
+        .service-cta:hover { background: #fff; color: #1A1A1A; }
+
+        /* Quick list */
+        .quick-services { padding: 60px 20px; background: #111; }
+        .quick-services h2 { text-align: center; font-family: 'Teko', sans-serif; font-size: 2rem; color: #fff; margin-bottom: 40px; letter-spacing: 3px; }
+        .quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; max-width: 1100px; margin: 0 auto; }
+        .quick-item { background: #1A1A1A; border: 1px solid #333; padding: 25px; text-align: center; transition: 0.3s; }
+        .quick-item:hover { border-color: #CC0000; transform: translateY(-3px); }
+        .quick-item .icon { font-size: 1.8rem; margin-bottom: 10px; }
+        .quick-item h4 { font-family: 'Teko', sans-serif; font-size: 1.2rem; color: #fff; letter-spacing: 1px; margin-bottom: 5px; }
+        .quick-item p { font-size: 0.8rem; color: #777; }
+
+        /* CTA Banner */
+        .cta-banner { background: #CC0000; padding: 50px 20px; text-align: center; }
+        .cta-banner h2 { font-family: 'Teko', sans-serif; font-size: 2.5rem; color: #fff; letter-spacing: 3px; margin-bottom: 10px; }
+        .cta-banner p { color: rgba(255,255,255,0.9); margin-bottom: 25px; }
+        .cta-banner a { display: inline-block; background: #fff; color: #1A1A1A; padding: 12px 35px; font-family: 'Teko', sans-serif; font-size: 1.2rem; letter-spacing: 2px; transition: 0.3s; }
+        .cta-banner a:hover { background: #1A1A1A; color: #fff; }
+
+        footer { background: #111; border-top: 2px solid #CC0000; padding: 40px 20px; text-align: center; }
+        .footer-content { max-width: 1000px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-around; gap: 30px; text-align: left; }
+        .footer-col h4 { font-family: 'Teko', sans-serif; font-size: 1.3rem; color: #CC0000; margin-bottom: 15px; letter-spacing: 2px; }
+        .footer-col p, .footer-col a { font-size: 0.9rem; color: #888; line-height: 2; display: block; }
+        .footer-bottom { margin-top: 30px; padding-top: 20px; border-top: 1px solid #333; font-size: 0.8rem; color: #555; }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s, transform 0.8s; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            nav { padding: 12px 20px; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: #1A1A1A; flex-direction: column; padding: 20px; border-bottom: 2px solid #CC0000; }
+            .nav-links.open { display: flex; }
+            .nav-toggle { display: flex; }
+            .service-block, .service-block.reverse { grid-template-columns: 1fr; direction: ltr; }
+            .service-block img { min-height: 200px; }
+            .footer-content { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="emergency-banner">
+    Спешен ремонт? Обади се: <a href="tel:0888123456">0888 123 456</a>
+</div>
+
+<nav>
+    <a href="index.html" class="nav-logo">ГАРАЖ ВЛАСОВ</a>
+    <div class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+        <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="index.html">Начало</a></li>
+        <li><a href="about.html">За нас</a></li>
+        <li><a href="services.html" class="active">Услуги</a></li>
+        <li><a href="prices.html">Ценоразпис</a></li>
+        <li><a href="contact.html">Запази час</a></li>
+    </ul>
+</nav>
+
+<section class="page-header">
+    <div class="page-header-bg"></div>
+    <h1>НАШИТЕ УСЛУГИ</h1>
+</section>
+
+<div class="red-stripe"></div>
+
+<!-- Main Services -->
+<section class="services-section">
+    <h2>КАКВО ПРЕДЛАГАМЕ</h2>
+    <p class="subtitle">Пълна гама от автосервизни услуги с гаранция за качество и професионализъм.</p>
+
+    <div class="service-block reveal">
+        <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&q=80" alt="Диагностика">
+        <div class="service-info">
+            <div class="tag">// 001</div>
+            <h3>КОМПЮТЪРНА ДИАГНОСТИКА</h3>
+            <p>Пълна електронна диагностика на всички системи на автомобила. Четене и изтриване на грешки, проверка на датчици, live data мониторинг. Работим с Bosch, Autel и дилърски софтуер.</p>
+            <div class="time"><span>Времетраене:</span> 30-60 мин</div>
+            <a href="contact.html" class="service-cta">Запази час</a>
+        </div>
+    </div>
+
+    <div class="service-block reverse reveal">
+        <img src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?w=800&q=80" alt="Двигатели">
+        <div class="service-info">
+            <div class="tag">// 002</div>
+            <h3>РЕМОНТ НА ДВИГАТЕЛИ</h3>
+            <p>Основен и текущ ремонт на бензинови и дизелови двигатели. Смяна на ангренажен ремък, ремонт на турбо, подмяна на уплътнения. Оригинални и качествени алтернативни части.</p>
+            <div class="time"><span>Времетраене:</span> 2-8 часа</div>
+            <a href="contact.html" class="service-cta">Запази час</a>
+        </div>
+    </div>
+
+    <div class="service-block reveal">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&q=80" alt="Гуми">
+        <div class="service-info">
+            <div class="tag">// 003</div>
+            <h3>ГУМИ И ДЖАНТИ</h3>
+            <p>Монтаж, демонтаж и баланс на гуми. 3D реглаж на геометрия. Сезонна смяна и съхранение. Продажба на нови гуми от всички водещи производители.</p>
+            <div class="time"><span>Времетраене:</span> 30-90 мин</div>
+            <a href="contact.html" class="service-cta">Запази час</a>
+        </div>
+    </div>
+
+    <div class="service-block reverse reveal">
+        <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?w=800&q=80" alt="Спирачки">
+        <div class="service-info">
+            <div class="tag">// 004</div>
+            <h3>СПИРАЧНА СИСТЕМА</h3>
+            <p>Смяна на накладки и дискове, ревизия на спирачни апарати, смяна на маркучи и течност. Проверка на ABS система. Вашата безопасност е наш приоритет.</p>
+            <div class="time"><span>Времетраене:</span> 1-3 часа</div>
+            <a href="contact.html" class="service-cta">Запази час</a>
+        </div>
+    </div>
+
+    <div class="service-block reveal">
+        <img src="https://images.unsplash.com/photo-1620456078773-5765b5539d09?w=800&q=80" alt="Електрика">
+        <div class="service-info">
+            <div class="tag">// 005</div>
+            <h3>ЕЛЕКТРИЧЕСКИ СИСТЕМИ</h3>
+            <p>Диагностика и ремонт на електрически компоненти. Акумулатори, алтернатори, стартери, осветление. Проследяване на електрически вериги и отстраняване на повреди.</p>
+            <div class="time"><span>Времетраене:</span> 1-4 часа</div>
+            <a href="contact.html" class="service-cta">Запази час</a>
+        </div>
+    </div>
+
+    <div class="service-block reverse reveal">
+        <img src="https://images.unsplash.com/photo-1580983218765-f663bec07b37?w=800&q=80" alt="Ходова част">
+        <div class="service-info">
+            <div class="tag">// 006</div>
+            <h3>ХОДОВА ЧАСТ И ОКАЧВАНЕ</h3>
+            <p>Ремонт на амортисьори, пружини, карета, накрайници, стабилизиращи щанги. Пълна ревизия на ходовата част. Преглед преди технически преглед.</p>
+            <div class="time"><span>Времетраене:</span> 2-6 часа</div>
+            <a href="contact.html" class="service-cta">Запази час</a>
+        </div>
+    </div>
+</section>
+
+<div class="checkered"></div>
+
+<!-- Quick Services -->
+<section class="quick-services reveal">
+    <h2>ДОПЪЛНИТЕЛНИ УСЛУГИ</h2>
+    <div class="quick-grid">
+        <div class="quick-item">
+            <div class="icon">&#128267;</div>
+            <h4>Смяна на масло</h4>
+            <p>30 минути</p>
+        </div>
+        <div class="quick-item">
+            <div class="icon">&#10052;</div>
+            <h4>Климатик</h4>
+            <p>Зареждане и диагностика</p>
+        </div>
+        <div class="quick-item">
+            <div class="icon">&#128161;</div>
+            <h4>Осветление</h4>
+            <p>Настройка на фарове</p>
+        </div>
+        <div class="quick-item">
+            <div class="icon">&#128295;</div>
+            <h4>Преглед преди ГТП</h4>
+            <p>Пълен преглед</p>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Banner -->
+<div class="cta-banner">
+    <h2>БЕЗПЛАТНА ДИАГНОСТИКА ПРИ РЕМОНТ</h2>
+    <p>Запазете час онлайн и получете безплатна компютърна диагностика при извършване на ремонт.</p>
+    <a href="contact.html">ЗАПАЗИ ЧАС СЕГА</a>
+</div>
+
+<div class="red-stripe"></div>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-col">
+            <h4>КОНТАКТИ</h4>
+            <p>ул. Индустриална 15, София</p>
+            <p>Тел: 0888 123 456</p>
+            <p>Email: info@garaj-vlasov.bg</p>
+        </div>
+        <div class="footer-col">
+            <h4>РАБОТНО ВРЕМЕ</h4>
+            <p>Пон - Пет: 08:00 - 19:00</p>
+            <p>Събота: 09:00 - 15:00</p>
+            <p>Неделя: Затворено</p>
+        </div>
+        <div class="footer-col">
+            <h4>НАВИГАЦИЯ</h4>
+            <a href="index.html">Начало</a>
+            <a href="about.html">За нас</a>
+            <a href="prices.html">Ценоразпис</a>
+            <a href="contact.html">Запази час</a>
+        </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 ГАРАЖ ВЛАСОВ. Всички права запазени.</div>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

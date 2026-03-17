@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АВТОСЕРВИЗ ДОВЕРИЕ — Довери ни колата си</title>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Roboto:wght@300;400;500&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --teal: #1B3A4B; --white: #FFFFFF; --orange: #FF9F1C; --teal-light: #24506A; --teal-dark: #122831; }
+        body { font-family: 'Roboto', sans-serif; color: var(--white); background: var(--teal-dark); }
+        h1, h2, h3, h4 { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 1px; }
+        .price { font-family: 'Source Code Pro', monospace; }
+        a { text-decoration: none; color: inherit; }
+
+        /* Emergency Banner */
+        .emergency-banner { background: var(--orange); color: var(--teal-dark); text-align: center; padding: 12px 20px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.1rem; position: sticky; top: 0; z-index: 1000; animation: pulse-bg 2s ease-in-out infinite; }
+        .emergency-banner a { color: var(--teal-dark); font-weight: 700; border-bottom: 2px solid var(--teal-dark); }
+        @keyframes pulse-bg { 0%, 100% { background: var(--orange); } 50% { background: #FFB347; } }
+
+        /* Navigation */
+        nav { background: var(--teal); padding: 16px 40px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 48px; z-index: 999; border-bottom: 2px solid rgba(255,159,28,0.3); }
+        .nav-logo { font-family: 'Barlow Condensed', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--orange); }
+        .nav-logo span { color: var(--white); font-size: 0.8rem; display: block; font-weight: 400; letter-spacing: 2px; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-size: 1.05rem; transition: color 0.3s; position: relative; }
+        .nav-links a:hover, .nav-links a.active { color: var(--orange); }
+        .nav-links a.active::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 2px; background: var(--orange); }
+        .menu-toggle { display: none; background: none; border: none; color: var(--white); font-size: 1.5rem; cursor: pointer; }
+
+        /* Hero */
+        .hero { position: relative; min-height: 85vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .hero-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=1400&q=80') center/cover; }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(27,58,75,0.92) 0%, rgba(27,58,75,0.78) 100%); }
+        .hero-content { position: relative; z-index: 2; text-align: center; max-width: 800px; padding: 40px 20px; }
+        .hero-content h1 { font-size: 3.5rem; margin-bottom: 12px; line-height: 1.1; }
+        .hero-content h1 span { color: var(--orange); }
+        .hero-tagline { font-size: 1.4rem; font-weight: 300; margin-bottom: 36px; opacity: 0.9; }
+        .hero-cta { display: inline-block; background: var(--orange); color: var(--teal-dark); padding: 16px 40px; border-radius: 4px; font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; font-weight: 700; text-transform: uppercase; transition: transform 0.3s, box-shadow 0.3s; }
+        .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,159,28,0.4); }
+
+        /* Guarantee Badge */
+        .guarantee-badge { display: inline-flex; align-items: center; gap: 12px; background: rgba(255,159,28,0.15); border: 2px solid var(--orange); border-radius: 8px; padding: 14px 28px; margin-top: 28px; }
+        .guarantee-badge .shield { font-size: 2rem; }
+        .guarantee-badge span { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; font-weight: 600; color: var(--orange); }
+
+        /* Stats */
+        .stats { background: var(--teal); padding: 60px 40px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 900px; margin: 0 auto; text-align: center; }
+        .stat-card { padding: 30px 20px; background: var(--teal-light); border-radius: 8px; border-top: 3px solid var(--orange); transition: transform 0.3s; }
+        .stat-card:hover { transform: translateY(-4px); }
+        .stat-number { font-family: 'Source Code Pro', monospace; font-size: 2.6rem; font-weight: 600; color: var(--orange); }
+        .stat-label { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; margin-top: 8px; opacity: 0.9; }
+
+        /* Testimonials */
+        .testimonials { background: var(--teal-dark); padding: 80px 40px; }
+        .section-title { text-align: center; font-size: 2.2rem; margin-bottom: 50px; }
+        .section-title span { color: var(--orange); }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
+        .testimonial-card { background: var(--teal); border-radius: 8px; padding: 28px; border-left: 4px solid var(--orange); position: relative; }
+        .testimonial-card::before { content: '\201C'; font-size: 4rem; color: var(--orange); opacity: 0.3; position: absolute; top: 8px; right: 20px; font-family: serif; }
+        .testimonial-text { font-size: 0.95rem; line-height: 1.7; margin-bottom: 16px; font-style: italic; opacity: 0.9; }
+        .testimonial-author { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; color: var(--orange); }
+        .testimonial-car { font-size: 0.85rem; opacity: 0.6; margin-top: 2px; }
+
+        /* Services Preview */
+        .services-preview { background: var(--teal); padding: 80px 40px; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto; }
+        .service-card { background: var(--teal-light); border-radius: 8px; padding: 28px; text-align: center; transition: transform 0.3s, border-color 0.3s; border: 1px solid transparent; }
+        .service-card:hover { transform: translateY(-4px); border-color: var(--orange); }
+        .service-icon { font-size: 2.4rem; margin-bottom: 12px; }
+        .service-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+        .service-card p { font-size: 0.88rem; opacity: 0.75; line-height: 1.5; margin-bottom: 16px; }
+        .btn-orange { display: inline-block; background: var(--orange); color: var(--teal-dark); padding: 10px 24px; border-radius: 4px; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; text-transform: uppercase; font-size: 0.9rem; transition: transform 0.2s, box-shadow 0.2s; }
+        .btn-orange:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(255,159,28,0.3); }
+
+        /* Trust Signals */
+        .trust-signals { background: var(--teal-dark); padding: 60px 40px; }
+        .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 900px; margin: 0 auto; text-align: center; }
+        .trust-item { padding: 24px; }
+        .trust-icon { font-size: 2.2rem; margin-bottom: 10px; color: var(--orange); }
+        .trust-item h3 { font-size: 1.1rem; margin-bottom: 6px; }
+        .trust-item p { font-size: 0.85rem; opacity: 0.7; line-height: 1.5; }
+
+        /* Footer */
+        footer { background: var(--teal); padding: 40px; border-top: 3px solid var(--orange); text-align: center; }
+        .footer-name { font-family: 'Barlow Condensed', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--orange); margin-bottom: 8px; }
+        .footer-links { display: flex; justify-content: center; gap: 24px; margin: 16px 0; flex-wrap: wrap; }
+        .footer-links a { font-size: 0.9rem; opacity: 0.7; transition: opacity 0.3s, color 0.3s; }
+        .footer-links a:hover { opacity: 1; color: var(--orange); }
+        .footer-copy { font-size: 0.8rem; opacity: 0.5; margin-top: 12px; }
+
+        /* Animations */
+        .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--teal); padding: 20px; gap: 16px; }
+            .nav-links.open { display: flex; }
+            .menu-toggle { display: block; }
+            .hero-content h1 { font-size: 2.2rem; }
+            .stats-grid, .trust-grid { grid-template-columns: 1fr; }
+            .emergency-banner { font-size: 0.95rem; }
+            nav { top: 44px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Emergency Banner -->
+<div class="emergency-banner">
+    &#9888; Авария? Спешен ремонт? Обадете се сега: <a href="tel:0877333555">0877 333 555</a> — Работим и в извънработно време!
+</div>
+
+<!-- Navigation -->
+<nav>
+    <a href="index.html" class="nav-logo">АВТОСЕРВИЗ ДОВЕРИЕ<span>Довери ни колата си</span></a>
+    <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+    <ul class="nav-links">
+        <li><a href="index.html" class="active">Начало</a></li>
+        <li><a href="about.html">За нас</a></li>
+        <li><a href="services.html">Услуги</a></li>
+        <li><a href="prices.html">Ценоразпис</a></li>
+        <li><a href="contact.html">Запази час</a></li>
+    </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content fade-in">
+        <h1>АВТОСЕРВИЗ <span>ДОВЕРИЕ</span></h1>
+        <p class="hero-tagline">Довери ни колата си. Ние се грижим за нея като за своя.</p>
+        <a href="contact.html" class="hero-cta">Запази час сега</a>
+        <div class="guarantee-badge">
+            <span class="shield">&#128737;</span>
+            <span>Без скрити такси — гарантирано!</span>
+        </div>
+    </div>
+</section>
+
+<!-- Stats -->
+<section class="stats">
+    <div class="stats-grid">
+        <div class="stat-card fade-in">
+            <div class="stat-number">2.5 ч.</div>
+            <div class="stat-label">Средно време за ремонт</div>
+        </div>
+        <div class="stat-card fade-in">
+            <div class="stat-number">12</div>
+            <div class="stat-label">Години опит</div>
+        </div>
+        <div class="stat-card fade-in">
+            <div class="stat-number">98%</div>
+            <div class="stat-label">Доволни клиенти</div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+    <h2 class="section-title fade-in">Какво казват <span>нашите клиенти</span></h2>
+    <div class="testimonials-grid">
+        <div class="testimonial-card fade-in">
+            <p class="testimonial-text">Карах колата при тях за първи път и бях приятно изненадан. Казаха ми точно какъв е проблемът, колко ще струва и кога ще е готова. Без никакви изненади!</p>
+            <div class="testimonial-author">Георги Петров</div>
+            <div class="testimonial-car">VW Golf VII, 2018</div>
+        </div>
+        <div class="testimonial-card fade-in">
+            <p class="testimonial-text">Развали ми се колата в събота сутринта. Обадих се и до 3 часа беше готова. Много коректни хора, препоръчвам горещо!</p>
+            <div class="testimonial-author">Мария Иванова</div>
+            <div class="testimonial-car">Toyota Corolla, 2020</div>
+        </div>
+        <div class="testimonial-card fade-in">
+            <p class="testimonial-text">Вече 5 години ходя само при тях. Честни цени, бърза работа и винаги ме информират за всичко. Истински професионалисти!</p>
+            <div class="testimonial-author">Димитър Стоянов</div>
+            <div class="testimonial-car">BMW 320d, 2016</div>
+        </div>
+        <div class="testimonial-card fade-in">
+            <p class="testimonial-text">Майсторите ми обясниха проблема с разбираеми думи, не с технически жаргон. Цената беше точно колкото казаха. Рядкост е такова обслужване.</p>
+            <div class="testimonial-author">Елена Николова</div>
+            <div class="testimonial-car">Opel Astra K, 2019</div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Preview -->
+<section class="services-preview">
+    <h2 class="section-title fade-in">Нашите <span>услуги</span></h2>
+    <div class="services-grid">
+        <div class="service-card fade-in">
+            <div class="service-icon">&#128295;</div>
+            <h3>Диагностика</h3>
+            <p>Пълна компютърна диагностика на всички системи на автомобила.</p>
+            <a href="services.html" class="btn-orange">Научи повече</a>
+        </div>
+        <div class="service-card fade-in">
+            <div class="service-icon">&#9881;</div>
+            <h3>Двигатели</h3>
+            <p>Ремонт и профилактика на бензинови и дизелови двигатели.</p>
+            <a href="services.html" class="btn-orange">Научи повече</a>
+        </div>
+        <div class="service-card fade-in">
+            <div class="service-icon">&#128664;</div>
+            <h3>Ходова част</h3>
+            <p>Амортисьори, пружини, накрайници, карета и други.</p>
+            <a href="services.html" class="btn-orange">Научи повече</a>
+        </div>
+        <div class="service-card fade-in">
+            <div class="service-icon">&#127777;</div>
+            <h3>Климатик</h3>
+            <p>Зареждане и ремонт на автоклиматици. Проверка за течове.</p>
+            <a href="services.html" class="btn-orange">Научи повече</a>
+        </div>
+    </div>
+</section>
+
+<!-- Trust Signals -->
+<section class="trust-signals">
+    <h2 class="section-title fade-in">Защо да изберете <span>нас</span></h2>
+    <div class="trust-grid">
+        <div class="trust-item fade-in">
+            <div class="trust-icon">&#128737;</div>
+            <h3>Гаранция на труда</h3>
+            <p>6 месеца гаранция на всеки извършен ремонт. Спокойствие за вас.</p>
+        </div>
+        <div class="trust-item fade-in">
+            <div class="trust-icon">&#9989;</div>
+            <h3>Оригинални части</h3>
+            <p>Работим само с качествени оригинални и OEM части от доверени доставчици.</p>
+        </div>
+        <div class="trust-item fade-in">
+            <div class="trust-icon">&#128176;</div>
+            <h3>Честни цени</h3>
+            <p>Прозрачно ценообразуване без скрити такси. Знаете цената преди ремонта.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-name">АВТОСЕРВИЗ ДОВЕРИЕ</div>
+    <p style="font-size: 0.9rem; opacity: 0.7;">Довери ни колата си</p>
+    <div class="footer-links">
+        <a href="index.html">Начало</a>
+        <a href="about.html">За нас</a>
+        <a href="services.html">Услуги</a>
+        <a href="prices.html">Ценоразпис</a>
+        <a href="contact.html">Запази час</a>
+    </div>
+    <p style="margin-top: 12px; font-size: 0.85rem; opacity: 0.7;">&#128222; 0877 333 555 &nbsp;|&nbsp; &#128231; info@avtoservizdoverie.bg</p>
+    <p class="footer-copy">&copy; 2026 Автосервиз Доверие. Всички права запазени.</p>
+</footer>
+
+<!-- Scroll Animations -->
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

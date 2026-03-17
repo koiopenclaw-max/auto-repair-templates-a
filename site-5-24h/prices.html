@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ценоразпис | НОНСТОП АУТО ПОМОЩ — 24/7 Пътна Помощ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Nunito:wght@400;600;700&family=Source+Code+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Nunito', sans-serif; background: #1C1C1C; color: #fff; overflow-x: hidden; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.1); opacity: 0.85; } }
+        @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 10px #FF4500, 0 0 30px rgba(255,69,0,0.4); } 50% { box-shadow: 0 0 25px #FF4500, 0 0 60px rgba(255,69,0,0.7); } }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes countdownPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .hazard-stripe { background: repeating-linear-gradient(45deg, #FFE066, #FFE066 10px, #1C1C1C 10px, #1C1C1C 20px); height: 8px; width: 100%; }
+        .hazard-stripe-thick { background: repeating-linear-gradient(45deg, #FFE066, #FFE066 15px, #1C1C1C 15px, #1C1C1C 30px); height: 16px; width: 100%; }
+
+        .emergency-banner { background: #FF4500; padding: 12px 20px; text-align: center; animation: pulseGlow 1.5s infinite; position: relative; z-index: 100; }
+        .emergency-banner a { color: #fff; font-family: 'Oswald', sans-serif; font-size: 1.4rem; font-weight: 700; text-decoration: none; letter-spacing: 2px; }
+        .emergency-banner a:hover { color: #FFE066; }
+        .emergency-banner .blink { animation: blink 0.8s infinite; display: inline-block; margin: 0 8px; }
+
+        nav { background: #111; padding: 0; border-bottom: 3px solid #FF4500; }
+        .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; flex-wrap: wrap; }
+        .logo { font-family: 'Oswald', sans-serif; font-size: 1.6rem; font-weight: 700; color: #FF4500; text-decoration: none; text-transform: uppercase; letter-spacing: 1px; }
+        .logo span { color: #FFE066; }
+        .nav-links { display: flex; gap: 20px; flex-wrap: wrap; }
+        .nav-links a { color: #ccc; text-decoration: none; font-family: 'Oswald', sans-serif; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #FF4500; }
+
+        .page-hero { padding: 70px 20px; text-align: center; background: linear-gradient(135deg, rgba(255,69,0,0.12), rgba(28,28,28,0.95)); border-bottom: 3px solid #FF4500; }
+        .page-hero h1 { font-family: 'Oswald', sans-serif; font-size: 3rem; color: #FF4500; text-transform: uppercase; letter-spacing: 3px; text-shadow: 0 0 25px rgba(255,69,0,0.5); animation: slideUp 0.8s ease-out; }
+        .page-hero p { color: #FFE066; font-size: 1.2rem; margin-top: 10px; font-weight: 600; }
+
+        .section { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+        .section-title { font-family: 'Oswald', sans-serif; font-size: 2.2rem; color: #FF4500; text-transform: uppercase; letter-spacing: 2px; text-align: center; margin-bottom: 12px; }
+        .section-sub { text-align: center; color: #aaa; font-size: 1.05rem; margin-bottom: 40px; }
+
+        /* Guarantee Badge */
+        .guarantee-badge { background: linear-gradient(135deg, #1a2a00, #1C1C1C); border: 3px solid #FFE066; padding: 28px 40px; text-align: center; max-width: 650px; margin: 0 auto 50px; position: relative; overflow: hidden; }
+        .guarantee-badge::before, .guarantee-badge::after { content: ''; position: absolute; left: 0; right: 0; height: 8px; background: repeating-linear-gradient(45deg, #FFE066, #FFE066 8px, #1C1C1C 8px, #1C1C1C 16px); }
+        .guarantee-badge::before { top: 0; }
+        .guarantee-badge::after { bottom: 0; }
+        .guarantee-badge .shield { font-size: 2.5rem; margin-bottom: 10px; display: block; }
+        .guarantee-badge h3 { font-family: 'Oswald', sans-serif; font-size: 1.5rem; color: #FFE066; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 1px; }
+        .guarantee-badge p { color: #bbb; font-size: 1rem; line-height: 1.6; }
+
+        /* Emergency Price List */
+        .price-list { max-width: 750px; margin: 0 auto; background: #202020; border: 2px solid #333; overflow: hidden; }
+        .price-list-header { background: #FF4500; padding: 14px 24px; font-family: 'Oswald', sans-serif; font-size: 1.1rem; color: #fff; text-transform: uppercase; letter-spacing: 1px; }
+        .price-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-bottom: 1px solid #2a2a2a; transition: background 0.3s, transform 0.3s; }
+        .price-row:last-child { border-bottom: none; }
+        .price-row:hover { background: rgba(255,69,0,0.1); transform: translateX(6px); }
+        .price-row .svc-info { display: flex; align-items: center; gap: 12px; }
+        .price-row .svc-icon { font-size: 1.3rem; flex-shrink: 0; }
+        .price-row .svc-name { font-family: 'Nunito', sans-serif; font-size: 1.05rem; color: #ddd; }
+        .price-row .svc-price { font-family: 'Source Code Pro', monospace; font-size: 1.15rem; font-weight: 700; color: #FFE066; white-space: nowrap; letter-spacing: 0.5px; }
+
+        /* Regular Services Table */
+        .reg-table { width: 100%; border-collapse: collapse; }
+        .reg-table thead th { background: #FF4500; color: #fff; font-family: 'Oswald', sans-serif; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; padding: 14px 18px; text-align: left; }
+        .reg-table tbody td { padding: 14px 18px; border-bottom: 1px solid #2a2a2a; color: #ccc; font-size: 0.95rem; }
+        .reg-table tbody td:last-child { font-family: 'Source Code Pro', monospace; color: #FFE066; font-weight: 700; white-space: nowrap; }
+        .reg-table tbody tr:hover { background: rgba(255,69,0,0.08); }
+        .reg-table tbody tr:nth-child(even) { background: #222; }
+
+        /* Zone Pricing */
+        .zone-table { width: 100%; border-collapse: collapse; }
+        .zone-table thead th { font-family: 'Oswald', sans-serif; font-size: 0.95rem; color: #1C1C1C; text-transform: uppercase; letter-spacing: 1px; padding: 14px 12px; text-align: center; background: #FF4500; font-weight: 700; }
+        .zone-table thead th:first-child { text-align: left; background: #333; color: #FFE066; }
+        .zone-table tbody td { padding: 13px 12px; border: 1px solid #333; text-align: center; font-family: 'Source Code Pro', monospace; color: #FFE066; font-weight: 600; font-size: 0.95rem; background: #1C1C1C; }
+        .zone-table tbody td:first-child { font-family: 'Nunito', sans-serif; color: #ddd; text-align: left; font-weight: 400; background: #222; }
+        .zone-table tbody tr:hover td { background: rgba(255,69,0,0.1); }
+
+        /* Promo Section */
+        .promo-section { background: linear-gradient(135deg, #2a1a00, #1C1C1C); border: 3px solid #FFE066; padding: 45px 40px; text-align: center; max-width: 850px; margin: 0 auto; position: relative; overflow: hidden; }
+        .promo-section::before, .promo-section::after { content: ''; position: absolute; left: 0; right: 0; height: 10px; background: repeating-linear-gradient(45deg, #FFE066, #FFE066 10px, #1C1C1C 10px, #1C1C1C 20px); }
+        .promo-section::before { top: 0; }
+        .promo-section::after { bottom: 0; }
+        .promo-section h2 { font-family: 'Oswald', sans-serif; color: #FFE066; font-size: 1.6rem; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; }
+        .promo-section .discount-big { font-family: 'Oswald', sans-serif; font-size: 4rem; color: #FF4500; font-weight: 700; margin: 12px 0; text-shadow: 0 0 20px rgba(255,69,0,0.5); animation: countdownPulse 2s ease-in-out infinite; }
+        .promo-section .promo-desc { color: #ccc; margin-bottom: 22px; font-size: 1.1rem; }
+        .countdown { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .cd-box { background: #FF4500; padding: 16px 22px; min-width: 85px; text-align: center; }
+        .cd-num { font-family: 'Source Code Pro', monospace; font-size: 2.2rem; font-weight: 700; color: #fff; }
+        .cd-label { font-family: 'Oswald', sans-serif; font-size: 0.75rem; color: #FFE066; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Note Box */
+        .note-box { background: #252525; border-left: 5px solid #FF4500; padding: 22px 28px; margin: 40px 0 0; }
+        .note-box h4 { font-family: 'Oswald', sans-serif; color: #FF4500; font-size: 1.1rem; margin-bottom: 8px; text-transform: uppercase; }
+        .note-box ul { list-style: none; padding: 0; margin-top: 8px; }
+        .note-box ul li { color: #ccc; padding: 5px 0; font-size: 0.95rem; }
+        .note-box ul li::before { content: '\2713  '; color: #FFE066; font-weight: 700; }
+
+        /* Big CTA */
+        .big-cta { text-align: center; padding: 45px 20px; background: #FF4500; }
+        .big-cta h2 { font-family: 'Oswald', sans-serif; color: #fff; font-size: 1.7rem; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 2px; }
+        .big-cta a { color: #FFE066; font-family: 'Source Code Pro', monospace; font-size: 2.2rem; font-weight: 700; text-decoration: none; transition: color 0.3s; }
+        .big-cta a:hover { color: #fff; }
+
+        .floating-call { position: fixed; bottom: 30px; right: 30px; z-index: 999; width: 70px; height: 70px; background: #FF4500; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #fff; font-size: 2rem; animation: pulse 1.2s infinite; box-shadow: 0 0 20px rgba(255,69,0,0.6); border: 3px solid #FFE066; }
+        .floating-call:hover { background: #e03e00; }
+
+        footer { background: #111; padding: 40px 20px; text-align: center; border-top: 3px solid #FF4500; }
+        footer p { color: #777; font-size: 0.9rem; margin-bottom: 5px; }
+        footer .foot-phone { font-family: 'Oswald', sans-serif; color: #FF4500; font-size: 1.3rem; margin-bottom: 10px; }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .page-hero h1 { font-size: 2rem; }
+            .emergency-banner a { font-size: 1rem; }
+            .price-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+            .price-row .svc-price { margin-left: 36px; }
+            .promo-section .discount-big { font-size: 2.8rem; }
+            .promo-section { padding: 30px 20px; }
+            .reg-table thead th, .reg-table tbody td { padding: 10px 10px; font-size: 0.85rem; }
+            .zone-table { display: block; overflow-x: auto; }
+            .guarantee-badge { padding: 22px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Emergency Banner -->
+    <div class="emergency-banner">
+        <a href="tel:0800247365"><span class="blink">&#9888;</span> СПЕШНО? ОБАДИ СЕ СЕГА: 0800 24 7 365 <span class="blink">&#9888;</span></a>
+    </div>
+    <div class="hazard-stripe"></div>
+
+    <!-- Nav -->
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="logo">НОНСТОП <span>АУТО ПОМОЩ</span></a>
+            <div class="nav-links">
+                <a href="index.html">Начало</a>
+                <a href="about.html">За нас</a>
+                <a href="services.html">Услуги</a>
+                <a href="prices.html" class="active">Ценоразпис</a>
+                <a href="contact.html">Контакт</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <h1>&#128176; Ценоразпис</h1>
+        <p>Честни цени. Без скрити такси. Без изненади.</p>
+    </section>
+    <div class="hazard-stripe-thick"></div>
+
+    <!-- Promo Countdown -->
+    <div class="section fade-in">
+        <div class="promo-section">
+            <h2>&#128293; 20% отстъпка на пътна помощ</h2>
+            <div class="discount-big">-20%</div>
+            <p class="promo-desc">Оферта изтича след:</p>
+            <div class="countdown" id="countdown">
+                <div class="cd-box"><div class="cd-num" id="cd-days">00</div><div class="cd-label">Дни</div></div>
+                <div class="cd-box"><div class="cd-num" id="cd-hours">00</div><div class="cd-label">Часа</div></div>
+                <div class="cd-box"><div class="cd-num" id="cd-mins">00</div><div class="cd-label">Минути</div></div>
+                <div class="cd-box"><div class="cd-num" id="cd-secs">00</div><div class="cd-label">Секунди</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Guarantee Badge -->
+    <div class="section fade-in" style="padding-top:0; padding-bottom:20px;">
+        <div class="guarantee-badge">
+            <span class="shield">&#128737;</span>
+            <h3>Без допълнителни такси нощем</h3>
+            <p>Цената е една и съща &mdash; денем и нощем, 365 дни в годината. Без скрити разходи, без нощна надценка. Гаранция.</p>
+        </div>
+    </div>
+
+    <!-- Emergency Service Prices -->
+    <div class="section fade-in" style="padding-top:20px;">
+        <h2 class="section-title">&#9888; Спешни услуги &mdash; цени</h2>
+        <p class="section-sub">Цени в лева с включен ДДС. Валидни 24/7 без нощна надценка.</p>
+        <div class="price-list">
+            <div class="price-list-header">&#128666; Пътна помощ и аварийни услуги</div>
+            <div class="price-row">
+                <div class="svc-info"><span class="svc-icon">&#128666;</span><span class="svc-name">Пътна помощ до 10 км</span></div>
+                <span class="svc-price">60 лв</span>
+            </div>
+            <div class="price-row">
+                <div class="svc-info"><span class="svc-icon">&#128666;</span><span class="svc-name">Пътна помощ 10&ndash;30 км</span></div>
+                <span class="svc-price">100 лв</span>
+            </div>
+            <div class="price-row">
+                <div class="svc-info"><span class="svc-icon">&#128666;</span><span class="svc-name">Пътна помощ 30&ndash;60 км</span></div>
+                <span class="svc-price">160 лв</span>
+            </div>
+            <div class="price-row">
+                <div class="svc-info"><span class="svc-icon">&#128667;</span><span class="svc-name">Репатриране</span></div>
+                <span class="svc-price">от 120 лв</span>
+            </div>
+            <div class="price-row">
+                <div class="svc-info"><span class="svc-icon">&#128267;</span><span class="svc-name">Аварийно палене</span></div>
+                <span class="svc-price">40 лв</span>
+            </div>
+            <div class="price-row">
+                <div class="svc-info"><span class="svc-icon">&#128736;</span><span class="svc-name">Смяна на гума</span></div>
+                <span class="svc-price">30 лв</span>
+            </div>
+            <div class="price-row">
+                <div class="svc-info"><span class="svc-icon">&#9981;</span><span class="svc-name">Доливане гориво</span></div>
+                <span class="svc-price">25 лв + гориво</span>
+            </div>
+            <div class="price-row">
+                <div class="svc-info"><span class="svc-icon">&#128273;</span><span class="svc-name">Отключване</span></div>
+                <span class="svc-price">от 50 лв</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="hazard-stripe"></div>
+
+    <!-- Regular Services Table -->
+    <div class="section fade-in">
+        <h2 class="section-title">&#128295; Стандартен сервиз &mdash; цени</h2>
+        <p class="section-sub">Планов ремонт в базата &mdash; диагностика, двигател, спирачки, ходова</p>
+        <table class="reg-table">
+            <thead>
+                <tr><th>Услуга</th><th>Описание</th><th>Цена</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Компютърна диагностика</td><td>Пълно сканиране на всички системи</td><td>35 лв</td></tr>
+                <tr><td>Ремонт на двигател</td><td>Диагностика и отстраняване на повреди</td><td>от 150 лв</td></tr>
+                <tr><td>Смяна на спирачни накладки</td><td>Предни или задни, включва труд</td><td>от 80 лв</td></tr>
+                <tr><td>Смяна на спирачни дискове</td><td>Комплект предни или задни</td><td>от 120 лв</td></tr>
+                <tr><td>Преглед на ходова част</td><td>Пълна инспекция на окачване и кормилна</td><td>25 лв</td></tr>
+                <tr><td>Ремонт на ходова част</td><td>Шарнири, накрайници, тампони, втулки</td><td>от 60 лв</td></tr>
+                <tr><td>Смяна на масло и филтри</td><td>Моторно масло + маслен филтър</td><td>от 50 лв</td></tr>
+                <tr><td>Смяна на ангренажен ремък</td><td>Ремък + ролки, пълен комплект</td><td>от 200 лв</td></tr>
+            </tbody>
+        </table>
+        <div class="note-box">
+            <h4>&#9888; Важна информация</h4>
+            <ul>
+                <li>Цените са ориентировъчни и за труд (без части, освен ако не е посочено)</li>
+                <li>Точна оферта получавате след диагностика</li>
+                <li>Без нощна или празнична надценка за спешни услуги</li>
+                <li>Гаранция 12 месеца на извършените ремонти</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="hazard-stripe"></div>
+
+    <!-- Zone-Based Pricing -->
+    <div class="section fade-in">
+        <h2 class="section-title">&#128205; Цени по зони</h2>
+        <p class="section-sub">Базови тарифи за пътна помощ по градове</p>
+        <table class="zone-table">
+            <thead>
+                <tr><th>Услуга</th><th>София</th><th>Пловдив</th><th>Варна</th><th>Бургас</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Пътна помощ до 10 км</td><td>60 лв</td><td>55 лв</td><td>55 лв</td><td>50 лв</td></tr>
+                <tr><td>Пътна помощ 10&ndash;30 км</td><td>100 лв</td><td>90 лв</td><td>90 лв</td><td>85 лв</td></tr>
+                <tr><td>Пътна помощ 30&ndash;60 км</td><td>160 лв</td><td>145 лв</td><td>145 лв</td><td>135 лв</td></tr>
+                <tr><td>Репатриране</td><td>от 120 лв</td><td>от 110 лв</td><td>от 110 лв</td><td>от 100 лв</td></tr>
+                <tr><td>Аварийно палене</td><td>40 лв</td><td>35 лв</td><td>35 лв</td><td>35 лв</td></tr>
+                <tr><td>Смяна на гума</td><td>30 лв</td><td>30 лв</td><td>30 лв</td><td>25 лв</td></tr>
+                <tr><td>Доливане гориво</td><td>25 лв</td><td>25 лв</td><td>25 лв</td><td>20 лв</td></tr>
+                <tr><td>Отключване</td><td>от 50 лв</td><td>от 45 лв</td><td>от 45 лв</td><td>от 40 лв</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="hazard-stripe-thick"></div>
+
+    <!-- CTA -->
+    <div class="big-cta">
+        <h2>&#9888; Нуждаете се от спешна помощ?</h2>
+        <a href="tel:0800247365">&#9742; 0800 24 7 365</a>
+    </div>
+
+    <div class="hazard-stripe-thick"></div>
+
+    <!-- Footer -->
+    <footer>
+        <p class="foot-phone">&#9742; 0800 24 7 365</p>
+        <p>НОНСТОП АУТО ПОМОЩ &copy; 2026. Всички права запазени.</p>
+        <p style="color:#555; margin-top:10px;">Честни цени. Денонощна помощ. Без изненади.</p>
+    </footer>
+
+    <!-- Floating Call Button -->
+    <a href="tel:0800247365" class="floating-call" title="Обади се сега">&#9742;</a>
+
+    <script>
+        // Countdown Timer — 7 days from now
+        (function() {
+            var end = new Date();
+            end.setDate(end.getDate() + 7);
+            end.setHours(23, 59, 59, 0);
+            function update() {
+                var now = new Date();
+                var diff = Math.max(0, end - now);
+                var d = Math.floor(diff / 86400000);
+                var h = Math.floor((diff % 86400000) / 3600000);
+                var m = Math.floor((diff % 3600000) / 60000);
+                var s = Math.floor((diff % 60000) / 1000);
+                document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+                document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+                document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+            }
+            update();
+            setInterval(update, 1000);
+        })();
+
+        // Scroll Animations — IntersectionObserver
+        var faders = document.querySelectorAll('.fade-in');
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+        faders.forEach(function(el) { observer.observe(el); });
+    </script>
+</body>
+</html>

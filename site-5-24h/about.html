@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>За нас | НОНСТОП АУТО ПОМОЩ — 24/7 Авариен Сервиз</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Nunito:wght@400;600;700&family=Source+Code+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Nunito', sans-serif; background: #1C1C1C; color: #fff; overflow-x: hidden; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.08); opacity: 0.85; } }
+        @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 10px #FF4500, 0 0 30px rgba(255,69,0,0.4); } 50% { box-shadow: 0 0 25px #FF4500, 0 0 60px rgba(255,69,0,0.7); } }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideLeft { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: translateX(0); } }
+        .hazard-stripe { background: repeating-linear-gradient(45deg, #FFE066, #FFE066 10px, #1C1C1C 10px, #1C1C1C 20px); height: 8px; width: 100%; }
+
+        .emergency-banner { background: #FF4500; padding: 12px 20px; text-align: center; animation: pulseGlow 1.5s infinite; }
+        .emergency-banner a { color: #fff; font-family: 'Oswald', sans-serif; font-size: 1.4rem; font-weight: 700; text-decoration: none; letter-spacing: 2px; }
+        .emergency-banner .blink { animation: blink 0.8s infinite; display: inline-block; margin: 0 8px; }
+
+        nav { background: #111; padding: 0; border-bottom: 3px solid #FF4500; }
+        .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; flex-wrap: wrap; }
+        .logo { font-family: 'Oswald', sans-serif; font-size: 1.6rem; font-weight: 700; color: #FF4500; text-decoration: none; text-transform: uppercase; }
+        .logo span { color: #FFE066; }
+        .nav-links { display: flex; gap: 20px; flex-wrap: wrap; }
+        .nav-links a { color: #ccc; text-decoration: none; font-family: 'Oswald', sans-serif; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #FF4500; }
+
+        .page-hero { position: relative; padding: 80px 20px; text-align: center; background: linear-gradient(rgba(28,28,28,0.75), rgba(28,28,28,0.9)), url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=1400&q=80') center/cover no-repeat; }
+        .page-hero h1 { font-family: 'Oswald', sans-serif; font-size: 3rem; color: #FF4500; text-transform: uppercase; letter-spacing: 3px; animation: slideUp 0.8s ease-out; }
+        .page-hero p { color: #FFE066; font-size: 1.2rem; margin-top: 10px; }
+
+        .section { max-width: 1100px; margin: 0 auto; padding: 60px 20px; }
+        .section-title { font-family: 'Oswald', sans-serif; font-size: 2rem; color: #FF4500; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; }
+        .section-title.center { text-align: center; }
+
+        .story-block { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-bottom: 50px; }
+        .story-block img { width: 100%; height: 300px; object-fit: cover; border: 3px solid #333; }
+        .story-block .text h3 { font-family: 'Oswald', sans-serif; color: #FFE066; font-size: 1.4rem; margin-bottom: 12px; text-transform: uppercase; }
+        .story-block .text p { color: #bbb; line-height: 1.8; font-size: 1rem; margin-bottom: 12px; }
+        .story-block .text .highlight { color: #FF4500; font-weight: 700; }
+
+        .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 40px 0; }
+        .stat-item { background: #252525; border-top: 4px solid #FF4500; padding: 30px 20px; text-align: center; }
+        .stat-item .num { font-family: 'Source Code Pro', monospace; font-size: 2.5rem; color: #FFE066; font-weight: 700; }
+        .stat-item .label { font-family: 'Oswald', sans-serif; font-size: 0.9rem; color: #aaa; text-transform: uppercase; letter-spacing: 1px; margin-top: 5px; }
+
+        .fleet-section { background: #222; padding: 50px 20px; }
+        .fleet-inner { max-width: 1100px; margin: 0 auto; }
+        .fleet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-top: 30px; }
+        .fleet-card { position: relative; overflow: hidden; border: 2px solid #333; transition: border-color 0.3s; }
+        .fleet-card:hover { border-color: #FF4500; }
+        .fleet-card img { width: 100%; height: 220px; object-fit: cover; }
+        .fleet-card .overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(28,28,28,0.95)); padding: 20px; }
+        .fleet-card .overlay h3 { font-family: 'Oswald', sans-serif; color: #FFE066; font-size: 1.2rem; }
+        .fleet-card .overlay p { color: #ccc; font-size: 0.9rem; }
+
+        .coverage-section { margin-top: 20px; }
+        .coverage-map { background: #252525; border: 2px solid #444; padding: 40px; text-align: center; position: relative; margin-top: 25px; }
+        .coverage-map .map-placeholder { color: #666; font-size: 1rem; margin-bottom: 20px; }
+        .coverage-cities { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+        .coverage-city { text-align: center; }
+        .coverage-city .dot { width: 20px; height: 20px; background: #FF4500; border-radius: 50%; margin: 0 auto 8px; animation: pulse 1.5s infinite; }
+        .coverage-city .name { font-family: 'Oswald', sans-serif; color: #FFE066; font-size: 1rem; }
+        .coverage-city .radius { font-family: 'Source Code Pro', monospace; color: #888; font-size: 0.8rem; }
+
+        .team-section { margin-top: 20px; }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-top: 25px; }
+        .team-card { background: #252525; border-left: 5px solid #FF4500; padding: 25px; }
+        .team-card h3 { font-family: 'Oswald', sans-serif; color: #FFE066; font-size: 1.1rem; margin-bottom: 8px; }
+        .team-card p { color: #bbb; font-size: 0.9rem; line-height: 1.6; }
+        .team-card .shift { font-family: 'Source Code Pro', monospace; color: #FF4500; font-size: 0.85rem; margin-top: 8px; }
+
+        .guarantee-box { background: linear-gradient(135deg, #2a1a00, #1C1C1C); border: 2px solid #FFE066; padding: 40px; text-align: center; margin-top: 40px; }
+        .guarantee-box h2 { font-family: 'Oswald', sans-serif; color: #FFE066; font-size: 1.8rem; margin-bottom: 15px; }
+        .guarantee-box p { color: #ccc; font-size: 1.05rem; line-height: 1.8; max-width: 700px; margin: 0 auto; }
+        .guarantee-box .time-guarantee { font-family: 'Source Code Pro', monospace; font-size: 2rem; color: #FF4500; font-weight: 700; margin: 20px 0; }
+
+        .floating-call { position: fixed; bottom: 30px; right: 30px; z-index: 999; width: 70px; height: 70px; background: #FF4500; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #fff; font-size: 2rem; animation: pulse 1.2s infinite; box-shadow: 0 0 20px rgba(255,69,0,0.6); border: 3px solid #FFE066; }
+
+        footer { background: #111; padding: 40px 20px; text-align: center; border-top: 3px solid #FF4500; }
+        footer p { color: #777; font-size: 0.9rem; margin-bottom: 5px; }
+        footer .foot-phone { font-family: 'Oswald', sans-serif; color: #FF4500; font-size: 1.3rem; margin-bottom: 10px; }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .story-block { grid-template-columns: 1fr; }
+            .page-hero h1 { font-size: 2rem; }
+            .emergency-banner a { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="emergency-banner">
+        <a href="tel:08002473651"><span class="blink">&#9888;</span> СПЕШНО? ОБАДИ СЕ СЕГА: 0800 24 7 365 <span class="blink">&#9888;</span></a>
+    </div>
+    <div class="hazard-stripe"></div>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="logo">НОНСТОП <span>АУТО ПОМОЩ</span></a>
+            <div class="nav-links">
+                <a href="index.html">Начало</a>
+                <a href="about.html" class="active">За нас</a>
+                <a href="services.html">Услуги</a>
+                <a href="prices.html">Ценоразпис</a>
+                <a href="contact.html">Контакт</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <h1>За нас</h1>
+        <p>24 часа, 7 дни, 365 дни — без прекъсване от 2009 г.</p>
+    </section>
+    <div class="hazard-stripe"></div>
+
+    <!-- Story -->
+    <div class="section fade-in">
+        <div class="story-block">
+            <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=700&q=80" alt="Пътна помощ">
+            <div class="text">
+                <h3>Историята на денонощния сервиз</h3>
+                <p>НОНСТОП АУТО ПОМОЩ стартира през <span class="highlight">2009 година</span> с един репатриращ камион и едно обещание: <span class="highlight">никога да не оставяме шофьор сам на пътя</span>.</p>
+                <p>Днес разполагаме с флот от 18 специализирани автомобила, екип от 42 техници и диспечери, и покриваме територията на цяла България. Работим <span class="highlight">24 часа в денонощието, 365 дни в годината</span> — включително празници и нощем.</p>
+                <p>Нашата мисия е проста: когато имаш нужда — ние сме там. Бързо, надеждно, честно.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="hazard-stripe"></div>
+    <div class="section fade-in">
+        <div class="stats-row">
+            <div class="stat-item">
+                <div class="num">15+</div>
+                <div class="label">Години опит</div>
+            </div>
+            <div class="stat-item">
+                <div class="num">18</div>
+                <div class="label">Специални автомобила</div>
+            </div>
+            <div class="stat-item">
+                <div class="num">42</div>
+                <div class="label">Техници и диспечери</div>
+            </div>
+            <div class="stat-item">
+                <div class="num">85 000+</div>
+                <div class="label">Обслужени клиенти</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fleet -->
+    <section class="fleet-section fade-in">
+        <div class="fleet-inner">
+            <h2 class="section-title center">Нашият флот</h2>
+            <div class="fleet-grid">
+                <div class="fleet-card">
+                    <img src="https://images.unsplash.com/photo-1562904403-a5106bef8319?w=700&q=80" alt="Репатрак">
+                    <div class="overlay">
+                        <h3>Платформи за репатриране</h3>
+                        <p>8 броя — за леки, SUV и лекотоварни автомобили</p>
+                    </div>
+                </div>
+                <div class="fleet-card">
+                    <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=700&q=80" alt="Сервизен бус">
+                    <div class="overlay">
+                        <h3>Мобилни сервизни бусове</h3>
+                        <p>6 броя — оборудвани за ремонт на място</p>
+                    </div>
+                </div>
+                <div class="fleet-card">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700&q=80" alt="Бърза помощ">
+                    <div class="overlay">
+                        <h3>Бързи автомобили за първа помощ</h3>
+                        <p>4 броя — за палене, гуми, гориво</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coverage -->
+    <div class="section coverage-section fade-in">
+        <h2 class="section-title center">Зони на покритие</h2>
+        <div class="coverage-map">
+            <p class="map-placeholder">&#127757; Карта на покритието на НОНСТОП АУТО ПОМОЩ</p>
+            <div class="coverage-cities">
+                <div class="coverage-city"><div class="dot"></div><div class="name">София</div><div class="radius">r: 50 km</div></div>
+                <div class="coverage-city"><div class="dot"></div><div class="name">Пловдив</div><div class="radius">r: 40 km</div></div>
+                <div class="coverage-city"><div class="dot"></div><div class="name">Варна</div><div class="radius">r: 40 km</div></div>
+                <div class="coverage-city"><div class="dot"></div><div class="name">Бургас</div><div class="radius">r: 40 km</div></div>
+                <div class="coverage-city"><div class="dot"></div><div class="name">Русе</div><div class="radius">r: 30 km</div></div>
+                <div class="coverage-city"><div class="dot"></div><div class="name">Стара Загора</div><div class="radius">r: 30 km</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team On-Call -->
+    <div class="section team-section fade-in">
+        <h2 class="section-title center">Дежурна система на екипа</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <h3>&#127774; Дневна смяна (06:00 – 14:00)</h3>
+                <p>14 техници на терен, 2 диспечери. Пълен капацитет за планови и спешни повиквания.</p>
+                <div class="shift">ON DUTY: 14 ТЕХНИЦИ</div>
+            </div>
+            <div class="team-card">
+                <h3>&#127749; Следобедна смяна (14:00 – 22:00)</h3>
+                <p>12 техници на терен, 2 диспечери. Усилен капацитет за вечерния трафик.</p>
+                <div class="shift">ON DUTY: 12 ТЕХНИЦИ</div>
+            </div>
+            <div class="team-card">
+                <h3>&#127769; Нощна смяна (22:00 – 06:00)</h3>
+                <p>8 техници на терен, 1 диспечер. Готовност за извънредни ситуации.</p>
+                <div class="shift">ON DUTY: 8 ТЕХНИЦИ</div>
+            </div>
+            <div class="team-card">
+                <h3>&#128197; Празнични дни</h3>
+                <p>Пълен състав. Без намален капацитет. Работим на Коледа, Нова година и всеки празник.</p>
+                <div class="shift">ON DUTY: ПЪЛЕН ЕКИП</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Guarantee -->
+    <div class="section fade-in">
+        <div class="guarantee-box">
+            <h2>&#9201; Нашата гаранция за време</h2>
+            <div class="time-guarantee">&#8804; 30 МИНУТИ</div>
+            <p>Гарантираме пристигане до <strong>30 минути</strong> в рамките на градските зони. При забавяне над 30 минути — <strong>отстъпка 20%</strong> от услугата. Това е нашето обещание и ние го спазваме.</p>
+        </div>
+    </div>
+
+    <div class="hazard-stripe"></div>
+    <footer>
+        <p class="foot-phone">&#9742; 0800 24 7 365</p>
+        <p>НОНСТОП АУТО ПОМОЩ &copy; 2026. Всички права запазени.</p>
+        <p style="color:#555; margin-top:10px;">Винаги на линия. Винаги до вас.</p>
+    </footer>
+
+    <a href="tel:08002473651" class="floating-call" title="Обади се сега">&#9742;</a>
+
+    <script>
+        var faders = document.querySelectorAll('.fade-in');
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) { entry.target.classList.add('visible'); }
+            });
+        }, { threshold: 0.15 });
+        faders.forEach(function(el) { observer.observe(el); });
+    </script>
+</body>
+</html>

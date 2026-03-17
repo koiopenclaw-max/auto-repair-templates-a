@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакт — ДИЗЕЛ ПАУЪР СЕРВИЗ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@300;400;500;600&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'IBM Plex Sans', sans-serif; background: #2D2D2D; color: #e0e0e0; line-height: 1.6; }
+        a { text-decoration: none; color: #C17817; }
+        .emergency-bar { background: linear-gradient(90deg, #1A3C2A, #0f2a1c); text-align: center; padding: 12px 20px; font-family: 'Archivo Black', sans-serif; font-size: 1rem; letter-spacing: 1px; color: #C17817; }
+        .emergency-bar a { color: #FFD700; font-weight: 600; font-family: 'Source Code Pro', monospace; font-size: 1.1rem; }
+        nav { background: #1e1e1e; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #C17817; position: sticky; top: 0; z-index: 100; }
+        .logo { font-family: 'Archivo Black', sans-serif; font-size: 1.3rem; color: #C17817; letter-spacing: 2px; text-transform: uppercase; }
+        .nav-links { display: flex; gap: 25px; list-style: none; }
+        .nav-links a { color: #999; font-size: 0.85rem; font-weight: 500; transition: color 0.3s; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links a:hover, .nav-links a.active { color: #C17817; }
+        .hero-mini { padding: 60px 40px; text-align: center; background: linear-gradient(180deg, #1e1e1e 0%, #2D2D2D 100%); position: relative; }
+        .hero-mini::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #C17817, #1A3C2A, #C17817); }
+        .hero-mini h1 { font-family: 'Archivo Black', sans-serif; font-size: clamp(1.8rem, 4vw, 2.8rem); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 10px; }
+        .hero-mini h1 span { color: #C17817; }
+        .hero-mini p { color: #888; font-size: 1rem; }
+        .emergency-box { max-width: 700px; margin: 30px auto 0; background: linear-gradient(135deg, #1A3C2A, #0f2a1c); border: 2px solid #C17817; border-radius: 12px; padding: 25px 30px; display: flex; align-items: center; gap: 20px; }
+        .emergency-box .icon { font-size: 2.5rem; }
+        .emergency-box .info h3 { font-family: 'Archivo Black', sans-serif; font-size: 1.1rem; text-transform: uppercase; color: #C17817; letter-spacing: 1px; }
+        .emergency-box .info .phone { font-family: 'Source Code Pro', monospace; font-size: 1.6rem; color: #FFD700; font-weight: 600; }
+        .emergency-box .info p { font-size: 0.85rem; color: #8faa96; }
+        .section { padding: 60px 40px; max-width: 1100px; margin: 0 auto; }
+        .section-title { font-family: 'Archivo Black', sans-serif; font-size: 1.6rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 30px; }
+        .section-title span { color: #C17817; }
+        .contact-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; }
+        .form-card { background: #1e1e1e; border: 1px solid #3a3a3a; border-radius: 10px; padding: 35px; border-top: 3px solid #C17817; }
+        .form-card h3 { font-family: 'Archivo Black', sans-serif; font-size: 1.3rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 0.8rem; color: #999; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 12px 14px; background: #2D2D2D; border: 1px solid #444; border-radius: 6px;
+            color: #e0e0e0; font-family: 'IBM Plex Sans', sans-serif; font-size: 0.95rem; transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #C17817; }
+        .form-group textarea { resize: vertical; min-height: 90px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .btn-submit {
+            width: 100%; padding: 14px; background: #C17817; color: #fff; border: none; border-radius: 6px;
+            font-family: 'Archivo Black', sans-serif; font-size: 1rem; text-transform: uppercase; letter-spacing: 2px;
+            cursor: pointer; transition: all 0.3s; margin-top: 8px;
+        }
+        .btn-submit:hover { background: #d4892a; transform: translateY(-2px); box-shadow: 0 5px 20px rgba(193,120,23,0.3); }
+        .info-panel { display: flex; flex-direction: column; gap: 18px; }
+        .info-card { background: #1e1e1e; border: 1px solid #3a3a3a; border-radius: 10px; padding: 22px; border-left: 3px solid #C17817; transition: border-color 0.3s; }
+        .info-card:hover { border-color: #1A3C2A; }
+        .info-card h4 { font-family: 'Archivo Black', sans-serif; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; color: #C17817; margin-bottom: 10px; }
+        .info-card p { color: #999; font-size: 0.9rem; line-height: 1.7; }
+        .info-card .phone { font-family: 'Source Code Pro', monospace; font-size: 1.2rem; color: #C17817; font-weight: 600; }
+        .hours-grid { display: grid; grid-template-columns: auto 1fr; gap: 4px 15px; }
+        .hours-grid .day { color: #e0e0e0; font-weight: 500; font-size: 0.9rem; }
+        .hours-grid .time { font-family: 'Source Code Pro', monospace; color: #C17817; font-size: 0.9rem; }
+        .vehicle-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .vehicle-tags span { padding: 5px 12px; background: #2D2D2D; border: 1px solid #444; border-radius: 20px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #C17817; }
+        .map-section { padding: 0 40px 60px; max-width: 1100px; margin: 0 auto; }
+        .map-container { background: #1e1e1e; border: 1px solid #3a3a3a; border-radius: 10px; overflow: hidden; height: 280px; display: flex; align-items: center; justify-content: center; color: #444; font-family: 'Archivo Black', sans-serif; font-size: 1.1rem; letter-spacing: 2px; text-transform: uppercase; }
+        .oil-drip { position: relative; }
+        .oil-drip::before { content: ''; position: absolute; top: 0; left: 50px; width: 3px; height: 30px; background: linear-gradient(180deg, #C17817, transparent); border-radius: 0 0 3px 3px; }
+        footer { background: #1e1e1e; border-top: 2px solid #333; padding: 30px 40px; text-align: center; }
+        footer p { color: #666; font-size: 0.85rem; }
+        footer .brand { font-family: 'Archivo Black', sans-serif; color: #C17817; }
+        .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        @media (max-width: 768px) {
+            nav { padding: 12px 20px; flex-direction: column; gap: 10px; }
+            .nav-links { gap: 12px; flex-wrap: wrap; justify-content: center; }
+            .hero-mini { padding: 40px 20px; }
+            .emergency-box { flex-direction: column; text-align: center; padding: 20px; }
+            .section { padding: 40px 20px; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .map-section { padding: 0 20px 40px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="emergency-bar">
+        &#9888; Авариен ремонт на TIR: <a href="tel:0888777999">0888 777 999</a> — 24/7
+    </div>
+    <nav>
+        <div class="logo">ДИЗЕЛ ПАУЪР СЕРВИЗ</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="services.html">Услуги</a></li>
+            <li><a href="prices.html">Цени</a></li>
+            <li><a href="contact.html" class="active">Контакт</a></li>
+        </ul>
+    </nav>
+    <div class="hero-mini">
+        <h1>Свържете се <span>с нас</span></h1>
+        <p>Запазете час или се обадете за спешен ремонт</p>
+        <div class="emergency-box">
+            <div class="icon">&#128276;</div>
+            <div class="info">
+                <h3>24/7 Авариен ремонт</h3>
+                <div class="phone">0888 777 999</div>
+                <p>Камиони, TIR, бусове — обаждане по всяко време</p>
+            </div>
+        </div>
+    </div>
+    <div class="section">
+        <div class="section-title">Запазете <span>час</span></div>
+        <div class="contact-grid fade-in">
+            <div class="form-card">
+                <h3>Форма за записване</h3>
+                <form onsubmit="event.preventDefault(); alert('Заявката е приета! Ще ви се обадим скоро.');">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Име / Фирма</label>
+                            <input type="text" placeholder="Иван Петров / Транс ЕООД" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Телефон</label>
+                            <input type="tel" placeholder="0888 000 000" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Тип МПС</label>
+                            <select required>
+                                <option value="">— Изберете —</option>
+                                <option>Лек автомобил</option>
+                                <option>Бус / Микробус</option>
+                                <option>Камион</option>
+                                <option>TIR / Влекач</option>
+                                <option>Ремарке</option>
+                                <option>Друго</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Марка и модел</label>
+                            <input type="text" placeholder="MAN TGX 18.480">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Тип услуга</label>
+                            <select>
+                                <option value="">— Изберете —</option>
+                                <option>Дизелов двигател</option>
+                                <option>Турбо ремонт</option>
+                                <option>Common Rail</option>
+                                <option>Ходова част</option>
+                                <option>Пневматични спирачки</option>
+                                <option>Електрика 24V</option>
+                                <option>Диагностика</option>
+                                <option>Ремарке сервиз</option>
+                                <option>Друго</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Предпочитана дата</label>
+                            <input type="date">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Описание на проблема</label>
+                        <textarea placeholder="Опишете проблема или вида ремонт..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Изпрати заявка &#9654;</button>
+                </form>
+            </div>
+            <div class="info-panel">
+                <div class="info-card">
+                    <h4>&#9742; Телефон</h4>
+                    <div class="phone">0888 777 999</div>
+                    <p style="margin-top:6px;">Аварийно: 24 часа, 7 дни</p>
+                </div>
+                <div class="info-card">
+                    <h4>&#9993; Имейл</h4>
+                    <p style="color:#e0e0e0;">diesel@power-service.bg</p>
+                </div>
+                <div class="info-card">
+                    <h4>&#128205; Адрес</h4>
+                    <p>Индустриална зона Изток, бл. 7<br>9000 Варна, България</p>
+                </div>
+                <div class="info-card">
+                    <h4>&#128338; Работно време</h4>
+                    <div class="hours-grid">
+                        <span class="day">Понеделник - Събота</span><span class="time">07:00 — 20:00</span>
+                        <span class="day">Неделя</span><span class="time">08:00 — 16:00</span>
+                        <span class="day" style="color:#C17817;">Спешни ремонти</span><span class="time" style="color:#FFD700;">24/7</span>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <h4>&#128663; Обслужваме</h4>
+                    <div class="vehicle-tags">
+                        <span>TIR</span><span>Камиони</span><span>Бусове</span><span>Пикапи</span><span>SUV</span><span>Леки дизел</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="map-section fade-in">
+        <div class="section-title">Къде <span>сме</span></div>
+        <div class="map-container">
+            &#128506; Индустриална зона Изток, Варна — Google Maps
+        </div>
+    </div>
+    <footer>
+        <p><span class="brand">ДИЗЕЛ ПАУЪР СЕРВИЗ</span> &copy; 2024 | Индустриална зона Изток, бл.7, Варна | 0888 777 999</p>
+    </footer>
+    <script>
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }});
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+    </script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Автосервиз Шаблони — Колекция Set A</title>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Barlow Condensed', sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+        .header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(180deg, #141414 0%, #0a0a0a 100%);
+            border-bottom: 3px solid #CC0000;
+        }
+        .header h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .header h1 span { color: #CC0000; }
+        .header p {
+            font-size: 1.1rem;
+            color: #888;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .badge {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 6px 20px;
+            font-family: 'Source Code Pro', monospace;
+            font-size: 0.85rem;
+            color: #FFE066;
+            border: 1px solid #FFE066;
+            border-radius: 3px;
+            letter-spacing: 1px;
+        }
+        .gallery {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px 80px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: #141414;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #222;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.6s forwards;
+        }
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+        }
+        .card:nth-child(1):hover { border-color: #CC0000; }
+        .card:nth-child(2):hover { border-color: #58A6FF; }
+        .card:nth-child(3):hover { border-color: #FF9F1C; }
+        .card:nth-child(4):hover { border-color: #C17817; }
+        .card:nth-child(5):hover { border-color: #FF4500; }
+        .card-preview {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .card:nth-child(1) .card-preview { background: linear-gradient(135deg, #1A1A1A 0%, #2a0000 100%); }
+        .card:nth-child(2) .card-preview { background: linear-gradient(135deg, #0D1117 0%, #0a1929 100%); }
+        .card:nth-child(3) .card-preview { background: linear-gradient(135deg, #1B3A4B 0%, #0f2430 100%); }
+        .card:nth-child(4) .card-preview { background: linear-gradient(135deg, #2D2D2D 0%, #1A3C2A 100%); }
+        .card:nth-child(5) .card-preview { background: linear-gradient(135deg, #1C1C1C 0%, #2a0f00 100%); }
+        .card-preview .preview-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-align: center;
+            padding: 0 20px;
+            z-index: 1;
+        }
+        .card:nth-child(1) .preview-name { color: #CC0000; }
+        .card:nth-child(2) .preview-name { color: #58A6FF; }
+        .card:nth-child(3) .preview-name { color: #FF9F1C; }
+        .card:nth-child(4) .preview-name { color: #C17817; }
+        .card:nth-child(5) .preview-name { color: #FF4500; }
+        .card-preview .accent-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+        }
+        .card:nth-child(1) .accent-line { background: #CC0000; }
+        .card:nth-child(2) .accent-line { background: #58A6FF; }
+        .card:nth-child(3) .accent-line { background: #FF9F1C; }
+        .card:nth-child(4) .accent-line { background: #C17817; }
+        .card:nth-child(5) .accent-line { background: repeating-linear-gradient(45deg, #FFE066, #FFE066 10px, #1C1C1C 10px, #1C1C1C 20px); }
+        .card-body {
+            padding: 25px;
+        }
+        .card-body h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #fff;
+        }
+        .card-body .tagline {
+            font-size: 0.95rem;
+            color: #777;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        .card-body .description {
+            font-size: 0.9rem;
+            color: #999;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        .palette {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+        .palette span {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid #333;
+        }
+        .pages {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .pages a {
+            font-family: 'Source Code Pro', monospace;
+            font-size: 0.75rem;
+            padding: 5px 10px;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #ccc;
+            background: #1e1e1e;
+            border: 1px solid #333;
+            transition: all 0.2s;
+        }
+        .pages a:hover {
+            color: #fff;
+            border-color: #666;
+            background: #2a2a2a;
+        }
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid #1a1a1a;
+            color: #444;
+            font-size: 0.85rem;
+        }
+        .footer span { font-family: 'Source Code Pro', monospace; color: #666; }
+        @media (max-width: 400px) {
+            .gallery { grid-template-columns: 1fr; padding: 30px 15px 60px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Авто<span>сервиз</span> Шаблони</h1>
+        <p>Колекция Set A — 5 премиум сайта за България</p>
+        <div class="badge">5 sites &times; 5 pages = 25 HTML files</div>
+    </div>
+    <div class="gallery">
+        <!-- Site 1 -->
+        <div class="card">
+            <div class="card-preview">
+                <div class="preview-name">ГАРАЖ ВЛАСОВ</div>
+                <div class="accent-line"></div>
+            </div>
+            <div class="card-body">
+                <h2>Classic Garage</h2>
+                <div class="tagline">Силата е в детайлите</div>
+                <div class="description">Класически гараж стил. Мощност, масло, машини. Тъмен и смел дизайн с червени акценти и шахматен флаг.</div>
+                <div class="palette">
+                    <span style="background:#1A1A1A;"></span>
+                    <span style="background:#CC0000;"></span>
+                    <span style="background:#D4D4D4;"></span>
+                </div>
+                <div class="pages">
+                    <a href="site-1-garage/index.html">Начало</a>
+                    <a href="site-1-garage/about.html">За нас</a>
+                    <a href="site-1-garage/services.html">Услуги</a>
+                    <a href="site-1-garage/prices.html">Цени</a>
+                    <a href="site-1-garage/contact.html">Контакт</a>
+                </div>
+            </div>
+        </div>
+        <!-- Site 2 -->
+        <div class="card">
+            <div class="card-preview">
+                <div class="preview-name">АВТО ПРО ДИАГНОСТИК</div>
+                <div class="accent-line"></div>
+            </div>
+            <div class="card-body">
+                <h2>Modern Diagnostic</h2>
+                <div class="tagline">Технологии за перфектен ремонт</div>
+                <div class="description">Модерен автосервиз център. Чист, технологичен, професионален. Диагностичен скенер естетика.</div>
+                <div class="palette">
+                    <span style="background:#0D1117;"></span>
+                    <span style="background:#58A6FF;"></span>
+                    <span style="background:#F0F6FC;"></span>
+                </div>
+                <div class="pages">
+                    <a href="site-2-modern/index.html">Начало</a>
+                    <a href="site-2-modern/about.html">За нас</a>
+                    <a href="site-2-modern/services.html">Услуги</a>
+                    <a href="site-2-modern/prices.html">Цени</a>
+                    <a href="site-2-modern/contact.html">Контакт</a>
+                </div>
+            </div>
+        </div>
+        <!-- Site 3 -->
+        <div class="card">
+            <div class="card-preview">
+                <div class="preview-name">АВТОСЕРВИЗ ДОВЕРИЕ</div>
+                <div class="accent-line"></div>
+            </div>
+            <div class="card-body">
+                <h2>Trusted Family Mechanic</h2>
+                <div class="tagline">Довери ни колата си</div>
+                <div class="description">Доверен семеен механик. Надежден, топъл. Без скрити такси. Оранжеви акценти на тъмен фон.</div>
+                <div class="palette">
+                    <span style="background:#1B3A4B;"></span>
+                    <span style="background:#FFFFFF;border-color:#666;"></span>
+                    <span style="background:#FF9F1C;"></span>
+                </div>
+                <div class="pages">
+                    <a href="site-3-trusted/index.html">Начало</a>
+                    <a href="site-3-trusted/about.html">За нас</a>
+                    <a href="site-3-trusted/services.html">Услуги</a>
+                    <a href="site-3-trusted/prices.html">Цени</a>
+                    <a href="site-3-trusted/contact.html">Контакт</a>
+                </div>
+            </div>
+        </div>
+        <!-- Site 4 -->
+        <div class="card">
+            <div class="card-preview">
+                <div class="preview-name">ДИЗЕЛ ПАУЪР СЕРВИЗ</div>
+                <div class="accent-line"></div>
+            </div>
+            <div class="card-body">
+                <h2>Diesel / Truck Specialist</h2>
+                <div class="tagline">Сила за тежкотоварни машини</div>
+                <div class="description">Дизел и камион специалист. Тежък, сериозен, индустриален. TIR, бусове, пикапи.</div>
+                <div class="palette">
+                    <span style="background:#2D2D2D;"></span>
+                    <span style="background:#C17817;"></span>
+                    <span style="background:#1A3C2A;"></span>
+                </div>
+                <div class="pages">
+                    <a href="site-4-diesel/index.html">Начало</a>
+                    <a href="site-4-diesel/about.html">За нас</a>
+                    <a href="site-4-diesel/services.html">Услуги</a>
+                    <a href="site-4-diesel/prices.html">Цени</a>
+                    <a href="site-4-diesel/contact.html">Контакт</a>
+                </div>
+            </div>
+        </div>
+        <!-- Site 5 -->
+        <div class="card">
+            <div class="card-preview">
+                <div class="preview-name">НОНСТОП АУТО ПОМОЩ</div>
+                <div class="accent-line"></div>
+            </div>
+            <div class="card-body">
+                <h2>24/7 Emergency Service</h2>
+                <div class="tagline">Винаги на линия. Винаги до вас.</div>
+                <div class="description">24/7 аварийна пътна помощ. Спешно, винаги на разположение. Пулсиращ бадж, хазард ивици.</div>
+                <div class="palette">
+                    <span style="background:#FF4500;"></span>
+                    <span style="background:#1C1C1C;"></span>
+                    <span style="background:#FFE066;"></span>
+                </div>
+                <div class="pages">
+                    <a href="site-5-24h/index.html">Начало</a>
+                    <a href="site-5-24h/about.html">За нас</a>
+                    <a href="site-5-24h/services.html">Услуги</a>
+                    <a href="site-5-24h/prices.html">Цени</a>
+                    <a href="site-5-24h/contact.html">Контакт</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <span>SET A</span> — 5 Premium Auto Repair Templates &bull; Bulgaria &bull; 2024
+    </div>
+</body>
+</html>

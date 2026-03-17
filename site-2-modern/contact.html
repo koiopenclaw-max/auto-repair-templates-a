@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запази час — АВТО ПРО ДИАГНОСТИК</title>
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;600;700;800&family=Work+Sans:wght@300;400;500;600&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Work Sans', sans-serif; background: #0D1117; color: #F0F6FC; line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Saira Condensed', sans-serif; text-transform: uppercase; letter-spacing: 1px; }
+        a { text-decoration: none; color: #F0F6FC; transition: color 0.3s; }
+        a:hover { color: #58A6FF; }
+        .emergency-banner { background: linear-gradient(90deg, #58A6FF, #1f6feb); text-align: center; padding: 10px 20px; font-weight: 600; position: fixed; top: 0; left: 0; right: 0; z-index: 1000; font-size: 0.95rem; }
+        .emergency-banner a { color: #fff; font-family: 'Source Code Pro', monospace; font-weight: 700; }
+        nav { position: fixed; top: 40px; left: 0; right: 0; z-index: 999; background: rgba(13,17,23,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(88,166,255,0.15); padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+        .logo { font-family: 'Saira Condensed', sans-serif; font-weight: 800; font-size: 1.3rem; color: #58A6FF; letter-spacing: 2px; }
+        .logo span { color: #F0F6FC; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { font-family: 'Saira Condensed', sans-serif; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1.5px; padding: 4px 0; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: #58A6FF; transition: width 0.3s; }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .hamburger span { width: 24px; height: 2px; background: #F0F6FC; transition: 0.3s; }
+        .page-hero { position: relative; padding: 160px 20px 80px; text-align: center; background: url('https://images.unsplash.com/photo-1562259929-b4e1fd3aef09?w=1600&q=80') center/cover; }
+        .page-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,17,23,0.95) 0%, rgba(13,17,23,0.85) 100%); }
+        .page-hero-content { position: relative; z-index: 2; }
+        .page-hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; margin-bottom: 12px; }
+        .page-hero h1 span { color: #58A6FF; }
+        .page-hero p { color: rgba(240,246,252,0.6); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+        section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-label { font-family: 'Source Code Pro', monospace; font-size: 0.8rem; color: #58A6FF; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; }
+        .section-title { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; margin-bottom: 48px; }
+        .section-title span { color: #58A6FF; }
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .contact-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-family: 'Saira Condensed', sans-serif; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(240,246,252,0.5); margin-bottom: 8px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 14px 18px; background: #161b22; border: 1px solid rgba(88,166,255,0.15);
+            color: #F0F6FC; font-family: 'Work Sans', sans-serif; font-size: 0.95rem; outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #58A6FF; box-shadow: 0 0 0 3px rgba(88,166,255,0.1);
+        }
+        .form-group select option { background: #161b22; }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .btn-submit {
+            background: #58A6FF; color: #0D1117; padding: 16px 48px; font-family: 'Saira Condensed', sans-serif;
+            font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;
+            border: none; cursor: pointer; transition: all 0.3s; width: 100%;
+        }
+        .btn-submit:hover { background: #79b8ff; box-shadow: 0 8px 30px rgba(88,166,255,0.3); }
+        .form-note { font-size: 0.8rem; color: rgba(240,246,252,0.35); margin-top: 12px; text-align: center; }
+        .contact-sidebar { display: flex; flex-direction: column; gap: 24px; }
+        .info-card { background: rgba(88,166,255,0.04); border: 1px solid rgba(88,166,255,0.1); padding: 28px 24px; transition: border-color 0.3s; }
+        .info-card:hover { border-color: rgba(88,166,255,0.3); }
+        .info-card h4 { font-size: 0.85rem; color: #58A6FF; letter-spacing: 2px; margin-bottom: 12px; }
+        .info-card p { font-size: 0.95rem; color: rgba(240,246,252,0.7); margin-bottom: 4px; }
+        .info-card .mono { font-family: 'Source Code Pro', monospace; color: #58A6FF; font-size: 1.1rem; font-weight: 600; }
+        .info-card a { color: #58A6FF; }
+        .hours-table { width: 100%; }
+        .hours-table td { padding: 6px 0; font-size: 0.9rem; }
+        .hours-table td:first-child { color: rgba(240,246,252,0.6); }
+        .hours-table td:last-child { text-align: right; font-family: 'Source Code Pro', monospace; color: #58A6FF; }
+        .map-placeholder {
+            width: 100%; height: 200px; background: #161b22; border: 1px solid rgba(88,166,255,0.1);
+            display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px;
+        }
+        .map-placeholder .pin { font-size: 2rem; }
+        .map-placeholder p { font-size: 0.8rem; color: rgba(240,246,252,0.4); }
+        .confirmation-section { background: rgba(88,166,255,0.03); border: 1px solid rgba(88,166,255,0.12); padding: 48px; margin-top: 60px; text-align: center; display: none; }
+        .confirmation-section.show { display: block; }
+        .confirm-icon { font-size: 3rem; margin-bottom: 16px; }
+        .confirm-id { font-family: 'Source Code Pro', monospace; color: #58A6FF; font-size: 1.2rem; margin: 16px 0; }
+        .confirm-details { text-align: left; max-width: 500px; margin: 24px auto; background: #161b22; padding: 24px; font-family: 'Source Code Pro', monospace; font-size: 0.85rem; }
+        .confirm-details .line { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed rgba(88,166,255,0.1); }
+        .confirm-details .line span:last-child { color: #58A6FF; }
+        .emergency-box { background: linear-gradient(135deg, rgba(248,81,73,0.1), rgba(248,81,73,0.03)); border: 1px solid rgba(248,81,73,0.25); padding: 28px 24px; text-align: center; }
+        .emergency-box h4 { color: #f85149; font-size: 1rem; margin-bottom: 8px; }
+        .emergency-box p { font-size: 0.9rem; color: rgba(240,246,252,0.6); margin-bottom: 12px; }
+        .emergency-box .phone { font-family: 'Source Code Pro', monospace; font-size: 1.4rem; color: #f85149; font-weight: 700; }
+        footer { background: #0a0e14; border-top: 1px solid rgba(88,166,255,0.1); padding: 48px 20px 24px; margin-top: 60px; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .footer-inner .logo { font-size: 1rem; }
+        .footer-links { display: flex; gap: 24px; list-style: none; }
+        .footer-links a { font-size: 0.85rem; color: rgba(240,246,252,0.5); }
+        .footer-copy { width: 100%; text-align: center; margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(88,166,255,0.08); font-size: 0.8rem; color: rgba(240,246,252,0.3); }
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; background: rgba(13,17,23,0.97); flex-direction: column; padding: 20px 40px; gap: 16px; }
+            .nav-links.open { display: flex; }
+            .contact-layout { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="emergency-banner">
+    Нужна ви помощ? Звъннете: <a href="tel:0899456789">0899 456 789</a>
+</div>
+
+<nav>
+    <a href="index.html" class="logo">АВТО ПРО <span>ДИАГНОСТИК</span></a>
+    <div class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+        <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="index.html">Начало</a></li>
+        <li><a href="about.html">За нас</a></li>
+        <li><a href="services.html">Услуги</a></li>
+        <li><a href="prices.html">Ценоразпис</a></li>
+        <li><a href="contact.html" class="active">Запази час</a></li>
+    </ul>
+</nav>
+
+<header class="page-hero">
+    <div class="page-hero-content">
+        <h1>Запази <span>час</span></h1>
+        <p>Онлайн резервация за удобство. Отговаряме в рамките на 1 час.</p>
+    </div>
+</header>
+
+<section>
+    <div class="contact-layout">
+        <div class="fade-in">
+            <p class="section-label">// Резервация</p>
+            <h2 class="section-title">Онлайн <span>запазване</span></h2>
+
+            <form id="bookingForm" onsubmit="submitBooking(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Вашето име *</label>
+                        <input type="text" id="fname" placeholder="Иван Иванов" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон *</label>
+                        <input type="tel" id="fphone" placeholder="0899 123 456" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Марка и модел *</label>
+                        <input type="text" id="fcar" placeholder="BMW 320d F30" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Година</label>
+                        <input type="text" id="fyear" placeholder="2018">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Тип услуга *</label>
+                    <select id="fservice" required>
+                        <option value="">Изберете услуга</option>
+                        <option value="Компютърна диагностика">Компютърна диагностика</option>
+                        <option value="Ремонт двигател">Ремонт двигател</option>
+                        <option value="Ходова част">Ходова част</option>
+                        <option value="Спирачна система">Спирачна система</option>
+                        <option value="Автоелектроника">Автоелектроника</option>
+                        <option value="Климатик">Климатична система</option>
+                        <option value="Гуми">Гуми и баланс</option>
+                        <option value="3D Реглаж">3D Реглаж</option>
+                        <option value="Проверка при покупка">Проверка при покупка</option>
+                        <option value="Друго">Друго</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Предпочитана дата *</label>
+                        <input type="date" id="fdate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Предпочитан час</label>
+                        <select id="ftime">
+                            <option value="09:00">09:00</option>
+                            <option value="10:00">10:00</option>
+                            <option value="11:00">11:00</option>
+                            <option value="12:00">12:00</option>
+                            <option value="13:00">13:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="15:00">15:00</option>
+                            <option value="16:00">16:00</option>
+                            <option value="17:00">17:00</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Описание на проблема</label>
+                    <textarea id="fdesc" placeholder="Опишете симптомите или какво искате да бъде проверено..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Изпрати заявка</button>
+                <p class="form-note">Ще се свържем с вас в рамките на 1 работен час за потвърждение.</p>
+            </form>
+        </div>
+
+        <div class="contact-sidebar fade-in">
+            <div class="info-card">
+                <h4>Телефон</h4>
+                <p class="mono"><a href="tel:0899456789">0899 456 789</a></p>
+                <p style="font-size:0.8rem; color:rgba(240,246,252,0.4); margin-top:8px;">Пон-Пет: 08:30 — 18:00</p>
+            </div>
+
+            <div class="info-card">
+                <h4>Имейл</h4>
+                <p><a href="mailto:info@avtoprodiag.bg" style="color:#58A6FF;">info@avtoprodiag.bg</a></p>
+            </div>
+
+            <div class="info-card">
+                <h4>Адрес</h4>
+                <p>бул. Технологичен 45</p>
+                <p>София 1000</p>
+                <p style="font-size:0.8rem; color:rgba(240,246,252,0.4); margin-top:8px;">До бензиностанция Shell</p>
+            </div>
+
+            <div class="info-card">
+                <h4>Работно време</h4>
+                <table class="hours-table">
+                    <tr><td>Понеделник — Петък</td><td>08:30 — 18:00</td></tr>
+                    <tr><td>Събота</td><td>09:00 — 14:00</td></tr>
+                    <tr><td>Неделя</td><td>Затворено</td></tr>
+                </table>
+            </div>
+
+            <div class="map-placeholder">
+                <div class="pin">&#128205;</div>
+                <p>бул. Технологичен 45, София</p>
+                <p>GPS: 42.6977, 23.3219</p>
+            </div>
+
+            <div class="emergency-box">
+                <h4>Спешен случай?</h4>
+                <p>При авария или невъзможност за движение — обадете се денонощно:</p>
+                <a href="tel:0899456789" class="phone">0899 456 789</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="confirmation-section fade-in" id="confirmationSection">
+        <div class="confirm-icon">&#9989;</div>
+        <h2 class="section-title">Заявката е <span>изпратена</span></h2>
+        <p style="color:rgba(240,246,252,0.6); margin-bottom:8px;">Вашата резервация е получена успешно.</p>
+        <div class="confirm-id" id="confirmId">APD-2026-0000</div>
+        <div class="confirm-details" id="confirmDetails">
+            <div class="line"><span>Клиент:</span><span id="cName">—</span></div>
+            <div class="line"><span>Автомобил:</span><span id="cCar">—</span></div>
+            <div class="line"><span>Услуга:</span><span id="cService">—</span></div>
+            <div class="line"><span>Дата:</span><span id="cDate">—</span></div>
+            <div class="line"><span>Час:</span><span id="cTime">—</span></div>
+        </div>
+        <p style="color:rgba(240,246,252,0.5); font-size:0.85rem;">Ще получите обаждане или SMS за потвърждение в рамките на 1 час.</p>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-inner">
+        <a href="index.html" class="logo">АВТО ПРО <span>ДИАГНОСТИК</span></a>
+        <ul class="footer-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="services.html">Услуги</a></li>
+            <li><a href="prices.html">Ценоразпис</a></li>
+            <li><a href="contact.html">Запази час</a></li>
+        </ul>
+        <div class="footer-copy">&copy; 2026 АВТО ПРО ДИАГНОСТИК. Всички права запазени.</div>
+    </div>
+</footer>
+
+<script>
+    function submitBooking(e) {
+        e.preventDefault();
+        const id = 'APD-2026-' + String(Math.floor(Math.random() * 9000) + 1000);
+        document.getElementById('confirmId').textContent = id;
+        document.getElementById('cName').textContent = document.getElementById('fname').value;
+        document.getElementById('cCar').textContent = document.getElementById('fcar').value + (document.getElementById('fyear').value ? ' (' + document.getElementById('fyear').value + ')' : '');
+        document.getElementById('cService').textContent = document.getElementById('fservice').value;
+        document.getElementById('cDate').textContent = document.getElementById('fdate').value;
+        document.getElementById('cTime').textContent = document.getElementById('ftime').value;
+        const section = document.getElementById('confirmationSection');
+        section.classList.add('show');
+        section.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Set minimum date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('fdate').setAttribute('min', today);
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

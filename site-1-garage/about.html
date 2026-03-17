@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>За нас — ГАРАЖ ВЛАСОВ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Barlow:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Barlow', sans-serif; background: #1A1A1A; color: #D4D4D4; overflow-x: hidden; }
+        a { color: #D4D4D4; text-decoration: none; transition: color 0.3s; }
+        a:hover { color: #CC0000; }
+
+        /* Navigation */
+        .emergency-banner { background: #CC0000; color: #fff; text-align: center; padding: 10px 20px; font-weight: 600; font-size: 0.95rem; }
+        .emergency-banner a { color: #fff; font-weight: 700; text-decoration: underline; }
+        nav { background: rgba(26,26,26,0.95); backdrop-filter: blur(10px); padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 999; border-bottom: 2px solid #CC0000; }
+        .nav-logo { font-family: 'Teko', sans-serif; font-size: 1.8rem; font-weight: 700; color: #CC0000; letter-spacing: 2px; }
+        .nav-links { display: flex; gap: 25px; list-style: none; }
+        .nav-links a { font-weight: 500; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; }
+        .nav-links a.active { color: #CC0000; }
+        .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .nav-toggle span { width: 25px; height: 2px; background: #D4D4D4; }
+
+        /* Page Header */
+        .page-header { position: relative; height: 40vh; min-height: 300px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .page-header-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1920&q=80') center/cover no-repeat; filter: brightness(0.25); }
+        .page-header h1 { position: relative; z-index: 2; font-family: 'Teko', sans-serif; font-size: clamp(2.5rem, 6vw, 4.5rem); color: #fff; letter-spacing: 5px; }
+        .page-header .subtitle { position: relative; z-index: 2; font-family: 'Teko', sans-serif; font-size: 1.3rem; color: #CC0000; letter-spacing: 3px; margin-top: 5px; }
+
+        .red-stripe { height: 6px; background: linear-gradient(90deg, #1A1A1A, #CC0000, #CC0000, #1A1A1A); }
+        .checkered { height: 20px; background: repeating-conic-gradient(#2a2a2a 0% 25%, #1A1A1A 0% 50%) 0 0 / 20px 20px; }
+
+        /* History Section */
+        .history { max-width: 900px; margin: 0 auto; padding: 80px 20px; }
+        .history h2 { font-family: 'Teko', sans-serif; font-size: 2.5rem; color: #fff; letter-spacing: 3px; margin-bottom: 30px; text-align: center; }
+        .timeline { position: relative; padding-left: 40px; }
+        .timeline::before { content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: #CC0000; }
+        .timeline-item { position: relative; margin-bottom: 40px; }
+        .timeline-item::before { content: ''; position: absolute; left: -29px; top: 5px; width: 12px; height: 12px; background: #CC0000; border-radius: 50; border: 2px solid #1A1A1A; }
+        .timeline-item .year { font-family: 'Teko', sans-serif; font-size: 1.8rem; color: #CC0000; font-weight: 600; }
+        .timeline-item p { color: #999; line-height: 1.7; margin-top: 5px; }
+
+        /* Team Section */
+        .team { padding: 80px 20px; background: #111; }
+        .team h2 { text-align: center; font-family: 'Teko', sans-serif; font-size: 2.5rem; color: #fff; margin-bottom: 50px; letter-spacing: 3px; }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; max-width: 1100px; margin: 0 auto; }
+        .team-card { background: #1A1A1A; border: 1px solid #333; overflow: hidden; transition: 0.3s; }
+        .team-card:hover { border-color: #CC0000; transform: translateY(-5px); }
+        .team-card img { width: 100%; height: 280px; object-fit: cover; filter: grayscale(30%); transition: 0.3s; }
+        .team-card:hover img { filter: grayscale(0%); }
+        .team-card .info { padding: 20px; }
+        .team-card h3 { font-family: 'Teko', sans-serif; font-size: 1.5rem; color: #fff; letter-spacing: 1px; }
+        .team-card .role { color: #CC0000; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+        .team-card p { font-size: 0.9rem; color: #888; line-height: 1.6; }
+
+        /* Equipment */
+        .equipment { padding: 80px 20px; max-width: 1100px; margin: 0 auto; }
+        .equipment h2 { text-align: center; font-family: 'Teko', sans-serif; font-size: 2.5rem; color: #fff; margin-bottom: 50px; letter-spacing: 3px; }
+        .equip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .equip-item { position: relative; height: 250px; overflow: hidden; border: 1px solid #333; }
+        .equip-item img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.5); transition: 0.3s; }
+        .equip-item:hover img { filter: brightness(0.7); transform: scale(1.05); }
+        .equip-item .overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px; background: linear-gradient(transparent, rgba(0,0,0,0.9)); }
+        .equip-item h3 { font-family: 'Teko', sans-serif; font-size: 1.4rem; color: #fff; letter-spacing: 1px; }
+        .equip-item p { font-size: 0.85rem; color: #999; }
+
+        /* Certifications */
+        .certs { padding: 80px 20px; background: #111; text-align: center; }
+        .certs h2 { font-family: 'Teko', sans-serif; font-size: 2.5rem; color: #fff; margin-bottom: 50px; letter-spacing: 3px; }
+        .cert-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; max-width: 900px; margin: 0 auto; }
+        .cert-item { background: #1A1A1A; border: 1px solid #333; padding: 30px 25px; width: 250px; transition: 0.3s; }
+        .cert-item:hover { border-color: #CC0000; }
+        .cert-item .icon { font-size: 2.5rem; margin-bottom: 15px; color: #CC0000; }
+        .cert-item h3 { font-family: 'Teko', sans-serif; font-size: 1.3rem; color: #fff; margin-bottom: 8px; }
+        .cert-item p { font-size: 0.85rem; color: #888; line-height: 1.5; }
+
+        /* Footer */
+        footer { background: #111; border-top: 2px solid #CC0000; padding: 40px 20px; text-align: center; }
+        .footer-content { max-width: 1000px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-around; gap: 30px; text-align: left; }
+        .footer-col h4 { font-family: 'Teko', sans-serif; font-size: 1.3rem; color: #CC0000; margin-bottom: 15px; letter-spacing: 2px; }
+        .footer-col p, .footer-col a { font-size: 0.9rem; color: #888; line-height: 2; display: block; }
+        .footer-bottom { margin-top: 30px; padding-top: 20px; border-top: 1px solid #333; font-size: 0.8rem; color: #555; }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s, transform 0.8s; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            nav { padding: 12px 20px; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: #1A1A1A; flex-direction: column; padding: 20px; border-bottom: 2px solid #CC0000; }
+            .nav-links.open { display: flex; }
+            .nav-toggle { display: flex; }
+            .footer-content { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Emergency Banner -->
+<div class="emergency-banner">
+    Спешен ремонт? Обади се: <a href="tel:0888123456">0888 123 456</a>
+</div>
+
+<!-- Navigation -->
+<nav>
+    <a href="index.html" class="nav-logo">ГАРАЖ ВЛАСОВ</a>
+    <div class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+        <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="index.html">Начало</a></li>
+        <li><a href="about.html" class="active">За нас</a></li>
+        <li><a href="services.html">Услуги</a></li>
+        <li><a href="prices.html">Ценоразпис</a></li>
+        <li><a href="contact.html">Запази час</a></li>
+    </ul>
+</nav>
+
+<!-- Page Header -->
+<section class="page-header">
+    <div class="page-header-bg"></div>
+    <div style="text-align:center;">
+        <h1>ЗА НАС</h1>
+        <div class="subtitle">ИСТОРИЯТА НА ГАРАЖ ВЛАСОВ</div>
+    </div>
+</section>
+
+<div class="red-stripe"></div>
+
+<!-- History -->
+<section class="history reveal">
+    <h2>НАШАТА ИСТОРИЯ</h2>
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="year">2009</div>
+            <p>Иван Власов открива малък гараж в индустриалната зона на София с два подемника и мечта за качествен автосервиз.</p>
+        </div>
+        <div class="timeline-item">
+            <div class="year">2013</div>
+            <p>Разширяване на сервиза с модерно диагностично оборудване. Екипът нараства до 5 сертифицирани механици.</p>
+        </div>
+        <div class="timeline-item">
+            <div class="year">2017</div>
+            <p>Преместване в нова, просторна база с 8 работни места. Въвеждане на специализирано обслужване на немски автомобили.</p>
+        </div>
+        <div class="timeline-item">
+            <div class="year">2021</div>
+            <p>Инвестиция в оборудване от последно поколение. Партньорство с водещи доставчици на оригинални части.</p>
+        </div>
+        <div class="timeline-item">
+            <div class="year">2024</div>
+            <p>Над 5000 доволни клиенти. Разширяване на гаранцията до 24 месеца на всички извършени ремонти.</p>
+        </div>
+    </div>
+</section>
+
+<div class="checkered"></div>
+
+<!-- Team -->
+<section class="team reveal">
+    <h2>НАШИЯТ ЕКИП</h2>
+    <div class="team-grid">
+        <div class="team-card">
+            <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&q=80" alt="Иван Власов">
+            <div class="info">
+                <h3>Иван Власов</h3>
+                <div class="role">Основател и главен механик</div>
+                <p>20 години опит в автомобилната индустрия. Специалист по немски автомобили и двигателни системи.</p>
+            </div>
+        </div>
+        <div class="team-card">
+            <img src="https://images.unsplash.com/photo-1632733711679-529326a60cf5?w=600&q=80" alt="Петър Димитров">
+            <div class="info">
+                <h3>Петър Димитров</h3>
+                <div class="role">Старши механик</div>
+                <p>Сертифициран специалист по диагностика. 12 години опит с електронни системи на автомобили.</p>
+            </div>
+        </div>
+        <div class="team-card">
+            <img src="https://images.unsplash.com/photo-1615233500064-caa995e2f9dd?w=600&q=80" alt="Георги Тодоров">
+            <div class="info">
+                <h3>Георги Тодоров</h3>
+                <div class="role">Механик ходова част</div>
+                <p>Експерт по ходова част и спирачни системи. Прецизен и бърз. 8 години в екипа на Гараж Власов.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Equipment -->
+<section class="equipment reveal">
+    <h2>НАШЕТО ОБОРУДВАНЕ</h2>
+    <div class="equip-grid">
+        <div class="equip-item">
+            <img src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?w=800&q=80" alt="Диагностика">
+            <div class="overlay">
+                <h3>Компютърна диагностика</h3>
+                <p>Bosch KTS 590, Autel MaxiSys Pro</p>
+            </div>
+        </div>
+        <div class="equip-item">
+            <img src="https://images.unsplash.com/photo-1580983218765-f663bec07b37?w=800&q=80" alt="Подемници">
+            <div class="overlay">
+                <h3>Хидравлични подемници</h3>
+                <p>8 работни поста с 4-колонни подемници</p>
+            </div>
+        </div>
+        <div class="equip-item">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&q=80" alt="Гуми">
+            <div class="overlay">
+                <h3>Гумомонтаж и баланс</h3>
+                <p>Hunter Road Force Elite балансираща машина</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="checkered"></div>
+
+<!-- Certifications -->
+<section class="certs reveal">
+    <h2>СЕРТИФИКАТИ И ГАРАНЦИИ</h2>
+    <div class="cert-grid">
+        <div class="cert-item">
+            <div class="icon">&#9733;</div>
+            <h3>24 месеца гаранция</h3>
+            <p>На всеки извършен ремонт с вложени части от нашия склад.</p>
+        </div>
+        <div class="cert-item">
+            <div class="icon">&#9881;</div>
+            <h3>Bosch Car Service</h3>
+            <p>Сертифициран партньор на Bosch за диагностика и ремонт.</p>
+        </div>
+        <div class="cert-item">
+            <div class="icon">&#10003;</div>
+            <h3>ISO 9001:2015</h3>
+            <p>Система за управление на качеството, сертифицирана по международен стандарт.</p>
+        </div>
+    </div>
+</section>
+
+<div class="red-stripe"></div>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-col">
+            <h4>КОНТАКТИ</h4>
+            <p>ул. Индустриална 15, София</p>
+            <p>Тел: 0888 123 456</p>
+            <p>Email: info@garaj-vlasov.bg</p>
+        </div>
+        <div class="footer-col">
+            <h4>РАБОТНО ВРЕМЕ</h4>
+            <p>Пон - Пет: 08:00 - 19:00</p>
+            <p>Събота: 09:00 - 15:00</p>
+            <p>Неделя: Затворено</p>
+        </div>
+        <div class="footer-col">
+            <h4>НАВИГАЦИЯ</h4>
+            <a href="index.html">Начало</a>
+            <a href="services.html">Услуги</a>
+            <a href="prices.html">Ценоразпис</a>
+            <a href="contact.html">Запази час</a>
+        </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 ГАРАЖ ВЛАСОВ. Всички права запазени.</div>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

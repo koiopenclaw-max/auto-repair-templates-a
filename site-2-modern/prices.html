@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ценоразпис — АВТО ПРО ДИАГНОСТИК</title>
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;600;700;800&family=Work+Sans:wght@300;400;500;600&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Work Sans', sans-serif; background: #0D1117; color: #F0F6FC; line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Saira Condensed', sans-serif; text-transform: uppercase; letter-spacing: 1px; }
+        a { text-decoration: none; color: #F0F6FC; transition: color 0.3s; }
+        a:hover { color: #58A6FF; }
+
+        .emergency-banner { background: linear-gradient(90deg, #58A6FF, #1f6feb); text-align: center; padding: 10px 20px; font-weight: 600; position: fixed; top: 0; left: 0; right: 0; z-index: 1000; font-size: 0.95rem; }
+        .emergency-banner a { color: #fff; font-family: 'Source Code Pro', monospace; font-weight: 700; }
+
+        nav { position: fixed; top: 40px; left: 0; right: 0; z-index: 999; background: rgba(13,17,23,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(88,166,255,0.15); padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+        .logo { font-family: 'Saira Condensed', sans-serif; font-weight: 800; font-size: 1.3rem; color: #58A6FF; letter-spacing: 2px; }
+        .logo span { color: #F0F6FC; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { font-family: 'Saira Condensed', sans-serif; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1.5px; padding: 4px 0; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: #58A6FF; transition: width 0.3s; }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .hamburger span { width: 24px; height: 2px; background: #F0F6FC; transition: 0.3s; }
+
+        .page-hero { position: relative; padding: 160px 20px 80px; text-align: center; background: url('https://images.unsplash.com/photo-1504222490345-c075b6008014?w=1600&q=80') center/cover; }
+        .page-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,17,23,0.95) 0%, rgba(13,17,23,0.85) 100%); }
+        .page-hero-content { position: relative; z-index: 2; }
+        .page-hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; margin-bottom: 12px; }
+        .page-hero h1 em { color: #58A6FF; font-style: normal; }
+        .page-hero p { color: rgba(240,246,252,0.6); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-label { font-family: 'Source Code Pro', monospace; font-size: 0.8rem; color: #58A6FF; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; }
+        .section-title { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; margin-bottom: 48px; }
+        .section-title em { color: #58A6FF; font-style: normal; }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .slide-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .slide-left.visible { opacity: 1; transform: translateX(0); }
+
+        .btn-primary { background: #58A6FF; color: #0D1117; padding: 14px 36px; font-family: 'Saira Condensed', sans-serif; font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; border: none; cursor: pointer; transition: all 0.3s; display: inline-block; }
+        .btn-primary:hover { background: #79b8ff; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(88,166,255,0.3); color: #0D1117; }
+
+        /* Free Banner */
+        .promo-banner { background: linear-gradient(135deg, rgba(63,185,80,0.1), rgba(88,166,255,0.08)); border: 1px solid rgba(63,185,80,0.25); padding: 28px 40px; text-align: center; margin-bottom: 56px; position: relative; overflow: hidden; }
+        .promo-banner::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #3fb950, #58A6FF); }
+        .promo-banner h3 { font-size: 1.4rem; color: #3fb950; margin-bottom: 6px; }
+        .promo-banner p { font-size: 0.9rem; color: rgba(240,246,252,0.55); }
+
+        /* Price Categories */
+        .price-category { margin-bottom: 48px; }
+        .price-category-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid rgba(88,166,255,0.15); cursor: default; }
+        .price-category-header .cat-icon { font-size: 1.5rem; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.15); border-radius: 8px; }
+        .price-category-header h3 { font-size: 1.3rem; font-weight: 700; flex: 1; }
+        .price-category-header .starting { font-family: 'Source Code Pro', monospace; font-size: 0.9rem; color: #58A6FF; font-weight: 600; }
+
+        .price-table { width: 100%; border-collapse: collapse; }
+        .price-table tr { border-bottom: 1px solid rgba(88,166,255,0.06); transition: background 0.3s, transform 0.3s; }
+        .price-table tr:hover { background: rgba(88,166,255,0.04); }
+        .price-table td { padding: 14px 16px; vertical-align: middle; }
+        .price-table td:first-child { font-size: 0.95rem; color: rgba(240,246,252,0.8); }
+        .price-table td:last-child { text-align: right; font-family: 'Source Code Pro', monospace; font-size: 0.95rem; color: #58A6FF; font-weight: 600; white-space: nowrap; }
+        .price-note { font-size: 0.8rem; color: rgba(240,246,252,0.35); font-style: italic; padding-left: 16px; margin-top: 8px; }
+        .price-tag-free { background: rgba(63,185,80,0.15); color: #3fb950; padding: 2px 10px; font-size: 0.8rem; font-family: 'Source Code Pro', monospace; }
+
+        /* Guarantee Section */
+        .guarantee-section { background: rgba(88,166,255,0.03); border: 1px solid rgba(88,166,255,0.12); padding: 48px; margin-top: 20px; display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; }
+        .guarantee-icon { width: 100px; height: 100px; border: 2px solid #58A6FF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; animation: guarantee-glow 2.5s ease-in-out infinite; }
+        @keyframes guarantee-glow { 0%,100% { box-shadow: 0 0 15px rgba(88,166,255,0.2); } 50% { box-shadow: 0 0 35px rgba(88,166,255,0.4); } }
+        .guarantee-content h3 { font-size: 1.5rem; margin-bottom: 12px; }
+        .guarantee-content h3 em { color: #58A6FF; font-style: normal; }
+        .guarantee-content p { color: rgba(240,246,252,0.6); font-size: 0.95rem; margin-bottom: 8px; }
+        .guarantee-list { list-style: none; margin-top: 16px; }
+        .guarantee-list li { padding: 6px 0; font-size: 0.9rem; color: rgba(240,246,252,0.7); }
+        .guarantee-list li::before { content: '//'; font-family: 'Source Code Pro', monospace; color: #58A6FF; margin-right: 10px; font-weight: 600; }
+
+        .disclaimer { text-align: center; padding: 32px; margin-top: 40px; }
+        .disclaimer p { font-size: 0.85rem; color: rgba(240,246,252,0.4); max-width: 700px; margin: 0 auto; }
+
+        footer { background: #0a0e14; border-top: 1px solid rgba(88,166,255,0.1); padding: 48px 20px 24px; margin-top: 60px; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .footer-inner .logo { font-size: 1rem; }
+        .footer-links { display: flex; gap: 24px; list-style: none; }
+        .footer-links a { font-size: 0.85rem; color: rgba(240,246,252,0.5); }
+        .footer-copy { width: 100%; text-align: center; margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(88,166,255,0.08); font-size: 0.8rem; color: rgba(240,246,252,0.3); }
+
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; background: rgba(13,17,23,0.97); flex-direction: column; padding: 20px 40px; gap: 16px; }
+            .nav-links.open { display: flex; }
+            .guarantee-section { grid-template-columns: 1fr; text-align: center; padding: 32px 20px; }
+            .guarantee-icon { margin: 0 auto; }
+            .promo-banner { padding: 20px; }
+            .footer-inner { justify-content: center; text-align: center; }
+            .footer-links { flex-wrap: wrap; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="emergency-banner">
+    Нужна ви помощ? Звъннете: <a href="tel:0899456789">0899 456 789</a>
+</div>
+
+<nav>
+    <a href="index.html" class="logo">АВТО ПРО <span>ДИАГНОСТИК</span></a>
+    <div class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+        <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="index.html">Начало</a></li>
+        <li><a href="about.html">За нас</a></li>
+        <li><a href="services.html">Услуги</a></li>
+        <li><a href="prices.html" class="active">Ценоразпис</a></li>
+        <li><a href="contact.html">Запази час</a></li>
+    </ul>
+</nav>
+
+<header class="page-hero">
+    <div class="page-hero-content">
+        <h1>Цено<em>разпис</em></h1>
+        <p>Прозрачни цени без скрити разходи. Всяка оферта е индивидуална и точна.</p>
+    </div>
+</header>
+
+<section>
+    <!-- Promo Banner -->
+    <div class="promo-banner fade-in">
+        <h3>БЕЗПЛАТЕН ОГЛЕД</h3>
+        <p>Визуална инспекция и първоначална консултация при всяко посещение — без задължение, без скрити такси.</p>
+    </div>
+
+    <div class="section-label fade-in">// prices</div>
+    <h2 class="section-title fade-in">Нашите <em>цени</em></h2>
+
+    <!-- Компютърна диагностика -->
+    <div class="price-category fade-in">
+        <div class="price-category-header">
+            <span class="cat-icon">&#128187;</span>
+            <h3>Компютърна диагностика</h3>
+            <span class="starting">от 40 лв.</span>
+        </div>
+        <table class="price-table">
+            <tr><td>Пълно компютърно сканиране</td><td>40 лв.</td></tr>
+            <tr><td>Разширена диагностика с осцилоскоп</td><td>80 лв.</td></tr>
+            <tr><td>Проверка при покупка на автомобил</td><td>80 — 120 лв.</td></tr>
+            <tr><td>Диагностика при последващ ремонт</td><td><span class="price-tag-free">БЕЗПЛАТНО</span></td></tr>
+        </table>
+        <p class="price-note">* Диагностиката е безплатна при ремонт на стойност над 100 лв.</p>
+    </div>
+
+    <!-- Двигател -->
+    <div class="price-category slide-left">
+        <div class="price-category-header">
+            <span class="cat-icon">&#9881;</span>
+            <h3>Двигател</h3>
+            <span class="starting">от 150 лв.</span>
+        </div>
+        <table class="price-table">
+            <tr><td>Смяна на ангренажен комплект</td><td>180 — 450 лв.</td></tr>
+            <tr><td>Ремонт на турбо</td><td>200 — 600 лв.</td></tr>
+            <tr><td>Смяна на съединител</td><td>250 — 500 лв.</td></tr>
+            <tr><td>Смяна на водна помпа</td><td>150 — 280 лв.</td></tr>
+            <tr><td>Смяна на гарнитура на глава</td><td>300 — 700 лв.</td></tr>
+        </table>
+        <p class="price-note">* Цените са за труд. Частите се калкулират допълнително.</p>
+    </div>
+
+    <!-- Ходова част -->
+    <div class="price-category fade-in">
+        <div class="price-category-header">
+            <span class="cat-icon">&#128664;</span>
+            <h3>Ходова част</h3>
+            <span class="starting">от 80 лв.</span>
+        </div>
+        <table class="price-table">
+            <tr><td>Смяна на амортисьор (1 бр.)</td><td>80 — 140 лв.</td></tr>
+            <tr><td>Смяна на носач (1 бр.)</td><td>80 — 160 лв.</td></tr>
+            <tr><td>Смяна на каре + маншон</td><td>90 — 180 лв.</td></tr>
+            <tr><td>3D реглаж (преден мост)</td><td>40 лв.</td></tr>
+            <tr><td>3D реглаж (4 колела)</td><td>60 лв.</td></tr>
+        </table>
+    </div>
+
+    <!-- Спирачна система -->
+    <div class="price-category slide-left">
+        <div class="price-category-header">
+            <span class="cat-icon">&#9899;</span>
+            <h3>Спирачна система</h3>
+            <span class="starting">от 60 лв.</span>
+        </div>
+        <table class="price-table">
+            <tr><td>Смяна на спирачни накладки (ос)</td><td>60 — 100 лв.</td></tr>
+            <tr><td>Смяна на дискове + накладки (ос)</td><td>100 — 180 лв.</td></tr>
+            <tr><td>Смяна на спирачна течност</td><td>40 лв.</td></tr>
+            <tr><td>Обезвъздушаване на системата</td><td>30 лв.</td></tr>
+        </table>
+    </div>
+
+    <!-- Електроника -->
+    <div class="price-category fade-in">
+        <div class="price-category-header">
+            <span class="cat-icon">&#9889;</span>
+            <h3>Електроника</h3>
+            <span class="starting">от 50 лв.</span>
+        </div>
+        <table class="price-table">
+            <tr><td>Смяна на стартер / алтернатор</td><td>60 — 150 лв.</td></tr>
+            <tr><td>Кодиране на модули</td><td>50 — 100 лв.</td></tr>
+            <tr><td>Ремонт на електрическа инсталация</td><td>60 — 200 лв.</td></tr>
+        </table>
+    </div>
+
+    <!-- Климатик -->
+    <div class="price-category slide-left">
+        <div class="price-category-header">
+            <span class="cat-icon">&#10052;</span>
+            <h3>Климатик</h3>
+            <span class="starting">от 70 лв.</span>
+        </div>
+        <table class="price-table">
+            <tr><td>Зареждане на климатик R134a</td><td>70 лв.</td></tr>
+            <tr><td>Зареждане на климатик R1234yf</td><td>120 лв.</td></tr>
+            <tr><td>Диагностика на климатична система</td><td>40 лв.</td></tr>
+            <tr><td>Смяна на компресор</td><td>120 — 250 лв.</td></tr>
+        </table>
+    </div>
+
+    <!-- Гуми -->
+    <div class="price-category fade-in">
+        <div class="price-category-header">
+            <span class="cat-icon">&#11044;</span>
+            <h3>Гуми</h3>
+            <span class="starting">от 15 лв./бр</span>
+        </div>
+        <table class="price-table">
+            <tr><td>Монтаж + баланс (1 гума до 16")</td><td>15 лв.</td></tr>
+            <tr><td>Монтаж + баланс (1 гума 17"—19")</td><td>20 лв.</td></tr>
+            <tr><td>Монтаж + баланс (1 гума 20"+)</td><td>25 лв.</td></tr>
+            <tr><td>Лепене на гума</td><td>15 — 25 лв.</td></tr>
+            <tr><td>Сезонно съхранение (комплект)</td><td>40 лв./сезон</td></tr>
+        </table>
+    </div>
+
+    <!-- Guarantee Section -->
+    <div class="guarantee-section fade-in">
+        <div class="guarantee-icon">&#9989;</div>
+        <div class="guarantee-content">
+            <h3>Гаранция за <em>цената</em></h3>
+            <p>Всяка оферта е окончателна и се съгласува предварително с клиента. Без изненади при плащане.</p>
+            <ul class="guarantee-list">
+                <li>Фиксирана цена след одобрение на офертата</li>
+                <li>Безплатна повторна проверка до 30 дни</li>
+                <li>Гаранция на труда — минимум 6 месеца</li>
+                <li>Оригинални или OEM части с документация</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="disclaimer fade-in">
+        <p>Посочените цени са ориентировъчни и включват само труд (без части). Окончателната цена се определя след преглед на автомобила. Всяка оферта е индивидуална и се съгласува предварително с клиента.</p>
+        <a href="contact.html" class="btn-primary" style="margin-top:24px;">Поискай оферта</a>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-inner">
+        <a href="index.html" class="logo">АВТО ПРО <span>ДИАГНОСТИК</span></a>
+        <ul class="footer-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="about.html">За нас</a></li>
+            <li><a href="services.html">Услуги</a></li>
+            <li><a href="prices.html">Ценоразпис</a></li>
+            <li><a href="contact.html">Запази час</a></li>
+        </ul>
+        <div class="footer-copy">&copy; 2026 АВТО ПРО ДИАГНОСТИК. Всички права запазени.</div>
+    </div>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in, .slide-left').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

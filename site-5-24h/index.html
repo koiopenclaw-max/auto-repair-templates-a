@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>НОНСТОП АУТО ПОМОЩ | 24/7 Пътна Помощ и Авариен Сервиз</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Nunito:wght@400;600;700&family=Source+Code+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Nunito', sans-serif; background: #1C1C1C; color: #fff; overflow-x: hidden; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.08); opacity: 0.85; } }
+        @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 10px #FF4500, 0 0 30px rgba(255,69,0,0.4); } 50% { box-shadow: 0 0 25px #FF4500, 0 0 60px rgba(255,69,0,0.7); } }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes rotateBadge { 0% { transform: rotate(-5deg) scale(1); } 50% { transform: rotate(5deg) scale(1.1); } 100% { transform: rotate(-5deg) scale(1); } }
+        .hazard-stripe { background: repeating-linear-gradient(45deg, #FFE066, #FFE066 10px, #1C1C1C 10px, #1C1C1C 20px); height: 8px; width: 100%; }
+        .hazard-stripe-thick { background: repeating-linear-gradient(45deg, #FFE066, #FFE066 15px, #1C1C1C 15px, #1C1C1C 30px); height: 16px; width: 100%; }
+
+        /* Emergency Banner */
+        .emergency-banner { background: #FF4500; padding: 12px 20px; text-align: center; animation: pulseGlow 1.5s infinite; position: relative; z-index: 100; }
+        .emergency-banner a { color: #fff; font-family: 'Oswald', sans-serif; font-size: 1.4rem; font-weight: 700; text-decoration: none; letter-spacing: 2px; }
+        .emergency-banner a:hover { color: #FFE066; }
+        .emergency-banner .blink { animation: blink 0.8s infinite; display: inline-block; margin: 0 8px; }
+
+        /* Nav */
+        nav { background: #111; padding: 0; border-bottom: 3px solid #FF4500; }
+        .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; flex-wrap: wrap; }
+        .logo { font-family: 'Oswald', sans-serif; font-size: 1.6rem; font-weight: 700; color: #FF4500; text-decoration: none; text-transform: uppercase; letter-spacing: 1px; }
+        .logo span { color: #FFE066; }
+        .nav-links { display: flex; gap: 20px; flex-wrap: wrap; }
+        .nav-links a { color: #ccc; text-decoration: none; font-family: 'Oswald', sans-serif; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #FF4500; }
+
+        /* Badge 24/7 */
+        .badge-247 { position: fixed; top: 100px; right: 20px; z-index: 90; width: 80px; height: 80px; background: #FF4500; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.4rem; color: #fff; border: 4px solid #FFE066; animation: rotateBadge 2s ease-in-out infinite, pulseGlow 1.5s infinite; cursor: default; }
+
+        /* Hero */
+        .hero { position: relative; height: 80vh; min-height: 500px; display: flex; align-items: center; justify-content: center; background: linear-gradient(rgba(28,28,28,0.7), rgba(28,28,28,0.85)), url('https://images.unsplash.com/photo-1562904403-a5106bef8319?w=1400&q=80') center/cover no-repeat; }
+        .hero-content { text-align: center; padding: 20px; max-width: 900px; animation: slideUp 1s ease-out; }
+        .hero h1 { font-family: 'Oswald', sans-serif; font-size: 3.5rem; color: #FF4500; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 10px; text-shadow: 0 0 20px rgba(255,69,0,0.5); }
+        .hero .tagline { font-size: 1.4rem; color: #FFE066; margin-bottom: 30px; font-weight: 600; }
+        .stat-box { display: inline-block; background: rgba(255,69,0,0.15); border: 3px solid #FF4500; padding: 25px 50px; margin: 20px 0; }
+        .stat-box .stat-num { font-family: 'Oswald', sans-serif; font-size: 3rem; color: #FFE066; font-weight: 700; }
+        .stat-box .stat-text { font-family: 'Oswald', sans-serif; font-size: 1.3rem; color: #fff; text-transform: uppercase; letter-spacing: 2px; }
+        .hero-cta { display: inline-block; margin-top: 25px; padding: 18px 50px; background: #FF4500; color: #fff; font-family: 'Oswald', sans-serif; font-size: 1.3rem; text-decoration: none; text-transform: uppercase; letter-spacing: 2px; border: none; cursor: pointer; animation: pulseGlow 2s infinite; transition: background 0.3s; }
+        .hero-cta:hover { background: #e03e00; }
+
+        /* Sections */
+        .section { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+        .section-title { font-family: 'Oswald', sans-serif; font-size: 2.2rem; color: #FF4500; text-transform: uppercase; letter-spacing: 2px; text-align: center; margin-bottom: 15px; }
+        .section-sub { text-align: center; color: #aaa; font-size: 1.1rem; margin-bottom: 40px; }
+
+        /* Emergency Services */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+        .service-card { background: #252525; border: 2px solid #333; padding: 30px 20px; text-align: center; transition: border-color 0.3s, transform 0.3s; position: relative; overflow: hidden; }
+        .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: repeating-linear-gradient(90deg, #FFE066, #FFE066 8px, #1C1C1C 8px, #1C1C1C 16px); }
+        .service-card:hover { border-color: #FF4500; transform: translateY(-5px); }
+        .service-card .icon { font-size: 2.5rem; margin-bottom: 15px; }
+        .service-card h3 { font-family: 'Oswald', sans-serif; font-size: 1.2rem; color: #FFE066; text-transform: uppercase; margin-bottom: 10px; }
+        .service-card p { color: #bbb; font-size: 0.95rem; line-height: 1.6; }
+
+        /* Zones */
+        .zones-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .zone-card { background: #252525; border-left: 5px solid #FF4500; padding: 25px; transition: transform 0.3s; }
+        .zone-card:hover { transform: scale(1.03); }
+        .zone-card h3 { font-family: 'Oswald', sans-serif; color: #FFE066; font-size: 1.3rem; margin-bottom: 8px; }
+        .zone-card p { color: #bbb; font-size: 0.9rem; }
+        .zone-card .time { font-family: 'Source Code Pro', monospace; color: #FF4500; font-weight: 700; font-size: 1.1rem; margin-top: 8px; }
+
+        /* Promo Countdown */
+        .promo-section { background: linear-gradient(135deg, #2a1a00, #1C1C1C); border: 2px solid #FFE066; padding: 40px; text-align: center; margin: 40px auto; max-width: 800px; }
+        .promo-section h2 { font-family: 'Oswald', sans-serif; color: #FFE066; font-size: 1.8rem; margin-bottom: 10px; text-transform: uppercase; }
+        .promo-section p { color: #ccc; margin-bottom: 20px; }
+        .countdown { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .countdown .cd-box { background: #FF4500; padding: 15px 20px; min-width: 80px; text-align: center; }
+        .countdown .cd-num { font-family: 'Source Code Pro', monospace; font-size: 2rem; font-weight: 700; color: #fff; }
+        .countdown .cd-label { font-family: 'Oswald', sans-serif; font-size: 0.75rem; color: #FFE066; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Floating Button */
+        .floating-call { position: fixed; bottom: 30px; right: 30px; z-index: 999; width: 70px; height: 70px; background: #FF4500; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #fff; font-size: 2rem; animation: pulse 1.2s infinite; box-shadow: 0 0 20px rgba(255,69,0,0.6); border: 3px solid #FFE066; }
+        .floating-call:hover { background: #e03e00; }
+
+        /* Footer */
+        footer { background: #111; padding: 40px 20px; text-align: center; border-top: 3px solid #FF4500; }
+        footer p { color: #777; font-size: 0.9rem; margin-bottom: 5px; }
+        footer .foot-phone { font-family: 'Oswald', sans-serif; color: #FF4500; font-size: 1.3rem; margin-bottom: 10px; }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .stat-box { padding: 15px 25px; }
+            .stat-box .stat-num { font-size: 2rem; }
+            .badge-247 { width: 60px; height: 60px; font-size: 1.1rem; top: 80px; right: 10px; }
+            .emergency-banner a { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Emergency Banner -->
+    <div class="emergency-banner">
+        <a href="tel:08002473651"><span class="blink">&#9888;</span> СПЕШНО? ОБАДИ СЕ СЕГА: 0800 24 7 365 <span class="blink">&#9888;</span></a>
+    </div>
+    <div class="hazard-stripe"></div>
+
+    <!-- Nav -->
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="logo">НОНСТОП <span>АУТО ПОМОЩ</span></a>
+            <div class="nav-links">
+                <a href="index.html" class="active">Начало</a>
+                <a href="about.html">За нас</a>
+                <a href="services.html">Услуги</a>
+                <a href="prices.html">Ценоразпис</a>
+                <a href="contact.html">Контакт</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 24/7 Badge -->
+    <div class="badge-247">24/7</div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>НОНСТОП АУТО ПОМОЩ</h1>
+            <p class="tagline">Винаги на линия. Винаги до вас.</p>
+            <div class="stat-box">
+                <div class="stat-num">&#9201; 30 мин</div>
+                <div class="stat-text">Пътна помощ в рамките на 30 минути</div>
+            </div>
+            <br>
+            <a href="tel:08002473651" class="hero-cta">&#9742; Обади се сега</a>
+        </div>
+    </section>
+    <div class="hazard-stripe-thick"></div>
+
+    <!-- Emergency Services -->
+    <div class="section fade-in">
+        <h2 class="section-title">Спешни услуги — денонощно</h2>
+        <p class="section-sub">Когато имаш нужда — ние сме на пътя. Без изключения.</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="icon">&#128666;</div>
+                <h3>Пътна помощ</h3>
+                <p>Репатриране от всяка точка. Платформа и буксир 24 часа в денонощието.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">&#128267;</div>
+                <h3>Аварийно палене</h3>
+                <p>Паднал акумулатор? Идваме с бустер и палим колата ви на място.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">&#128736;</div>
+                <h3>Смяна на гума</h3>
+                <p>Спукана гума на пътя — сменяме я бързо и безопасно.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">&#9981;</div>
+                <h3>Доливане гориво</h3>
+                <p>Свърши ви горивото? Доставяме бензин или дизел на място.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">&#128273;</div>
+                <h3>Отключване на кола</h3>
+                <p>Заключени ключове в колата? Отваряме без повреда.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">&#128295;</div>
+                <h3>Ремонт на място</h3>
+                <p>Дребни ремонти на пътя — маркучи, ремъци, електрика.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="hazard-stripe"></div>
+
+    <!-- Service Zones -->
+    <div class="section fade-in">
+        <h2 class="section-title">Зони на покритие</h2>
+        <p class="section-sub">Покриваме цяла България — с фокус върху големите градове</p>
+        <div class="zones-grid">
+            <div class="zone-card">
+                <h3>&#128205; София</h3>
+                <p>Град и околност до 50 км</p>
+                <div class="time">~ 20 мин</div>
+            </div>
+            <div class="zone-card">
+                <h3>&#128205; Пловдив</h3>
+                <p>Град и околност до 40 км</p>
+                <div class="time">~ 25 мин</div>
+            </div>
+            <div class="zone-card">
+                <h3>&#128205; Варна</h3>
+                <p>Град и околност до 40 км</p>
+                <div class="time">~ 25 мин</div>
+            </div>
+            <div class="zone-card">
+                <h3>&#128205; Бургас</h3>
+                <p>Град и околност до 40 км</p>
+                <div class="time">~ 30 мин</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Promo Countdown -->
+    <div class="section fade-in">
+        <div class="promo-section">
+            <h2>&#128293; Промоция: -20% на пътна помощ</h2>
+            <p>Офертата изтича след:</p>
+            <div class="countdown" id="countdown">
+                <div class="cd-box"><div class="cd-num" id="cd-days">00</div><div class="cd-label">Дни</div></div>
+                <div class="cd-box"><div class="cd-num" id="cd-hours">00</div><div class="cd-label">Часа</div></div>
+                <div class="cd-box"><div class="cd-num" id="cd-mins">00</div><div class="cd-label">Минути</div></div>
+                <div class="cd-box"><div class="cd-num" id="cd-secs">00</div><div class="cd-label">Секунди</div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hazard-stripe-thick"></div>
+
+    <!-- Footer -->
+    <footer>
+        <p class="foot-phone">&#9742; 0800 24 7 365</p>
+        <p>НОНСТОП АУТО ПОМОЩ &copy; 2026. Всички права запазени.</p>
+        <p style="color:#555; margin-top:10px;">Винаги на линия. Винаги до вас.</p>
+    </footer>
+
+    <!-- Floating Call Button -->
+    <a href="tel:08002473651" class="floating-call" title="Обади се сега">&#9742;</a>
+
+    <script>
+        // Countdown Timer — 7 days from now
+        (function() {
+            var end = new Date();
+            end.setDate(end.getDate() + 7);
+            end.setHours(23, 59, 59, 0);
+            function update() {
+                var now = new Date();
+                var diff = end - now;
+                if (diff <= 0) { diff = 0; }
+                var d = Math.floor(diff / 86400000);
+                var h = Math.floor((diff % 86400000) / 3600000);
+                var m = Math.floor((diff % 3600000) / 60000);
+                var s = Math.floor((diff % 60000) / 1000);
+                document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+                document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+                document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+            }
+            update();
+            setInterval(update, 1000);
+        })();
+
+        // Scroll Animations
+        var faders = document.querySelectorAll('.fade-in');
+        var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+        faders.forEach(function(el) { observer.observe(el); });
+    </script>
+</body>
+</html>
